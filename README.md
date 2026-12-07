@@ -3,10 +3,10 @@
 
 [A brief and engaging tagline or description of the game]
 
-[![Unity Version](https://img.shields.io/badge/Unity-2022.3.47-blue?style=flat&logo=unity)](https://unity.com/)
-[![GitHub Release](https://img.shields.io/github/v/release/Ecole-des-Nouvelles-Images/Unity-Template)](https://github.com/Ecole-des-Nouvelles-Images/Unity-Template/releases)
-[![License](https://img.shields.io/github/license/Ecole-des-Nouvelles-Images/Unity-Template)](https://github.com/Ecole-des-Nouvelles-Images/Unity-Template/blob/main/LICENSE)
-[![Repo Size](https://img.shields.io/github/repo-size/Ecole-des-Nouvelles-Images/Unity-Template?color=lightgrey)](https://github.com/Ecole-des-Nouvelles-Images/Unity-Template)
+[![Unity Version](https://img.shields.io/badge/Unity-6000.6.21f1-blue?style=flat&logo=unity)](https://unity.com/)
+[![GitHub Release](https://img.shields.io/github/v/release/Ecole-des-Nouvelles-Images/2026-Arcade-2D-Lowen)](https://github.com/Ecole-des-Nouvelles-Images/Unity-Template/releases)
+[![License](https://img.shields.io/github/license/Ecole-des-Nouvelles-Images/2026-Arcade-2D-Lowen)](https://github.com/Ecole-des-Nouvelles-Images/Unity-Template/blob/main/LICENSE)
+[![Repo Size](https://img.shields.io/github/repo-size/Ecole-des-Nouvelles-Images/2026-Arcade-2D-Lowen?color=lightgrey)](https://github.com/Ecole-des-Nouvelles-Images/Unity-Template)
 
 ![Main Banner](https://github.com/Ecole-des-Nouvelles-Images/Unity-Template/blob/main/MetaData/main-banner.png)
 
@@ -31,10 +31,12 @@ The development process included **[key phases, such as preproduction, productio
 
 ## Team
 This game was brought to life by **[Team Name or "a group of X developers/artists"]**:
-- **[Name 1]**: [Role and contributions]
-- **[Name 2]**: [Role and contributions]
-- **[Name 3]**: [Role and contributions]
-- **[Name 4]**: [Role and contributions]
+- **[Lowen Tisserand]**: [Product Owner]
+- **[Emmy Laurin]**: [Lead Artist]
+- **[Yoan Sales--Roux]**: [Lead Dev]
+- **[Emma Bensalem]**: [Scrub Master]
+- **[Enzo Donatelli]**: [Dev]
+- **[Nathan Platero Delerm]**: [Artist]
 
 ![Team](https://github.com/Ecole-des-Nouvelles-Images/Unity-Template/blob/main/MetaData/team-photo.png)
 
