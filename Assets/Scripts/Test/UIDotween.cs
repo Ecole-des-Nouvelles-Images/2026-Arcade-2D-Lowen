@@ -64,14 +64,7 @@ public class zzzzzzzzz : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
 
         if (_startingAnimation)
         {
-            _sequence.Join(_rt.DOAnchorMin(_rt.anchorMin + _startingAnimationEndPos, _startingAnimationLenght).SetEase(_startingAnimationCurve));
-            _sequence.Join(_rt.DOAnchorMax(_rt.anchorMax + _startingAnimationEndPos, _startingAnimationLenght).SetEase(_startingAnimationCurve));
-        
-            _sequence.Join(_rt.DOPivot(_startingPivotPoint, _startingAnimationLenght).SetEase(_startingAnimationCurve));
-
-            _sequence.Join(_rt.DORotate(_startingRotation, _startingAnimationLenght).SetEase(_startingAnimationCurve));
-            
-            _sequence.Join(_rt.DOSizeDelta(_startingAnimationEndScale, _startingAnimationLenght).SetEase(_startingAnimationCurve).OnComplete(AfterStartAnimation));
+            StartAnimation();
         }
         else
             AfterStartAnimation();
@@ -88,6 +81,18 @@ public class zzzzzzzzz : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
             yield return new WaitForSeconds(1f);
         }
 
+    }
+
+    public void StartAnimation()
+    {
+        _sequence.Join(_rt.DOAnchorMin(_rt.anchorMin + _startingAnimationEndPos, _startingAnimationLenght).SetEase(_startingAnimationCurve));
+        _sequence.Join(_rt.DOAnchorMax(_rt.anchorMax + _startingAnimationEndPos, _startingAnimationLenght).SetEase(_startingAnimationCurve));
+        
+        _sequence.Join(_rt.DOPivot(_startingPivotPoint, _startingAnimationLenght).SetEase(_startingAnimationCurve));
+
+        _sequence.Join(_rt.DORotate(_startingRotation, _startingAnimationLenght).SetEase(_startingAnimationCurve));
+            
+        _sequence.Join(_rt.DOSizeDelta(_startingAnimationEndScale, _startingAnimationLenght).SetEase(_startingAnimationCurve).OnComplete(AfterStartAnimation));
     }
 
     private void Update()
