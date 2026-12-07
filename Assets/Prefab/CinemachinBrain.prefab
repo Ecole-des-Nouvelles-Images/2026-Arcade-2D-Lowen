@@ -153,7 +153,7 @@ MonoBehaviour:
     Enabled: 1
     DefaultMode: 1
   DefaultBlend:
-    Style: 1
+    Style: 0
     Time: 2
     CustomCurve:
       serializedVersion: 2
@@ -161,7 +161,7 @@ MonoBehaviour:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-  CustomBlends: {fileID: 0}
+  CustomBlends: {fileID: 11400000, guid: 22e933d5360877244bf30903ce84b4d4, type: 2}
 --- !u!20 &6997169034557532084
 Camera:
   m_ObjectHideFlags: 0
@@ -197,7 +197,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 10
+  orthographic size: 20
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2

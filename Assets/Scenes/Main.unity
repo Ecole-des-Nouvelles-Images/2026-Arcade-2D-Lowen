@@ -2854,25 +2854,9 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 700202133931667847, guid: 883c39c0f9b82c04b8c14ee6008a696e, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6997169034557532084, guid: 883c39c0f9b82c04b8c14ee6008a696e, type: 3}
-      propertyPath: orthographic size
-      value: 20
-      objectReference: {fileID: 0}
     - target: {fileID: 7068779999087859295, guid: 883c39c0f9b82c04b8c14ee6008a696e, type: 3}
       propertyPath: m_Name
       value: CinemachinBrain
-      objectReference: {fileID: 0}
-    - target: {fileID: 7942273219470514847, guid: 883c39c0f9b82c04b8c14ee6008a696e, type: 3}
-      propertyPath: CustomBlends
-      value: 
-      objectReference: {fileID: 11400000, guid: 22e933d5360877244bf30903ce84b4d4, type: 2}
-    - target: {fileID: 7942273219470514847, guid: 883c39c0f9b82c04b8c14ee6008a696e, type: 3}
-      propertyPath: DefaultBlend.Style
-      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
