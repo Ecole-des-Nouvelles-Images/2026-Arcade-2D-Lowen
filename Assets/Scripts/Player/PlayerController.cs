@@ -8,21 +8,28 @@ public class PlayerController : MonoBehaviour
 {
     [SerializeField] private PlayerHealthController _playerHealthController;
     [SerializeField] private PlayerMovementController _playerMovementController;
+    [SerializeField] private PlayerAttackController _playerAttackController;
     [SerializeField] private List<SpriteRenderer> _coloredSprites;
+    [Header("Debug")]
+    [SerializeField] private bool _debugMode = false;
     public UnityEvent<PlayerController> onPlayerDeath = new();
     public UnityEvent<PlayerController> onPlayerDamage = new();
     public bool isAlive = true;
     
     public PlayerHealthController PlayerHealthController => _playerHealthController;
     public PlayerMovementController PlayerMovementController => _playerMovementController;
+    public PlayerAttackController PlayerAttackController => PlayerAttackController;
     
 
     public void Start()
     {
         _playerHealthController.onPlayerDamage.AddListener(PlayerDamage);
         _playerHealthController.onPlayerDeath.AddListener(PlayerDeath);
-        _playerMovementController.slashObject.onPowerUpHit.AddListener(HandlePowerUp);
-        FreezePlayer(true);
+        
+        _playerAttackController.playerMovementController = _playerMovementController;
+        _playerAttackController.onPowerUp.AddListener(HandlePowerUp);
+        if(!_debugMode) FreezePlayer(true);
+        else ResetPlayer();
     }
 
     private void HandlePowerUp(PowerUp.PowerUp powerUp)
@@ -36,6 +43,7 @@ public class PlayerController : MonoBehaviour
         isAlive = true;
         _playerHealthController.Reset();
         _playerMovementController.Reset();
+        _playerAttackController.Reset();
     }
 
     public void RespawnPlayer(Vector3 position)
@@ -60,6 +68,7 @@ public class PlayerController : MonoBehaviour
     {
         _playerHealthController.FreezePlayer(freeze);
         _playerMovementController.FreezePlayer(freeze);
+        _playerAttackController.Freeze(freeze);
     }
     
     public void SetColor(Color color)

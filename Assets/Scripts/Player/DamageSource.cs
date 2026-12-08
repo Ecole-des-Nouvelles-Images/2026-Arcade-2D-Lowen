@@ -36,8 +36,9 @@ public class DamageSource : MonoBehaviour
 
     [HorizontalLine,Header("Environement"), Space(7)] 
     [SerializeField,Tag] private string _environementTag;
-    
-    [HorizontalLine,Header("Power Up"), Space(7)]
+
+    [HorizontalLine, Header("Power Up"), Space(7)] [SerializeField]
+    private bool _canDamagePowerUp;
     [SerializeField,Tag] private string _powerUpTag;
     
     
@@ -49,6 +50,10 @@ public class DamageSource : MonoBehaviour
     public void OnEnable()
     {
         _hitObjects.Clear();
+    }
+    public void AddBlackListItem(GameObject item)
+    {
+        if(!_objectBlacklist.Contains(item)) _objectBlacklist.Add(item);
     }
 
     void OnTriggerStay2D(Collider2D other)
@@ -74,7 +79,7 @@ public class DamageSource : MonoBehaviour
                 onPlayerHit.Invoke();
             }
         }
-        else if (other.CompareTag(_powerUpTag))
+        else if (other.CompareTag(_powerUpTag) && _canDamagePowerUp)
         {
             if (other.TryGetComponent(out PowerUp.PowerUp powerUp))
             {
