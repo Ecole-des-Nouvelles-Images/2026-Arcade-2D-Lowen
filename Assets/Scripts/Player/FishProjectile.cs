@@ -47,7 +47,6 @@ public class FishProjectile : ProjectileLogic
             {
                 _rb.linearVelocityY = 0;
                 _rb.AddForce(new Vector2(Mathf.Sign(_rb.linearVelocity.x), 1) * _bounceDirection * _bounceForce, ForceMode2D.Impulse);
-                Debug.Log($"down bounce {new Vector2(Mathf.Sign(_rb.linearVelocity.x), 1) * _bounceDirection * _bounceForce}");
                 _groundBounced = true;
                 _currentBounces++;
             }
@@ -63,7 +62,6 @@ public class FishProjectile : ProjectileLogic
             {
                 _rb.linearVelocityX = 0;
                 _rb.AddForce(new Vector2(1 , 1) * _bounceDirection * _bounceForce, ForceMode2D.Impulse);
-                Debug.Log($"left bounce {new Vector2(1 , 1) * _bounceDirection * _bounceForce}");
                 _leftBounced = true;
                 _currentBounces++;
             }
@@ -79,7 +77,6 @@ public class FishProjectile : ProjectileLogic
             {
                 _rb.linearVelocityX = 0;
                 _rb.AddForce(new Vector2(-1 , 1) * _bounceDirection * _bounceForce, ForceMode2D.Impulse);
-                Debug.Log($" right bounce {new Vector2(-1 , 1) * _bounceDirection * _bounceForce}");
                 _rightBounced = true;
                 _currentBounces++;
             }

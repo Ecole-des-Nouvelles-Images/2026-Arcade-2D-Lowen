@@ -174,7 +174,10 @@ MonoBehaviour:
   _overrideYPosition: 0
   _yPosition: 0
   _damageAmount: 20
+  _knockBackMult: 0.25
+  _damageVariationRange: {x: -7.5, y: 7.5}
   _environementTag: 
+  _canDamagePowerUp: 0
   _powerUpTag: PowerUp
   onPlayerHit:
     m_PersistentCalls:

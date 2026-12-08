@@ -49,7 +49,7 @@ public class PlayerHealthController : MonoBehaviour
     {
         onPlayerDeath?.Invoke();
     }
-    public bool Damage(float damage, Vector3 attackPosition, bool force = false)
+    public bool Damage(float damage, Vector3 attackPosition,float knockBackMult = 1f, bool force = false)
     {
         if((_isInIFrames && !force) | isFrozen) return false;
         currentOverCharge += damage;
@@ -57,7 +57,7 @@ public class PlayerHealthController : MonoBehaviour
         Debug.Log($"Damage: {currentOverCharge} / {direction}");
         float currentKnockback = 0;
         currentKnockback = _knockbackForcePer100 * Mathf.Sqrt(currentOverCharge / 100);
-        _playerMovementController.Knockback(currentKnockback, direction);
+        _playerMovementController.Knockback(currentKnockback * knockBackMult, direction);
         onPlayerDamage?.Invoke();
         GiveIFrames(_damageIFrames);
         return true;

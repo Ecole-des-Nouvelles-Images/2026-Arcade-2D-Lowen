@@ -164,7 +164,9 @@ MonoBehaviour:
   _xPosition: 0
   _overrideYPosition: 0
   _yPosition: 0
-  _damageAmount: 0
+  _damageAmount: 25
+  _knockBackMult: 0.75
+  _damageVariationRange: {x: -10, y: 10}
   _environementTag: 
   _canDamagePowerUp: 0
   _powerUpTag: PowerUp

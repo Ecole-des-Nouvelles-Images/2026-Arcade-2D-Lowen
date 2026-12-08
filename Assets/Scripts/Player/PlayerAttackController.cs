@@ -85,7 +85,6 @@ public class PlayerAttackController : MonoBehaviour
         _timeSinceLastAttack = 0;
         _attackUptime = 0;
         _isAttacking = true;
-        Debug.Log($"Used attack : {_currentAttackType.name} rn");
         if (playerMovementController) playerMovementController.SwitchPlayerState(PlayerState.Attacking);
 
         _currentUses++;

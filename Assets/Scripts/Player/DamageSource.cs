@@ -5,6 +5,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Serialization;
+using Random = UnityEngine.Random;
 
 [RequireComponent(typeof(Collider2D))]
 public class DamageSource : MonoBehaviour
@@ -33,6 +34,10 @@ public class DamageSource : MonoBehaviour
     
     [SerializeField,ShowIf("_canDamagePlayer")] 
     private int _damageAmount;
+    [SerializeField,ShowIf("_canDamagePlayer"),Range(0,5)] 
+    private float _knockBackMult = 1f;
+    [SerializeField, MinMaxSlider(-30f,30f)] 
+    private Vector2 _damageVariationRange;
 
     [HorizontalLine,Header("Environement"), Space(7)] 
     [SerializeField,Tag] private string _environementTag;
@@ -74,7 +79,9 @@ public class DamageSource : MonoBehaviour
                 if(_overrideXPosition) position.x = _xPosition;
                 if(_overrideYPosition) position.y = _yPosition;
                 
-                player.Damage(_damageAmount,position);
+                float damageAmount = _damageAmount + Mathf.Lerp(_damageVariationRange.x, _damageVariationRange.y, Random.Range(0f, 1000f)/1000f);
+                
+                player.Damage(damageAmount,position,_knockBackMult);
                 
                 onPlayerHit.Invoke();
             }
