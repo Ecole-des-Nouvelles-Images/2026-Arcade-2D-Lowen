@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using NaughtyAttributes;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.InputSystem;
 
 public class PlayerAttackController : MonoBehaviour
@@ -20,6 +21,14 @@ public class PlayerAttackController : MonoBehaviour
     private bool _isAttacking;
     private float _timeSinceLastAttack = Mathf.Infinity;
     private float _attackUptime = Mathf.Infinity;
+    
+    public UnityEvent<PowerUp.PowerUp> onPowerUp;
+
+    public void PowerUp(PowerUp.PowerUp powerUp)
+    {
+        onPowerUp?.Invoke(powerUp);
+        Debug.Log("Powerup atk");
+    }
     
     public void Awake()
     {
@@ -73,10 +82,13 @@ public class PlayerAttackController : MonoBehaviour
         Debug.Log($"Used attack : {_currentAttackType.name} rn");
         if (playerMovementController) playerMovementController.SwitchPlayerState(PlayerState.Attacking);
         
-        //attack culling
-        if(_currentDamageSource) _currentDamageSource.gameObject.SetActive(false);
-
-        if (_damageSourceCulling.TryGetValue(_currentAttackType, out DamageSource value))
+        
+        if(_currentDamageSource)
+        {
+            _currentDamageSource.gameObject.SetActive(false);
+            _currentDamageSource.onPowerUpHit.RemoveListener(PowerUp);
+        }
+        if (!_currentAttackType.isProjectile && _damageSourceCulling.TryGetValue(_currentAttackType, out DamageSource value))
         {
             _currentDamageSource = value;
         }
@@ -84,9 +96,11 @@ public class PlayerAttackController : MonoBehaviour
         {
             _currentDamageSource = Instantiate(_currentAttackType.attackPrefab ,_attackPoint);
             _currentDamageSource.AddBlackListItem(gameObject);
-            _damageSourceCulling.Add(_currentAttackType,_currentDamageSource);
+            if(!_currentAttackType.isProjectile) _damageSourceCulling.Add(_currentAttackType,_currentDamageSource);
         }
         _currentDamageSource.gameObject.SetActive(true);
+        _currentDamageSource.onPowerUpHit.AddListener(PowerUp);
+
     }
 
     private void FinishAttack()
@@ -95,6 +109,7 @@ public class PlayerAttackController : MonoBehaviour
         if(_currentDamageSource) _currentDamageSource.gameObject.SetActive(false);
         _isAttacking = false;
     }
+    
 
     private bool CanAttack()
     {
@@ -115,8 +130,8 @@ public class PlayerAttackController : MonoBehaviour
         FinishAttack();
     }
 
-    public void Freeze()
+    public void Freeze(bool freeze)
     {
-        FinishAttack();
+        if(freeze) FinishAttack();
     }
 }

@@ -27,7 +27,7 @@ public class PlayerController : MonoBehaviour
         _playerHealthController.onPlayerDeath.AddListener(PlayerDeath);
         
         _playerAttackController.playerMovementController = _playerMovementController;
-        //_playerMovementController.slashObject.onPowerUpHit.AddListener(HandlePowerUp);
+        _playerAttackController.onPowerUp.AddListener(HandlePowerUp);
         if(!_debugMode) FreezePlayer(true);
         else ResetPlayer();
     }
@@ -43,6 +43,7 @@ public class PlayerController : MonoBehaviour
         isAlive = true;
         _playerHealthController.Reset();
         _playerMovementController.Reset();
+        _playerAttackController.Reset();
     }
 
     public void RespawnPlayer(Vector3 position)
@@ -67,6 +68,7 @@ public class PlayerController : MonoBehaviour
     {
         _playerHealthController.FreezePlayer(freeze);
         _playerMovementController.FreezePlayer(freeze);
+        _playerAttackController.Freeze(freeze);
     }
     
     public void SetColor(Color color)
