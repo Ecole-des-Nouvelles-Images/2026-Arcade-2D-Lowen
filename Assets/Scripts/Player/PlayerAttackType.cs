@@ -15,4 +15,6 @@ public class PlayerAttackType : ScriptableObject
 
     public bool isLimited;
     [ShowIf("isLimited")] public int maxUses;
+    
+    public Animator overrideAnimator;
 }
