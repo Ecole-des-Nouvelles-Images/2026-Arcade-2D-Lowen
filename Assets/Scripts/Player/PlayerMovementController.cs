@@ -26,11 +26,6 @@ public class PlayerMovementController : MonoBehaviour
     [SerializeField] private LayerMask _raycastGroundLayer;
     [SerializeField] private Vector2 _raycastGroundSize;
     [SerializeField] private float _raycastGroundDistance;
-
-    [Header("Attack"),HorizontalLine,Space(7)] 
-    [SerializeField] private float _attackTime;
-    public DamageSource slashObject;
-    [SerializeField] private float _attackCooldown;
     
     [Header("Dash"),HorizontalLine,Space(7)]
     [SerializeField] private float _dashForce;
@@ -68,7 +63,6 @@ public class PlayerMovementController : MonoBehaviour
     
     private InputBuffer _jumpBuffer;
     private InputBuffer _dashBuffer;
-    private InputBuffer _attackBuffer;
     
     private float _gravityScaleMemory;
 
@@ -84,9 +78,6 @@ public class PlayerMovementController : MonoBehaviour
         
         _dashBuffer = new InputBuffer(_inputBufferTime);
         _dashBuffer.inputCompleteEvent.AddListener(Dash);
-        
-        _attackBuffer = new InputBuffer(_inputBufferTime);
-        _attackBuffer.inputCompleteEvent.AddListener(Attack);
     }
 
     void FixedUpdate()
@@ -99,11 +90,6 @@ public class PlayerMovementController : MonoBehaviour
         {
             _currentDashAmount = _dashAmount;
             if (!_dashBuffer.TryInput()) _jumpBuffer.TryInput();
-        }
-
-        if (_attackCooldownTimer < _attackCooldown)
-        {
-            _attackCooldownTimer += Time.deltaTime;
         }
         
         Vector2 newVelocity = Vector2.zero;
@@ -132,7 +118,6 @@ public class PlayerMovementController : MonoBehaviour
             case PlayerState.Attacking:
                 newVelocity.y = _rb.linearVelocity.y;
                 newVelocity.x = Mathf.MoveTowards(_rb.linearVelocity.x,0 ,currentFriction * _moveSpeed);
-                if (_currentStateTime > _attackTime) SwitchPlayerState(PlayerState.Base);
                 break;
             case PlayerState.Frozen:
                 _currentKnockback = Vector2.zero;
@@ -168,10 +153,6 @@ public class PlayerMovementController : MonoBehaviour
                 _rb.gravityScale = _gravityScaleMemory;
                 if(isGrounded) _currentDashAmount = _dashAmount;
                 break;
-            case PlayerState.Attacking:
-                slashObject.gameObject.SetActive(false);
-                _attackCooldownTimer = 0f;
-                break;
         }
         switch (newState)
         {
@@ -183,16 +164,10 @@ public class PlayerMovementController : MonoBehaviour
                 _rb.linearVelocityY = 0;
                 break;
             case PlayerState.Base:
-                if(_dashBuffer != null & _attackBuffer != null)
+                if(_dashBuffer != null)
                 {
-                    if (!_dashBuffer.TryInput())
-                    {
-                        _attackBuffer.TryInput();
-                    }
+                    _dashBuffer.TryInput();
                 }
-                break;
-            case PlayerState.Attacking:
-                slashObject.gameObject.SetActive(true);
                 break;
         }
 
@@ -247,28 +222,6 @@ public class PlayerMovementController : MonoBehaviour
             }
         }
     }
-    public void OnAttack(InputAction.CallbackContext context)
-    {
-        if (context.performed)
-        {
-            if (playerState == PlayerState.Base && _attackCooldownTimer >= _attackCooldown)
-            {
-                Attack();
-            }
-            else
-            {
-                _attackBuffer.RegisterInput();
-            }
-        }
-    }
-
-    private void Attack()
-    {
-        if (playerState == PlayerState.Base)
-        {
-            SwitchPlayerState(PlayerState.Attacking);
-        }
-    }
 
     public void OnDash(InputAction.CallbackContext context)
     {
@@ -307,13 +260,11 @@ public class PlayerMovementController : MonoBehaviour
     public void FreezePlayer(bool freeze)
     {
         SwitchPlayerState(freeze ? PlayerState.Frozen : PlayerState.Base, true);        
-        slashObject.gameObject.SetActive(false);
     }
 
 
     public void Reset()
     {
-        slashObject.gameObject.SetActive(false);
         SwitchPlayerState(PlayerState.Base);
         if(_rb)
         {

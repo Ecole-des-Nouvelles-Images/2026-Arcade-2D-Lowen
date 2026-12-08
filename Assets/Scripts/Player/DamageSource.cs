@@ -50,6 +50,10 @@ public class DamageSource : MonoBehaviour
     {
         _hitObjects.Clear();
     }
+    public void AddBlackListItem(GameObject item)
+    {
+        if(!_objectBlacklist.Contains(item)) _objectBlacklist.Add(item);
+    }
 
     void OnTriggerStay2D(Collider2D other)
     {
