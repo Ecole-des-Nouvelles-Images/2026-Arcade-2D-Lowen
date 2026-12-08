@@ -124,9 +124,12 @@ public class PlayerAttackController : MonoBehaviour
 
     public void ChangeAttackSet(PlayerAttackType type)
     {
-        if(!_currentAttackType.isProjectile) _currentDamageSource.gameObject.SetActive(false);
-        _currentDamageSource.onPowerUpHit.RemoveListener(PowerUp);
-        _currentDamageSource = null;
+        if(_currentDamageSource)
+        {
+            if (!_currentAttackType.isProjectile) _currentDamageSource.gameObject.SetActive(false);
+            _currentDamageSource.onPowerUpHit.RemoveListener(PowerUp);
+            _currentDamageSource = null;
+        }
         
         _currentAttackType = type;
         _currentUses = 0;
