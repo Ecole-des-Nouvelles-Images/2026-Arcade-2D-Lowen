@@ -1716,37 +1716,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7d009612e2cfca24599b430d46937fd1, type: 3}
---- !u!1 &1525526996
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1525526997}
-  m_Layer: 0
-  m_Name: FIH
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1525526997
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1525526996}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -10.27847, y: 0.06272, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1582358889
 GameObject:
   m_ObjectHideFlags: 0
@@ -1760,12 +1729,12 @@ GameObject:
   - component: {fileID: 1582358890}
   - component: {fileID: 1582358893}
   m_Layer: 0
-  m_Name: Square
+  m_Name: Test Power Up
   m_TagString: PowerUp
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!61 &1582358890
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -6700,4 +6669,3 @@ SceneRoots:
   - {fileID: 2015607260}
   - {fileID: 1490520565}
   - {fileID: 1582358892}
-  - {fileID: 1525526997}

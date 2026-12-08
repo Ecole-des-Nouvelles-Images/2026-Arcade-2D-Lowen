@@ -1,13 +1,18 @@
 ﻿using System;
+using NaughtyAttributes;
 using UnityEngine;
 
 [CreateAssetMenu(menuName = "PlayerAttackType", fileName = "new PlayerAttackType", order = 0),Serializable]
 public class PlayerAttackType : ScriptableObject
 {
     public float attackCooldown;
-    public float attackUptime;
+    [HideIf("isProjectile")] public float attackUptime;
     
     public bool isProjectile;
     
-    public DamageSource attackPrefab;
+    [HideIf("isProjectile")] public DamageSource attackPrefab;
+    [ShowIf("isProjectile")] public ProjectileLogic projectileLogic;
+
+    public bool isLimited;
+    [ShowIf("isLimited")] public int maxUses;
 }

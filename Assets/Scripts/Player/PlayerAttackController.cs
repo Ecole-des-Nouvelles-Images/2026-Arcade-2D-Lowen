@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using NaughtyAttributes;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
@@ -14,6 +15,10 @@ public class PlayerAttackController : MonoBehaviour
     [ReadOnly] public PlayerMovementController playerMovementController;
     [SerializeField,ReadOnly,Expandable] private PlayerAttackType _currentAttackType;
     [SerializeField,ReadOnly] private Dictionary<PlayerAttackType, DamageSource> _damageSourceCulling;
+
+    [Header("Debug")]
+    [SerializeField] private PlayerAttackType _debutType;
+    
     private InputBuffer _attackBuffer;
 
     private DamageSource _currentDamageSource;
@@ -21,6 +26,7 @@ public class PlayerAttackController : MonoBehaviour
     private bool _isAttacking;
     private float _timeSinceLastAttack = Mathf.Infinity;
     private float _attackUptime = Mathf.Infinity;
+    private int _currentUses = 0;
     
     public UnityEvent<PowerUp.PowerUp> onPowerUp;
 
@@ -81,11 +87,13 @@ public class PlayerAttackController : MonoBehaviour
         _isAttacking = true;
         Debug.Log($"Used attack : {_currentAttackType.name} rn");
         if (playerMovementController) playerMovementController.SwitchPlayerState(PlayerState.Attacking);
-        
+
+        _currentUses++;
+        if(_currentUses == _currentAttackType.maxUses +1 && _currentAttackType.isLimited) ChangeAttackSet(_defaultAttackType);
         
         if(_currentDamageSource)
         {
-            _currentDamageSource.gameObject.SetActive(false);
+            if(!_currentAttackType.isProjectile) _currentDamageSource.gameObject.SetActive(false);
             _currentDamageSource.onPowerUpHit.RemoveListener(PowerUp);
         }
         if (!_currentAttackType.isProjectile && _damageSourceCulling.TryGetValue(_currentAttackType, out DamageSource value))
@@ -94,19 +102,43 @@ public class PlayerAttackController : MonoBehaviour
         }
         else
         {
-            _currentDamageSource = Instantiate(_currentAttackType.attackPrefab ,_attackPoint);
+            if (_currentAttackType.isProjectile)
+            {
+                ProjectileLogic projectile = Instantiate(_currentAttackType.projectileLogic);
+                projectile.transform.position = _attackPoint.position;
+                projectile.Launch(playerMovementController.xMoveInputMemory);
+                _currentDamageSource = projectile.damageSource;
+            }
+            else
+            {
+                _currentDamageSource = Instantiate(_currentAttackType.attackPrefab ,_attackPoint);
+                _damageSourceCulling.Add(_currentAttackType,_currentDamageSource);
+            }
             _currentDamageSource.AddBlackListItem(gameObject);
-            if(!_currentAttackType.isProjectile) _damageSourceCulling.Add(_currentAttackType,_currentDamageSource);
         }
         _currentDamageSource.gameObject.SetActive(true);
         _currentDamageSource.onPowerUpHit.AddListener(PowerUp);
+        
+        
+    }
 
+    public void ChangeAttackSet(PlayerAttackType type)
+    {
+        if(!_currentAttackType.isProjectile) _currentDamageSource.gameObject.SetActive(false);
+        _currentDamageSource.onPowerUpHit.RemoveListener(PowerUp);
+        _currentDamageSource = null;
+        
+        _currentAttackType = type;
+        _currentUses = 0;
     }
 
     private void FinishAttack()
     {
         if (playerMovementController) playerMovementController.SwitchPlayerState(PlayerState.Base);
-        if(_currentDamageSource) _currentDamageSource.gameObject.SetActive(false);
+        if(_currentDamageSource)
+        {
+            if(!_currentAttackType.isProjectile) _currentDamageSource.gameObject.SetActive(false);
+        }
         _isAttacking = false;
     }
     
@@ -133,5 +165,11 @@ public class PlayerAttackController : MonoBehaviour
     public void Freeze(bool freeze)
     {
         if(freeze) FinishAttack();
+    }
+
+    [Button]
+    public void DebugGive()
+    {
+        ChangeAttackSet(_debutType);
     }
 }

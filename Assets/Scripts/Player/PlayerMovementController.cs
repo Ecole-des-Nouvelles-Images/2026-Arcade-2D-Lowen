@@ -53,7 +53,7 @@ public class PlayerMovementController : MonoBehaviour
     
     private Rigidbody2D _rb;
     private Vector2 _moveInput;
-    private float _xMoveInputMemory = 1;
+    public float xMoveInputMemory = 1;
     
     private Vector2 _dashDirection;
     private int _currentDashAmount;
@@ -105,7 +105,7 @@ public class PlayerMovementController : MonoBehaviour
                 if(Mathf.Abs(_moveInput.x) > 0) newVelocity.x = Mathf.MoveTowards(a,b,c);
                 else newVelocity.x = Mathf.MoveTowards(a,b,currentFriction * _moveSpeed / 2);
                 
-                _rotatingPart.localEulerAngles = new Vector3(0 , _xMoveInputMemory > 0 ? 0 : 180 ,0);
+                _rotatingPart.localEulerAngles = new Vector3(0 , xMoveInputMemory > 0 ? 0 : 180 ,0);
                 break;
             case PlayerState.Dashing:
                 newVelocity = Vector2.MoveTowards(_rb.linearVelocity ,_dashDirection * _dashForce , currentFriction * _dashForce);
@@ -205,7 +205,7 @@ public class PlayerMovementController : MonoBehaviour
         _moveInput = context.ReadValue<Vector2>();
         if (_moveInput.x != 0)
         {
-            _xMoveInputMemory = _moveInput.x;
+            xMoveInputMemory = _moveInput.x;
         }
     }
     public void OnJump(InputAction.CallbackContext context)
@@ -245,7 +245,7 @@ public class PlayerMovementController : MonoBehaviour
             if (Mathf.Approximately(_moveInput.x, 0) && Mathf.Approximately(_moveInput.y, 0))
             {
                 _dashDirection = Vector2.zero;
-                _dashDirection.x = _xMoveInputMemory;
+                _dashDirection.x = xMoveInputMemory;
                 _dashDirection.Normalize();
             }
             else

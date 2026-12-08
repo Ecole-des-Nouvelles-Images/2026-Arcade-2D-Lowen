@@ -380,6 +380,7 @@ MonoBehaviour:
   _debugRandom: {fileID: 0}
   isGrounded: 1
   playerState: 0
+  xMoveInputMemory: 1
 --- !u!114 &4992783990515733210
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -580,6 +581,11 @@ MonoBehaviour:
   _attackPoint: {fileID: 2408039673992811364}
   playerMovementController: {fileID: 0}
   _currentAttackType: {fileID: 0}
+  _damageSourceCulling: []
+  _debutType: {fileID: 11400000, guid: 23b9cd1b4f7dd8146a2a6d13746140b4, type: 2}
+  onPowerUp:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &4299600426713257711
 GameObject:
   m_ObjectHideFlags: 0
