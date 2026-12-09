@@ -21,12 +21,11 @@ namespace Player.Attack
         
         [Range(0.1f,1)] private float knockbackForce; 
         
-        private void Start()
+        private void Awake()
         {
             _rb = GetComponent<Rigidbody2D>();
             _collider = GetComponent<Collider2D>();
             _renderer = GetComponent<SpriteRenderer>();
-            //doit dépendre de là ou le joueur la lancé 
         }
 
         private void OnTriggerEnter2D(Collider2D other)
@@ -78,10 +77,11 @@ namespace Player.Attack
             playerMovementController.Knockback(15, playerMovementController.MoveInput);
         }
 
-        public void Launch(Vector2 moveInput, Vector2 playerVelocity)
+        public void Launch(Vector2 moveInput)
         {
-            var playerInputMove = GetComponent<PlayerMovementController>().MoveInput;
-            playerVelocity = moveInput;
+           // var playerInputMove = GetComponent<PlayerMovementController>().MoveInput;
+            
+            _rb.linearVelocity = moveInput;
         }
     }
 }

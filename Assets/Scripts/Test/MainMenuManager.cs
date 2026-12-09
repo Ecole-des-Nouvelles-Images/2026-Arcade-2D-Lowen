@@ -41,7 +41,7 @@ public class MainMenuManager : MonoBehaviour
             .Join(_logoRectTransform.DOAnchorMax(new Vector2(0.8f, _logoRectTransform.anchorMax.y), 0.35f)).SetEase(_animationCurve).Pause();
     }
 
-    private void OnClick(InputValue value)
+    private void OnConfirm(InputValue value)
     {
         if (_startedOnce) return;
         StartAnimation();
