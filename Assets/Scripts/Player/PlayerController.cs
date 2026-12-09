@@ -39,7 +39,6 @@ public class PlayerController : MonoBehaviour
 
     public void ResetPlayer()
     {
-        FreezePlayer(false);
         isAlive = true;
         _playerHealthController.Reset();
         _playerMovementController.Reset();

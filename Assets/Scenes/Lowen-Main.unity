@@ -1089,11 +1089,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   _baseColor: {r: 1, g: 0.7137255, b: 0.9529412, a: 1}
   _hueOffsetPerPlayer: 67
+  _animationTime: 0.75
   _activeLevel: {fileID: 1449662937}
   _baseCamera: {fileID: 1276604511}
   _changeLevelOnGameEnd: 0
   _autoRestart: 1
-  _levels: []
+  _levels:
+  - {fileID: 918498112688266495, guid: 6a0d43914a6b45648a96f80d3f0f769b, type: 3}
   _playerHealthsUI:
   - {fileID: 1271290746}
   - {fileID: 878619381}
@@ -1105,6 +1107,7 @@ MonoBehaviour:
   _afkPlayers: []
   _disabledPlayers: []
   _playerInputControllerLink: []
+  _activePlayerCount: 0
   isGameRunning: 0
 --- !u!1 &911764806
 GameObject:

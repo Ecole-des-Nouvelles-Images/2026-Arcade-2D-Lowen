@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using DG.Tweening;
+using Level;
 using NaughtyAttributes;
 using Unity.Cinemachine;
 using UnityEngine;
@@ -11,6 +12,10 @@ public class GameManger : MonoBehaviourSingleton<GameManger>
     [Header("Player Color Setting")]
     [SerializeField] private Color _baseColor;
     [SerializeField] private float _hueOffsetPerPlayer;
+
+    [Header("Level Fading")] 
+    [SerializeField] private float _animationTime;    
+    
     [Header("References")]
     [SerializeField] private LevelManager _activeLevel;
     [SerializeField] private CinemachineCamera _baseCamera;
@@ -34,7 +39,7 @@ public class GameManger : MonoBehaviourSingleton<GameManger>
     
     private Dictionary<PlayerController,UIPlayerHealth> _playerLinkUIPlayerHealths= new ();
     
-    private int _activePlayerCount;
+    [SerializeField, ReadOnly] private int _activePlayerCount;
     
     public bool isGameRunning = false;
 
@@ -55,7 +60,7 @@ public class GameManger : MonoBehaviourSingleton<GameManger>
         Color.RGBToHSV(_baseColor,  out float h, out float s, out float v);
         float newH = h + (_hueOffsetPerPlayer / 255 * (_playerInputControllerLink.Count - 1));
         newH -= Mathf.Floor(newH);
-        Debug.Log($"h: {newH}, s: {s}, v: {v}");
+        //Debug.Log($"h: {newH}, s: {s}, v: {v}");
         Color color = Color.HSVToRGB( newH, s, v);
         pc.SetColor(color);
         foreach (UIPlayerHealth uiPlayerHealth in _playerHealthsUI)
@@ -99,8 +104,13 @@ public class GameManger : MonoBehaviourSingleton<GameManger>
             player.ResetPlayer();
             _playerStatus[player] = true;
         }
+        foreach (PlayerController player in _players)
+        {
+            player.FreezePlayer(false);
+            _playerStatus[player] = true;
+        }
+        
         _queuedPlayer.Clear();
-        Debug.Log("Starting level");
         _activePlayerCount = _players.Count;
         
         isGameRunning = true;
@@ -111,14 +121,36 @@ public class GameManger : MonoBehaviourSingleton<GameManger>
         _activeLevel.StartLevel();
         _baseCamera.Priority.Value = 0;
     }
-
+    private Sequence endGameSequence;
     public void GameEnd()
     {
-        if(_changeLevelOnGameEnd) SwitchLevel();
+        if (!isGameRunning) return;
+        Debug.Log("Game End");
+        
+        foreach (PlayerController player in _players)
+        {
+            player.FreezePlayer(true);
+        }
+        
         isGameRunning = false;
-        GlobalReset();
-        //ANIMATION
-        if(_autoRestart && _players.Count >= 2) DOTween.Sequence().AppendInterval(0.5f).OnComplete(LevelStart);
+
+        if(endGameSequence != null) endGameSequence.Kill();
+        endGameSequence = DOTween.Sequence();
+        
+        _activeLevel.FadeOut(_animationTime/2f);
+        endGameSequence.AppendInterval(_animationTime / 2f);
+        endGameSequence.AppendCallback(GlobalReset);
+        
+        if(_autoRestart && _players.Count >= 2)
+        {
+            endGameSequence.AppendCallback(() =>
+            {
+                if (_changeLevelOnGameEnd) SwitchLevel();
+                _activeLevel.FadeIn(_animationTime/2f);
+            });
+
+            endGameSequence.AppendInterval(_animationTime/2f).OnComplete(LevelStart);
+        }
         
     }
 
@@ -137,7 +169,6 @@ public class GameManger : MonoBehaviourSingleton<GameManger>
         {
             playerHealth.UpdateHealth();
         }
-        Debug.Log("Global Reset");
         _activePlayerCount = _players.Count;
     }
     
@@ -148,14 +179,12 @@ public class GameManger : MonoBehaviourSingleton<GameManger>
 
     private void PlayerDeath(PlayerController player)
     {
-        Debug.Log(_activePlayerCount);
         if (!_players.Contains(player)) return;
         if(_playerStatus[player])
         {
             _activePlayerCount--;
             _playerStatus[player] = false;
         }
-        Debug.Log(_activePlayerCount);
         if (_activePlayerCount == 1)
         {
             PlayerController winner = null;

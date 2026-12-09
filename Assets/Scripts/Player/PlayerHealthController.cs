@@ -47,7 +47,7 @@ public class PlayerHealthController : MonoBehaviour
 
     public void KillPlayer()
     {
-        onPlayerDeath?.Invoke();
+        if(!isFrozen) onPlayerDeath?.Invoke();
     }
     public bool Damage(float damage, Vector3 attackPosition,float knockBackMult = 1f, bool force = false)
     {
@@ -79,13 +79,6 @@ public class PlayerHealthController : MonoBehaviour
     public void FreezePlayer(bool freeze)
     {
         isFrozen = freeze;
-        if (freeze)
-        {
-        }
-        else
-        {
-            
-        }
     }
     
     // TESTING

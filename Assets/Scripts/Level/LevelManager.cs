@@ -1,57 +1,82 @@
 using System;
 using System.Collections.Generic;
-using Unity.Cinemachine;
+using DG.Tweening;
 using UnityEngine;
 
-public class LevelManager : MonoBehaviour
+namespace Level
 {
-    [Header("References")]
-    [SerializeField] private LevelInstantiator _instantiator;
-    [SerializeField] private CameraAutoScroll _cameraAutoScroll;
-    [SerializeField] private List<Transform> _playersRespawnPositions;
+    public class LevelManager : MonoBehaviour
+    {
+        [Header("References")]
+        [SerializeField] private LevelInstantiator _instantiator;
+        [SerializeField] private CameraAutoScroll _cameraAutoScroll;
+        [SerializeField] private List<Transform> _playersRespawnPositions;
+        
+        [Header("Fade Animation")]
+        [SerializeField] private List<Transform> _transitionsElement;
 
-    public void FadeIn()
-    {
-        throw new NotImplementedException();
-    }
-    
-    public void FadeOut()
-    {
-        throw new NotImplementedException();
-    }
-    
-    public Vector3 GetSpawnPosition(int index)
-    {
-        return _playersRespawnPositions[index % _playersRespawnPositions.Count].position;
-    }
+        [SerializeField] private Ease _inEase; 
+        [SerializeField] private Ease _outEase; 
+        [SerializeField] private Vector2 _transitionDirection;
+        [SerializeField] private float  _transitionDistance;
 
-    public void OnDrawGizmos()
-    {
-        Color color = Color.green;
-        foreach (Transform transform in _playersRespawnPositions)
+        private Sequence fadeSequence;
+        
+        public void FadeIn(float time)
         {
-            Gizmos.color = color;
-            Gizmos.DrawSphere(transform.position, 0.5f);
-            Color.RGBToHSV(color, out float h, out float s, out float v);
-            h += 0.15f;
-            color = Color.HSVToRGB(h, s, v);
+            if(fadeSequence != null)  fadeSequence.Kill();
+            fadeSequence = DOTween.Sequence();
+            foreach (Transform trans in _transitionsElement)
+            {
+                trans.localPosition = _transitionDirection * _transitionDistance;
+                fadeSequence.Join(trans.DOLocalMove(Vector3.zero, time).SetEase(_inEase));
+            }
         }
-    }
+    
+        public void FadeOut(float time)
+        {
+            if(fadeSequence != null)  fadeSequence.Kill();
+            fadeSequence = DOTween.Sequence();
+            foreach (Transform trans in _transitionsElement)
+            {
+                trans.localPosition = Vector3.zero;
+                fadeSequence.Join(trans.DOLocalMove(_transitionDirection * _transitionDistance, time).SetEase(_outEase));
+            }
+        }
+    
+        public Vector3 GetSpawnPosition(int index)
+        {
+            return _playersRespawnPositions[index % _playersRespawnPositions.Count].position;
+        }
 
-    public void Reset()
-    {
-        _instantiator.Reset();
-        _cameraAutoScroll.Reset();
-    }
+        public void OnDrawGizmos()
+        {
+            Color color = Color.green;
+            foreach (Transform transform in _playersRespawnPositions)
+            {
+                Gizmos.color = color;
+                Gizmos.DrawSphere(transform.position, 0.5f);
+                Color.RGBToHSV(color, out float h, out float s, out float v);
+                h += 0.15f;
+                color = Color.HSVToRGB(h, s, v);
+            }
+        }
 
-    public void StartLevel()
-    {
-        _cameraAutoScroll.enabled = true;
-        _instantiator.enabled = true;
-    }
-    public void Stop()
-    {
-        _cameraAutoScroll.enabled = false;
-        _instantiator.enabled = false;
+        public void Reset()
+        {
+            _instantiator.Reset();
+            _cameraAutoScroll.Reset();
+        }
+
+        public void StartLevel()
+        {
+            _cameraAutoScroll.enabled = true;
+            _instantiator.enabled = true;
+        }
+        public void Stop()
+        {
+            _cameraAutoScroll.enabled = false;
+            _instantiator.enabled = false;
+        }
     }
 }
