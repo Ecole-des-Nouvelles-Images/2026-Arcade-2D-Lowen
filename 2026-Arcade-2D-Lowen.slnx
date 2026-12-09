@@ -3,7 +3,7 @@
   <Project Path="Unity.CastVisualizer.Editor.csproj" />
   <Project Path="NaughtyAttributes.Core.csproj" />
   <Project Path="NaughtyAttributes.Editor.csproj" />
+  <Project Path="Assembly-CSharp.csproj" />
   <Project Path="Assembly-CSharp-firstpass.csproj" />
   <Project Path="Unity.CastVisualizer.Runtime.csproj" />
-  <Project Path="Assembly-CSharp.csproj" />
 </Solution>

@@ -2468,7 +2468,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1888592707999874977, guid: 44261793a4e59be4b9fa5a94ce28c448, type: 3}
       propertyPath: scrollDirection.y
-      value: -5.5
+      value: -40
       objectReference: {fileID: 0}
     - target: {fileID: 3223949210165286715, guid: 44261793a4e59be4b9fa5a94ce28c448, type: 3}
       propertyPath: m_TileSpriteArray.Array.size
@@ -2715,29 +2715,33 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8944881216387793910, guid: 44261793a4e59be4b9fa5a94ce28c448, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8944881216387793910, guid: 44261793a4e59be4b9fa5a94ce28c448, type: 3}
       propertyPath: _levelPiecesPrefab.Array.size
       value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 8944881216387793910, guid: 44261793a4e59be4b9fa5a94ce28c448, type: 3}
       propertyPath: '_levelPiecesPrefab.Array.data[0]'
       value: 
-      objectReference: {fileID: 546827903936878057, guid: 6b398f03c39acbf46a94401c4743b869, type: 3}
+      objectReference: {fileID: 546827903936878057, guid: f73bc2e26a6c0b7448f924e5f9c8bbed, type: 3}
     - target: {fileID: 8944881216387793910, guid: 44261793a4e59be4b9fa5a94ce28c448, type: 3}
       propertyPath: '_levelPiecesPrefab.Array.data[1]'
       value: 
-      objectReference: {fileID: 546827903936878057, guid: b59a8520950c910498de3ae52ea43377, type: 3}
+      objectReference: {fileID: 546827903936878057, guid: 85fde71612d87c746a4918a4a3ec654b, type: 3}
     - target: {fileID: 8944881216387793910, guid: 44261793a4e59be4b9fa5a94ce28c448, type: 3}
       propertyPath: '_levelPiecesPrefab.Array.data[2]'
       value: 
-      objectReference: {fileID: 546827903936878057, guid: 8e3fa8983dc79664593f30a6fa731aef, type: 3}
+      objectReference: {fileID: 546827903936878057, guid: 6dbd7e2e9794adb4f9fb8b9ff8f248cc, type: 3}
     - target: {fileID: 8944881216387793910, guid: 44261793a4e59be4b9fa5a94ce28c448, type: 3}
       propertyPath: '_levelPiecesPrefab.Array.data[3]'
       value: 
-      objectReference: {fileID: 546827903936878057, guid: 1327c1a5483ea374886c22685985ef45, type: 3}
+      objectReference: {fileID: 546827903936878057, guid: 47c37219cef234d44b97bf9f6babee14, type: 3}
     - target: {fileID: 8944881216387793910, guid: 44261793a4e59be4b9fa5a94ce28c448, type: 3}
       propertyPath: '_levelPiecesPrefab.Array.data[4]'
       value: 
-      objectReference: {fileID: 546827903936878057, guid: 1a9060b55254e22428ccbab2a412fb46, type: 3}
+      objectReference: {fileID: 546827903936878057, guid: 4eb11091e6b030f4aac85ebb072dcfd2, type: 3}
     - target: {fileID: 8944881216387793910, guid: 44261793a4e59be4b9fa5a94ce28c448, type: 3}
       propertyPath: '_levelPiecesPrefab.Array.data[5]'
       value: 
