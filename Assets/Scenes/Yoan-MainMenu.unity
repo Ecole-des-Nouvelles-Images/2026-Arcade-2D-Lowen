@@ -596,6 +596,30 @@ PrefabInstance:
       propertyPath: m_text
       value: Play
       objectReference: {fileID: 0}
+    - target: {fileID: 916626263832923992, guid: c6f9edfc7d7ffa04fae3417aad93cd57, type: 3}
+      propertyPath: m_fontSize
+      value: 48
+      objectReference: {fileID: 0}
+    - target: {fileID: 916626263832923992, guid: c6f9edfc7d7ffa04fae3417aad93cd57, type: 3}
+      propertyPath: m_fontColor.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 916626263832923992, guid: c6f9edfc7d7ffa04fae3417aad93cd57, type: 3}
+      propertyPath: m_fontColor.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 916626263832923992, guid: c6f9edfc7d7ffa04fae3417aad93cd57, type: 3}
+      propertyPath: m_fontColor.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 916626263832923992, guid: c6f9edfc7d7ffa04fae3417aad93cd57, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 48
+      objectReference: {fileID: 0}
+    - target: {fileID: 916626263832923992, guid: c6f9edfc7d7ffa04fae3417aad93cd57, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 2330927050273317467, guid: c6f9edfc7d7ffa04fae3417aad93cd57, type: 3}
       propertyPath: _mouseOnAnimationCurve.m_Curve.Array.size
       value: 6
@@ -817,6 +841,30 @@ PrefabInstance:
     - target: {fileID: 916626263832923992, guid: c6f9edfc7d7ffa04fae3417aad93cd57, type: 3}
       propertyPath: m_text
       value: Credits
+      objectReference: {fileID: 0}
+    - target: {fileID: 916626263832923992, guid: c6f9edfc7d7ffa04fae3417aad93cd57, type: 3}
+      propertyPath: m_fontSize
+      value: 48
+      objectReference: {fileID: 0}
+    - target: {fileID: 916626263832923992, guid: c6f9edfc7d7ffa04fae3417aad93cd57, type: 3}
+      propertyPath: m_fontColor.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 916626263832923992, guid: c6f9edfc7d7ffa04fae3417aad93cd57, type: 3}
+      propertyPath: m_fontColor.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 916626263832923992, guid: c6f9edfc7d7ffa04fae3417aad93cd57, type: 3}
+      propertyPath: m_fontColor.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 916626263832923992, guid: c6f9edfc7d7ffa04fae3417aad93cd57, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 48
+      objectReference: {fileID: 0}
+    - target: {fileID: 916626263832923992, guid: c6f9edfc7d7ffa04fae3417aad93cd57, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 2330927050273317467, guid: c6f9edfc7d7ffa04fae3417aad93cd57, type: 3}
       propertyPath: _mouseOnAnimationCurve.m_Curve.Array.size
@@ -1462,7 +1510,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 4364777264018506118, guid: 856e5e6b3aa4cee4b9e4851dcf27f179, type: 3}
+  m_Sprite: {fileID: -5271577532313447663, guid: 27ba9fcd749d28a448fb5da361cf147a, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2154,6 +2202,30 @@ PrefabInstance:
       propertyPath: m_text
       value: Back
       objectReference: {fileID: 0}
+    - target: {fileID: 916626263832923992, guid: c6f9edfc7d7ffa04fae3417aad93cd57, type: 3}
+      propertyPath: m_fontSize
+      value: 48
+      objectReference: {fileID: 0}
+    - target: {fileID: 916626263832923992, guid: c6f9edfc7d7ffa04fae3417aad93cd57, type: 3}
+      propertyPath: m_fontColor.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 916626263832923992, guid: c6f9edfc7d7ffa04fae3417aad93cd57, type: 3}
+      propertyPath: m_fontColor.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 916626263832923992, guid: c6f9edfc7d7ffa04fae3417aad93cd57, type: 3}
+      propertyPath: m_fontColor.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 916626263832923992, guid: c6f9edfc7d7ffa04fae3417aad93cd57, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 48
+      objectReference: {fileID: 0}
+    - target: {fileID: 916626263832923992, guid: c6f9edfc7d7ffa04fae3417aad93cd57, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 2330927050273317467, guid: c6f9edfc7d7ffa04fae3417aad93cd57, type: 3}
       propertyPath: _mouseOnAnimationCurve.m_Curve.Array.size
       value: 6
@@ -2439,6 +2511,30 @@ PrefabInstance:
     - target: {fileID: 916626263832923992, guid: c6f9edfc7d7ffa04fae3417aad93cd57, type: 3}
       propertyPath: m_text
       value: Settings
+      objectReference: {fileID: 0}
+    - target: {fileID: 916626263832923992, guid: c6f9edfc7d7ffa04fae3417aad93cd57, type: 3}
+      propertyPath: m_fontSize
+      value: 48
+      objectReference: {fileID: 0}
+    - target: {fileID: 916626263832923992, guid: c6f9edfc7d7ffa04fae3417aad93cd57, type: 3}
+      propertyPath: m_fontColor.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 916626263832923992, guid: c6f9edfc7d7ffa04fae3417aad93cd57, type: 3}
+      propertyPath: m_fontColor.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 916626263832923992, guid: c6f9edfc7d7ffa04fae3417aad93cd57, type: 3}
+      propertyPath: m_fontColor.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 916626263832923992, guid: c6f9edfc7d7ffa04fae3417aad93cd57, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 48
+      objectReference: {fileID: 0}
+    - target: {fileID: 916626263832923992, guid: c6f9edfc7d7ffa04fae3417aad93cd57, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 2330927050273317467, guid: c6f9edfc7d7ffa04fae3417aad93cd57, type: 3}
       propertyPath: _mouseOnAnimationCurve.m_Curve.Array.size
@@ -2922,6 +3018,30 @@ PrefabInstance:
     - target: {fileID: 916626263832923992, guid: c6f9edfc7d7ffa04fae3417aad93cd57, type: 3}
       propertyPath: m_text
       value: Leave
+      objectReference: {fileID: 0}
+    - target: {fileID: 916626263832923992, guid: c6f9edfc7d7ffa04fae3417aad93cd57, type: 3}
+      propertyPath: m_fontSize
+      value: 48
+      objectReference: {fileID: 0}
+    - target: {fileID: 916626263832923992, guid: c6f9edfc7d7ffa04fae3417aad93cd57, type: 3}
+      propertyPath: m_fontColor.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 916626263832923992, guid: c6f9edfc7d7ffa04fae3417aad93cd57, type: 3}
+      propertyPath: m_fontColor.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 916626263832923992, guid: c6f9edfc7d7ffa04fae3417aad93cd57, type: 3}
+      propertyPath: m_fontColor.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 916626263832923992, guid: c6f9edfc7d7ffa04fae3417aad93cd57, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 48
+      objectReference: {fileID: 0}
+    - target: {fileID: 916626263832923992, guid: c6f9edfc7d7ffa04fae3417aad93cd57, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 2330927050273317467, guid: c6f9edfc7d7ffa04fae3417aad93cd57, type: 3}
       propertyPath: _mouseOnAnimationCurve.m_Curve.Array.size

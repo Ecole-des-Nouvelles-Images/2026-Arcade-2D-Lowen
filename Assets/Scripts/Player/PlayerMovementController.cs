@@ -52,7 +52,9 @@ public class PlayerMovementController : MonoBehaviour
     [ReadOnly] public PlayerState playerState = PlayerState.Base;
     
     private Rigidbody2D _rb;
+    private Collider2D _collider2D;
     private Vector2 _moveInput;
+    public Vector2 MoveInput => _moveInput;
     public float xMoveInputMemory = 1;
     
     private Vector2 _dashDirection;
@@ -72,6 +74,7 @@ public class PlayerMovementController : MonoBehaviour
     void Awake()
     {
         _rb = GetComponent<Rigidbody2D>();
+        _collider2D = GetComponent<Collider2D>();
         
         _jumpBuffer = new InputBuffer(_inputBufferTime);
         _jumpBuffer.inputCompleteEvent.AddListener(Jump);
@@ -259,7 +262,8 @@ public class PlayerMovementController : MonoBehaviour
 
     public void FreezePlayer(bool freeze)
     {
-        SwitchPlayerState(freeze ? PlayerState.Frozen : PlayerState.Base, true);        
+        SwitchPlayerState(freeze ? PlayerState.Frozen : PlayerState.Base, true);
+        _collider2D.enabled = !freeze;
     }
 
 

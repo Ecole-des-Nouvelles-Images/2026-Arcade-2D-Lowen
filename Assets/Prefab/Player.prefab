@@ -520,9 +520,9 @@ GameObject:
   - component: {fileID: 6068461118798442469}
   - component: {fileID: 3448925800456303863}
   - component: {fileID: 6757251180835549360}
+  - component: {fileID: 8023966666104609614}
   - component: {fileID: 2709844319819125279}
   - component: {fileID: 4992783990515733210}
-  - component: {fileID: 8023966666104609614}
   - component: {fileID: 5991472619936232246}
   - component: {fileID: -8210017960521970120}
   m_Layer: 3
@@ -621,115 +621,6 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 1
   m_Constraints: 4
---- !u!114 &2709844319819125279
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4211340032664995011}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: af36b4fa904b96140a1b167e4dffd19c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  _rotatingPart: {fileID: 178238326879739664}
-  _animator: {fileID: 4718893453763699146}
-  _moveSpeed: 12
-  _jumpForce: 15
-  _groundFriction: 0.6
-  _airFriction: 0.15
-  _xKnockbackDecayMultiplier: 0.7
-  _yKnockbackDecayMultiplier: 0.05
-  _knockbackMultiplier: {x: 1.9, y: 0.8}
-  _raycastGroundLayer:
-    serializedVersion: 2
-    m_Bits: 64
-  _raycastGroundSize: {x: 0.99, y: 0.2}
-  _raycastGroundDistance: 0.95
-  _dashForce: 35
-  _dashTime: 0.1
-  _dashAmount: 1
-  _dashCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0.01996231
-      value: 0.35109562
-      inSlope: 1.9671046
-      outSlope: 1.9671046
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0.054842092
-    - serializedVersion: 3
-      time: 0.36197692
-      value: 0.8773837
-      inSlope: 0.5979805
-      outSlope: 0.5979805
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.13321157
-    - serializedVersion: 3
-      time: 0.768178
-      value: 0.7610946
-      inSlope: -1.819316
-      outSlope: -1.819316
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.15299349
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: -0.7465567
-      outSlope: -0.7465567
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.22312106
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  _inputBufferTime: 0.25
-  _debugUpdateDebugText: 1
-  _debugIsGroundedText: {fileID: 0}
-  _debugIsInputBufferingText: {fileID: 0}
-  _debugInBufferTimerText: {fileID: 0}
-  _debugVelocityText: {fileID: 0}
-  _debugPlayerStateText: {fileID: 0}
-  _debugDashAmountText: {fileID: 0}
-  _debugDashTimeText: {fileID: 0}
-  _debugKnockbackText: {fileID: 0}
-  _debugRandom: {fileID: 0}
-  isGrounded: 1
-  playerState: 0
-  xMoveInputMemory: 1
---- !u!114 &4992783990515733210
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4211340032664995011}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 83fc40efaa5ecfd44a412f8c46246699, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  currentOverCharge: 0
-  _knockbackForcePer100: 35
-  _damageIFrames: 0.5
-  _spawnIFrames: 2
-  testDamage: 33
-  onPlayerDeath:
-    m_PersistentCalls:
-      m_Calls: []
-  onPlayerDamage:
-    m_PersistentCalls:
-      m_Calls: []
-  isFrozen: 0
 --- !u!114 &8023966666104609614
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -864,6 +755,115 @@ MonoBehaviour:
   m_DefaultActionMap: Player
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
+--- !u!114 &2709844319819125279
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4211340032664995011}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af36b4fa904b96140a1b167e4dffd19c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  _rotatingPart: {fileID: 178238326879739664}
+  _animator: {fileID: 4718893453763699146}
+  _moveSpeed: 12
+  _jumpForce: 15
+  _groundFriction: 0.6
+  _airFriction: 0.15
+  _xKnockbackDecayMultiplier: 0.7
+  _yKnockbackDecayMultiplier: 0.05
+  _knockbackMultiplier: {x: 1.9, y: 0.8}
+  _raycastGroundLayer:
+    serializedVersion: 2
+    m_Bits: 64
+  _raycastGroundSize: {x: 0.99, y: 0.2}
+  _raycastGroundDistance: 0.95
+  _dashForce: 35
+  _dashTime: 0.1
+  _dashAmount: 1
+  _dashCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0.01996231
+      value: 0.35109562
+      inSlope: 1.9671046
+      outSlope: 1.9671046
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.054842092
+    - serializedVersion: 3
+      time: 0.36197692
+      value: 0.8773837
+      inSlope: 0.5979805
+      outSlope: 0.5979805
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.13321157
+    - serializedVersion: 3
+      time: 0.768178
+      value: 0.7610946
+      inSlope: -1.819316
+      outSlope: -1.819316
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.15299349
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: -0.7465567
+      outSlope: -0.7465567
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.22312106
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  _inputBufferTime: 0.25
+  _debugUpdateDebugText: 1
+  _debugIsGroundedText: {fileID: 0}
+  _debugIsInputBufferingText: {fileID: 0}
+  _debugInBufferTimerText: {fileID: 0}
+  _debugVelocityText: {fileID: 0}
+  _debugPlayerStateText: {fileID: 0}
+  _debugDashAmountText: {fileID: 0}
+  _debugDashTimeText: {fileID: 0}
+  _debugKnockbackText: {fileID: 0}
+  _debugRandom: {fileID: 0}
+  isGrounded: 1
+  playerState: 0
+  xMoveInputMemory: 1
+--- !u!114 &4992783990515733210
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4211340032664995011}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 83fc40efaa5ecfd44a412f8c46246699, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  currentOverCharge: 0
+  _knockbackForcePer100: 35
+  _damageIFrames: 0.5
+  _spawnIFrames: 2
+  testDamage: 33
+  onPlayerDeath:
+    m_PersistentCalls:
+      m_Calls: []
+  onPlayerDamage:
+    m_PersistentCalls:
+      m_Calls: []
+  isFrozen: 0
 --- !u!114 &5991472619936232246
 MonoBehaviour:
   m_ObjectHideFlags: 0
