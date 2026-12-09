@@ -52,6 +52,7 @@ public class PlayerMovementController : MonoBehaviour
     [ReadOnly] public PlayerState playerState = PlayerState.Base;
     
     private Rigidbody2D _rb;
+    public Rigidbody2D RB => _rb;
     private Collider2D _collider2D;
     private Vector2 _moveInput;
     public Vector2 MoveInput => _moveInput;

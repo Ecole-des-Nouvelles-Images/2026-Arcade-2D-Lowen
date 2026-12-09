@@ -34,7 +34,7 @@ public class ButtonAnimations : MonoBehaviour, IPointerEnterHandler, IPointerExi
     public void OnPointerEnter(PointerEventData eventData)
     {   
         if (!_endAnimation)
-            _seq.Join(_rect.DOScale(1.25f,0.25f).SetEase(Ease.OutCirc));
+            _seq.Join(_rect.DOScale(1.15f,0.25f).SetEase(Ease.OutCirc));
     }   
 
     public void OnPointerExit(PointerEventData eventData)

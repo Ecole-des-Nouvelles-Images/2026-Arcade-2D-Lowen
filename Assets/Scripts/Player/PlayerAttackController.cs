@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using NaughtyAttributes;
+using Player.Attack;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
@@ -20,6 +21,7 @@ public class PlayerAttackController : MonoBehaviour
     [SerializeField] private PlayerAttackType _debutType;
     
     private InputBuffer _attackBuffer;
+    private InputBuffer _specialAttackBuffer;
 
     private DamageSource _currentDamageSource;
     
@@ -29,6 +31,9 @@ public class PlayerAttackController : MonoBehaviour
     private int _currentUses = 0;
     
     public UnityEvent<PowerUp.PowerUp> onPowerUp;
+
+    [SerializeField] private Bubble _bubblePrefab;
+    private Vector2 _bubbleSpawn;
 
     public void PowerUp(PowerUp.PowerUp powerUp)
     {
@@ -40,6 +45,9 @@ public class PlayerAttackController : MonoBehaviour
     {
         _currentAttackType = _defaultAttackType;
         _attackBuffer = new InputBuffer(_inputBufferTime);
+        _attackBuffer.inputCompleteEvent.AddListener(Attack);
+
+        _specialAttackBuffer = new InputBuffer(_inputBufferTime);
         _attackBuffer.inputCompleteEvent.AddListener(Attack);
     }
 
@@ -78,6 +86,30 @@ public class PlayerAttackController : MonoBehaviour
                 _attackBuffer.RegisterInput();
             }
         }
+    }
+
+    public void OnSpecialAttack(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+        {
+            if (CanAttack())
+            {
+                SpecialAttack();
+            }
+            else
+            {
+                _attackBuffer.RegisterInput();
+            }
+        }
+    }
+
+    private void SpecialAttack()
+    {
+        var bubble = Instantiate(_bubblePrefab);
+        
+        bubble.Launch(playerMovementController.MoveInput, playerMovementController.RB.linearVelocity);
+        bubble.transform.position = new Vector2(transform.position.x, transform.position.y) + new Vector2(playerMovementController.MoveInput.x * 2.5f, playerMovementController.MoveInput.y * 3) *2;
+        
     }
 
     private void Attack()
@@ -157,6 +189,11 @@ public class PlayerAttackController : MonoBehaviour
             return false;
         }
         return true;
+    }
+
+    public void OnMove(InputAction.CallbackContext context)
+    {
+        
     }
 
     public void Reset()

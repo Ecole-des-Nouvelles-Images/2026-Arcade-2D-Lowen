@@ -566,7 +566,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 2148267530802132242, guid: 33dff5b8a270c684582f7fc333c3f0b5, type: 3}
+  m_Sprite: {fileID: 6817993819483986574, guid: 3bdfd378aa58de744a44b1cbc07e62d6, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -736,6 +736,14 @@ PrefabInstance:
       propertyPath: _startingAnimationCurve.m_Curve.Array.data[2].outSlope
       value: 2.3271604
       objectReference: {fileID: 0}
+    - target: {fileID: 3856730280448134544, guid: c6f9edfc7d7ffa04fae3417aad93cd57, type: 3}
+      propertyPath: m_Type
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3856730280448134544, guid: c6f9edfc7d7ffa04fae3417aad93cd57, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 8d93baa02fc67a6469746f5fe5fbb154, type: 3}
     - target: {fileID: 5247619816468458797, guid: c6f9edfc7d7ffa04fae3417aad93cd57, type: 3}
       propertyPath: m_Name
       value: PlayButton
@@ -974,6 +982,14 @@ PrefabInstance:
       propertyPath: _startingAnimationCurve.m_Curve.Array.data[2].outSlope
       value: 2.3271604
       objectReference: {fileID: 0}
+    - target: {fileID: 3856730280448134544, guid: c6f9edfc7d7ffa04fae3417aad93cd57, type: 3}
+      propertyPath: m_Type
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3856730280448134544, guid: c6f9edfc7d7ffa04fae3417aad93cd57, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 8d93baa02fc67a6469746f5fe5fbb154, type: 3}
     - target: {fileID: 5247619816468458797, guid: c6f9edfc7d7ffa04fae3417aad93cd57, type: 3}
       propertyPath: m_Name
       value: CreditsButton
@@ -1581,14 +1597,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.392}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 8d93baa02fc67a6469746f5fe5fbb154, type: 3}
+  m_Sprite: {fileID: 21300000, guid: fd78cf985533d28498d45649b6fd87da, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1597,7 +1613,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 0.1
 --- !u!222 &1365145179
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -2046,7 +2062,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: d58bce546a469994b8513ab6a827cf61, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 6bc73f9dd62fa5249b402205431aad25, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2055,7 +2071,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 3
+  m_PixelsPerUnitMultiplier: 0.3
 --- !u!222 &1433588985
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -2341,6 +2357,18 @@ PrefabInstance:
     - target: {fileID: 2330927050273317467, guid: c6f9edfc7d7ffa04fae3417aad93cd57, type: 3}
       propertyPath: _startingAnimationCurve.m_Curve.Array.data[2].outSlope
       value: 2.3271604
+      objectReference: {fileID: 0}
+    - target: {fileID: 3856730280448134544, guid: c6f9edfc7d7ffa04fae3417aad93cd57, type: 3}
+      propertyPath: m_Type
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3856730280448134544, guid: c6f9edfc7d7ffa04fae3417aad93cd57, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: bf2107161ab4e0443936b8e308b038ff, type: 3}
+    - target: {fileID: 3856730280448134544, guid: c6f9edfc7d7ffa04fae3417aad93cd57, type: 3}
+      propertyPath: m_PixelsPerUnitMultiplier
+      value: 1.1
       objectReference: {fileID: 0}
     - target: {fileID: 5247619816468458797, guid: c6f9edfc7d7ffa04fae3417aad93cd57, type: 3}
       propertyPath: m_Name
@@ -2644,6 +2672,14 @@ PrefabInstance:
       propertyPath: _startingAnimationCurve.m_Curve.Array.data[2].outSlope
       value: 2.3271604
       objectReference: {fileID: 0}
+    - target: {fileID: 3856730280448134544, guid: c6f9edfc7d7ffa04fae3417aad93cd57, type: 3}
+      propertyPath: m_Type
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3856730280448134544, guid: c6f9edfc7d7ffa04fae3417aad93cd57, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 8d93baa02fc67a6469746f5fe5fbb154, type: 3}
     - target: {fileID: 5247619816468458797, guid: c6f9edfc7d7ffa04fae3417aad93cd57, type: 3}
       propertyPath: m_Name
       value: SettingsButton
@@ -3151,6 +3187,14 @@ PrefabInstance:
       propertyPath: _startingAnimationCurve.m_Curve.Array.data[2].outSlope
       value: 2.3271604
       objectReference: {fileID: 0}
+    - target: {fileID: 3856730280448134544, guid: c6f9edfc7d7ffa04fae3417aad93cd57, type: 3}
+      propertyPath: m_Type
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3856730280448134544, guid: c6f9edfc7d7ffa04fae3417aad93cd57, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 8d93baa02fc67a6469746f5fe5fbb154, type: 3}
     - target: {fileID: 5247619816468458797, guid: c6f9edfc7d7ffa04fae3417aad93cd57, type: 3}
       propertyPath: m_Name
       value: LeaveButton
