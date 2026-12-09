@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: cbd0801b5c191c142a2663a34be140a3
+guid: 60144595b4b87734e855729e6a89d8ad
 importerOverride:
   nativeImporterType: 2089858483
   scriptedImporterType:
@@ -57,7 +57,7 @@ ScriptedImporter:
     flipbookColumns: 0
     ignorePngGamma: 0
     cookieMode: 0
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 0
@@ -1489,7 +1489,7 @@ ScriptedImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     forceMaximumCompressionQuality_BC6H_BC7: 0
     crunchedCompression: 0
@@ -1605,11 +1605,21 @@ ScriptedImporter:
     flatten: 0
     isImported: 1
     isVisible: 1
+  - name: "Arri\xE8re-plan"
+    spriteName: 
+    isGroup: 0
+    parentIndex: -1
+    spriteID: ac9ca6cbe40706d429b9f71f62b73616
+    layerID: 1
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
   mosaicPSDLayers: []
   rigPSDLayers: []
   sharedRigPSDLayers: []
   importFileNodeState: 1
-  platformSettingsDirtyTick: 0
+  platformSettingsDirtyTick: 639324299426269194
   spriteSizeExpandChanged: 0
   generateGOHierarchy: 0
   textureAssetName: 
