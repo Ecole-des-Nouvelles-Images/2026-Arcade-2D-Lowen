@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using DG.Tweening;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
@@ -10,6 +11,7 @@ public class MainMenuManager : MonoBehaviour
 {
     private Sequence _seq;
     private RectTransform _rect;
+    [SerializeField] private EventSystem _eventSystem;
     
     [SerializeField] private AnimationCurve _animationCurve;
     
@@ -19,9 +21,16 @@ public class MainMenuManager : MonoBehaviour
     
     [SerializeField] private List<Transform> _buttonsList;
 
-
+    private GameObject _previousSelection;
     
     private bool _startedOnce;
+
+    private void Update()
+    {
+
+        
+        Debug.Log(_eventSystem.currentSelectedGameObject.name);
+    }
 
     private void Start()
     {
