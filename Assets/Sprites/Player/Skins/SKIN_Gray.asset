@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd67d683643f475f8fdfb05cda2f2e99, type: 3}
+  m_Name: SKIN_Gray
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerSkin
+  head: {fileID: 4542665384597235727, guid: cbd0801b5c191c142a2663a34be140a3, type: 3}
+  leftLeg: {fileID: -4663298856758850074, guid: cbd0801b5c191c142a2663a34be140a3, type: 3}
+  rightLeg: {fileID: -3017535620486106639, guid: cbd0801b5c191c142a2663a34be140a3, type: 3}
+  leftArm: {fileID: 58361873218828567, guid: cbd0801b5c191c142a2663a34be140a3, type: 3}
+  rightArm: {fileID: -2010271470965028295, guid: cbd0801b5c191c142a2663a34be140a3, type: 3}
+  torso: {fileID: 2357725888739360393, guid: cbd0801b5c191c142a2663a34be140a3, type: 3}

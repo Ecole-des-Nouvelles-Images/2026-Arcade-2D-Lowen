@@ -9,6 +9,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private PlayerHealthController _playerHealthController;
     [SerializeField] private PlayerMovementController _playerMovementController;
     [SerializeField] private PlayerAttackController _playerAttackController;
+    [SerializeField] private CosmetiqueController _cosmetiqueController;
     [SerializeField] private List<SpriteRenderer> _coloredSprites;
     [Header("Debug")]
     [SerializeField] private bool _debugMode = false;
@@ -19,6 +20,7 @@ public class PlayerController : MonoBehaviour
     public PlayerHealthController PlayerHealthController => _playerHealthController;
     public PlayerMovementController PlayerMovementController => _playerMovementController;
     public PlayerAttackController PlayerAttackController => PlayerAttackController;
+    public CosmetiqueController CosmetiqueController => _cosmetiqueController;
     
 
     public void Start()

@@ -415,44 +415,24 @@ MonoBehaviour:
     m_ActionName: 'Player/Jump[/Keyboard/space]'
   - m_PersistentCalls:
       m_Calls: []
-    m_ActionId: c95b2375-e6d9-4b88-9c4c-c5e76515df4b
-    m_ActionName: 'UI/Navigate[/Keyboard/w,/Keyboard/upArrow,/Keyboard/s,/Keyboard/downArrow,/Keyboard/a,/Keyboard/leftArrow,/Keyboard/d,/Keyboard/rightArrow]'
+    m_ActionId: e38fde41-c00c-4ddb-adb6-24c387f2e381
+    m_ActionName: 'Player/SpecialAttack[/Keyboard/c]'
   - m_PersistentCalls:
       m_Calls: []
-    m_ActionId: 7607c7b6-cd76-4816-beef-bd0341cfe950
-    m_ActionName: 'UI/Submit[/Keyboard/enter]'
+    m_ActionId: 79c7d98d-c5f4-4d5d-8bd3-e3f2f0a28bdd
+    m_ActionName: 'UI/Confirm[/Mouse/leftButton,/Keyboard/enter]'
   - m_PersistentCalls:
       m_Calls: []
-    m_ActionId: 15cef263-9014-4fd5-94d9-4e4a6234a6ef
-    m_ActionName: 'UI/Cancel[/Keyboard/escape]'
+    m_ActionId: 9b5ddf5a-33ce-4775-a0c0-e9b2f9a78134
+    m_ActionName: 'UI/Back[/Mouse/rightButton,/Keyboard/backspace]'
   - m_PersistentCalls:
       m_Calls: []
-    m_ActionId: 32b35790-4ed0-4e9a-aa41-69ac6d629449
+    m_ActionId: 857f89b7-01ee-4065-94c6-faa3301189ff
+    m_ActionName: 'UI/Navigate[/Keyboard/w,/Keyboard/s,/Keyboard/a,/Keyboard/d]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 6b0ce1b1-9523-49d4-b947-ba716be80beb
     m_ActionName: 'UI/Point[/Mouse/position,/Pen/position]'
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: 3c7022bf-7922-4f7c-a998-c437916075ad
-    m_ActionName: 'UI/Click[/Mouse/leftButton,/Pen/tip]'
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: 44b200b1-1557-4083-816c-b22cbdf77ddf
-    m_ActionName: 'UI/RightClick[/Mouse/rightButton]'
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: dad70c86-b58c-4b17-88ad-f5e53adf419e
-    m_ActionName: 'UI/MiddleClick[/Mouse/middleButton]'
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: 0489e84a-4833-4c40-bfae-cea84b696689
-    m_ActionName: 'UI/ScrollWheel[/Mouse/scroll]'
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: 24908448-c609-4bc3-a128-ea258674378a
-    m_ActionName: UI/TrackedDevicePosition
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: 9caa3d8a-6b2f-4e8e-8bad-6ede561bd9be
-    m_ActionName: UI/TrackedDeviceOrientation
   m_NeverAutoSwitchControlSchemes: 1
   m_DefaultControlScheme: 
   m_DefaultActionMap: Player
@@ -582,6 +562,7 @@ MonoBehaviour:
   _playerHealthController: {fileID: 4992783990515733210}
   _playerMovementController: {fileID: 2709844319819125279}
   _playerAttackController: {fileID: -8210017960521970120}
+  _cosmetiqueController: {fileID: 0}
   _coloredSprites: []
   _debugMode: 0
   onPlayerDeath:
@@ -613,6 +594,7 @@ MonoBehaviour:
   onPowerUp:
     m_PersistentCalls:
       m_Calls: []
+  _bubblePrefab: {fileID: 0}
 --- !u!1 &4354276063594727137
 GameObject:
   m_ObjectHideFlags: 0
@@ -1577,6 +1559,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6152910983111251546}
+  - component: {fileID: 8674845692120528271}
   m_Layer: 3
   m_Name: Visual
   m_TagString: Player
@@ -1600,3 +1583,22 @@ Transform:
   - {fileID: 6566319804771906689}
   m_Father: {fileID: 178238326879739664}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8674845692120528271
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8924249723392213434}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c94c1055694018448c9b1800ca77186, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  _headRenderer: {fileID: 6510315972764438422}
+  _torsoRenderer: {fileID: 9204124579947931472}
+  _leftArmRenderer: {fileID: 9096498017424225255}
+  _rightArmRenderer: {fileID: 827950313449010984}
+  _leftLegRenderer: {fileID: 5145681947623231068}
+  _rightLegRenderer: {fileID: 686748484643974555}
+  _testSkin: {fileID: 11400000, guid: 93c1f93f0153f194baee9493a229eabb, type: 2}
