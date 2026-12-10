@@ -3,7 +3,7 @@ using DG.Tweening;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-public class ButtonAnimations : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+public class ButtonAnimations : MonoBehaviour, ISelectHandler, IDeselectHandler
 {
     private Sequence _seq;
     private RectTransform _rect;
@@ -31,13 +31,13 @@ public class ButtonAnimations : MonoBehaviour, IPointerEnterHandler, IPointerExi
         _seq.Join(_rect.DOScale(0,0.5f).SetEase(_startingAnimationCurve)).OnComplete(()=>_endAnimation = false);
     }
 
-    public void OnPointerEnter(PointerEventData eventData)
+    public void OnSelect(BaseEventData eventData)
     {   
         if (!_endAnimation)
-            _seq.Join(_rect.DOScale(1.25f,0.25f).SetEase(Ease.OutCirc));
+            _seq.Join(_rect.DOScale(1.15f,0.25f).SetEase(Ease.OutCirc));
     }   
 
-    public void OnPointerExit(PointerEventData eventData)
+    public void OnDeselect(BaseEventData eventData)
     {
         if (!_endAnimation)
             _seq.Join(_rect.DOScale(1f,0.25f).SetEase(_mouseOnAnimationCurve));
