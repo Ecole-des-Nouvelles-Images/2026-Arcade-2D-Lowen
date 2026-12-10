@@ -11,7 +11,6 @@ public class PlayerMovementController : MonoBehaviour
 {
     [Header("References"),HorizontalLine,Space(7)] 
     [SerializeField] private Transform _rotatingPart;
-    [SerializeField] private Animator _animator;
     
     [Header("Movement Settings"),HorizontalLine,Space(7)]
     [SerializeField] private float _moveSpeed;
