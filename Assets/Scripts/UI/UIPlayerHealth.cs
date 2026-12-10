@@ -22,7 +22,7 @@ public class UIPlayerHealth : MonoBehaviour
     public void UpdateHealth()
     {
         if (!_targetPlayer) return;
-        _targetText.text = $"{_targetPlayer.currentOverCharge} %";
+        _targetText.text = $"{_targetPlayer.currentOverCharge:N1} %";
     }
 
     public void Link(PlayerHealthController playerHealthController)
