@@ -22,19 +22,6 @@ public class PlayerAnimatorController : MonoBehaviour
 
     private void FixedUpdate()
     {
-        
-        
-        /*_animator.SetBool(_airborn,false);
-        _animator.SetBool(_airRise,false);
-        _animator.SetBool(_airFalling,false);
-        _animator.SetBool(_attack,false);
-        _animator.SetBool(_hai,false);*/
-        
-        
-        
-        
-        
-        
         if (!_playerController.isAlive) return;
         switch (_playerController.PlayerMovementController.playerState)
         {
