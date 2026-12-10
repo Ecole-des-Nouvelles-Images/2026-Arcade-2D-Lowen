@@ -6398,7 +6398,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 326998361134201984, guid: 6bbaebfff28c0714ba6f0db6125a69fa, type: 3}
       propertyPath: m_TileColorArray.Array.data[0].m_RefCount
-      value: 4250
+      value: 778
       objectReference: {fileID: 0}
     - target: {fileID: 326998361134201984, guid: 6bbaebfff28c0714ba6f0db6125a69fa, type: 3}
       propertyPath: m_Tiles.Array.data[10].second.m_TileIndex
