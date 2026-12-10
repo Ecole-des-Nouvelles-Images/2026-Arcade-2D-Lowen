@@ -414,7 +414,19 @@ MonoBehaviour:
     m_ActionId: f1ba0d36-48eb-4cd5-b651-1c94a6531f70
     m_ActionName: 'Player/Jump[/Keyboard/space]'
   - m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: -8210017960521970120}
+        m_TargetAssemblyTypeName: PlayerAttackController, Assembly-CSharp
+        m_MethodName: OnSpecialAttack
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
     m_ActionId: e38fde41-c00c-4ddb-adb6-24c387f2e381
     m_ActionName: 'Player/SpecialAttack[/Keyboard/c]'
   - m_PersistentCalls:
@@ -593,7 +605,7 @@ MonoBehaviour:
   onPowerUp:
     m_PersistentCalls:
       m_Calls: []
-  _bubblePrefab: {fileID: 0}
+  _bubblePrefab: {fileID: 4482875691194480775, guid: f12545103d1f81a4cba4522377483a36, type: 3}
 --- !u!1 &4354276063594727137
 GameObject:
   m_ObjectHideFlags: 0
@@ -1623,4 +1635,5 @@ MonoBehaviour:
   _airFalling: AirFalling
   _attack: Attack
   _hai: Hai
+  _dash: 
   _verticalVelocityThreshold: 2.5
