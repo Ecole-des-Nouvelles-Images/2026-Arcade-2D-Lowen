@@ -24,8 +24,12 @@ public class MenuManager : MonoBehaviour
     
     [SerializeField] private bool _isMainMenu;
     [SerializeField] private bool _isNewPanelMainMenu;
+
+    private CanvasGroup _canvasGroups;
+    [SerializeField] private bool _isLaunched;
     
     private bool _startedOnce;
+    [SerializeField] private float _nextSceneActivateButtonCooldown = 0.3f;
 
     private void Update()
     {
@@ -34,8 +38,9 @@ public class MenuManager : MonoBehaviour
 
     private void Start()
     {
+        _canvasGroups = GameObject.Find("Canvas").GetComponent<CanvasGroup>();
         _eventSystem = EventSystem.current;
-        _rect = GetComponent<RectTransform>();
+        _rect = GetComponent<RectTransform>();  
         _seq = DOTween.Sequence().SetAutoKill(false).SetEase(_animationCurve);
 
 
@@ -62,7 +67,7 @@ public class MenuManager : MonoBehaviour
         _startedOnce = true;
     }
 
-    public void StartAnimation()
+    private void StartAnimation()
     {
         //_seq = DOTween.Sequence().SetAutoKill(false).SetEase(_animationCurve);
         _seq.Play().SetEase(_animationCurve).OnComplete(() => StartCoroutine(ButtonSpawn()));
@@ -93,19 +98,41 @@ public class MenuManager : MonoBehaviour
 
     public void ChangePanel()
     {
+
+        
         ButtonDestroy();
         
         if(_isNewPanelMainMenu)
             _newPanel.GetComponent<MenuManager>()._seq.PlayForward();
-        _seq.Join(_newPanel.DOScale(1,0.5f).SetEase(_animationCurve).SetDelay(0.25f));
+        _seq.Join(_newPanel.DOScale(1,0.5f).SetEase(_animationCurve).SetDelay(0.25f).OnComplete(() =>
+        {
+                StartCoroutine(test());
+        }));
         
         StartCoroutine(_newPanel.GetComponent<MenuManager>().ButtonSpawn());
-        
+
         if (_isMainMenu)
             _seq.PlayBackwards();
         else
         {
-            _seq.Join(transform.DOScale(0,0.5f).SetEase(Ease.OutCirc));
+            _seq.Join(transform.DOScale(0, 0.5f).SetEase(Ease.OutCirc).OnComplete(() =>
+            {
+                    StartCoroutine(test());
+            }));
         }
+        _canvasGroups.interactable = false;
+    }
+
+    private IEnumerator test()
+    {
+        
+        if (_isLaunched == false)
+        {
+            _isLaunched = true;
+            yield return new WaitForSeconds(0.3f);
+            _canvasGroups.interactable = true;
+            _isLaunched = false;
+        }
+
     }
 }
