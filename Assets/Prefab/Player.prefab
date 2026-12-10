@@ -1623,4 +1623,5 @@ MonoBehaviour:
   _airFalling: AirFalling
   _attack: Attack
   _hai: Hai
+  _dash: 
   _verticalVelocityThreshold: 2.5
