@@ -79,14 +79,16 @@ public class MainMenuManager : MonoBehaviour
     private void ButtonDestroy()
     {
         foreach (var button in _buttonsList)
-        {
+        {       
             var buttonScript = button.GetComponent<ButtonAnimations>();
+            buttonScript.Seq.Kill();
             buttonScript.EndAnimation();
         }
     }
 
     public void Settings()
     {
+        _seq.Kill();
         ButtonDestroy();
         
         _seq.PlayBackwards();
