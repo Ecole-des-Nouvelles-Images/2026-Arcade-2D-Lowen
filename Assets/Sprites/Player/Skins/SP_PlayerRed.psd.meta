@@ -111,7 +111,7 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 72
-      y: 103
+      y: 102
       width: 61
       height: 64
     spriteID: d5b46ab8a3fde8447853726cff74d2c1
@@ -175,7 +175,7 @@ ScriptedImporter:
     - {x: 1, y: 3}
     - {x: 2, y: 3}
     tessellationDetail: 0
-    uvTransform: {x: 72, y: 103}
+    uvTransform: {x: 72, y: 102}
     spritePosition: {x: 98, y: 190}
   - name: torso
     originalName: 
@@ -365,7 +365,7 @@ ScriptedImporter:
     - {x: 6, y: 9}
     tessellationDetail: 0
     uvTransform: {x: 72, y: 4}
-    spritePosition: {x: 96, y: 99}
+    spritePosition: {x: 96, y: 100}
   - name: arm R
     originalName: 
     pivot: {x: 0.5, y: 0.5}
@@ -608,7 +608,7 @@ ScriptedImporter:
     - {x: 9, y: 16}
     tessellationDetail: 0
     uvTransform: {x: 144, y: 110}
-    spritePosition: {x: 158, y: 159}
+    spritePosition: {x: 160, y: 159}
   - name: arm L
     originalName: 
     pivot: {x: 0.5, y: 0.5}
@@ -1076,7 +1076,7 @@ ScriptedImporter:
     - {x: 10, y: 15}
     tessellationDetail: 0
     uvTransform: {x: 144, y: 4}
-    spritePosition: {x: 130, y: 2}
+    spritePosition: {x: 132, y: 2}
   - name: leg L
     originalName: 
     pivot: {x: 0.5, y: 0.5}
@@ -1551,7 +1551,7 @@ ScriptedImporter:
     parentIndex: 0
     spriteID: d5b46ab8a3fde8447853726cff74d2c1
     layerID: 4
-    mosaicPosition: {x: 72, y: 103}
+    mosaicPosition: {x: 72, y: 102}
     flatten: 0
     isImported: 1
     isVisible: 1
@@ -1605,12 +1605,12 @@ ScriptedImporter:
     flatten: 0
     isImported: 1
     isVisible: 1
-  - name: "Arri\xE8re-plan"
+  - name: Calque 0
     spriteName: 
     isGroup: 0
     parentIndex: -1
-    spriteID: ac9ca6cbe40706d429b9f71f62b73616
-    layerID: 1
+    spriteID: b48fd5681d4127143b8504fdca75b372
+    layerID: 28
     mosaicPosition: {x: 0, y: 0}
     flatten: 0
     isImported: 0
