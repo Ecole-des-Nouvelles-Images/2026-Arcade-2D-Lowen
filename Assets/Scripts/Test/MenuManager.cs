@@ -96,20 +96,20 @@ public class MenuManager : MonoBehaviour
         }
     }
 
-    public void ChangePanel()
+    public void ChangePanel(Transform newPanel)
     {
 
         
         ButtonDestroy();
         
         if(_isNewPanelMainMenu)
-            _newPanel.GetComponent<MenuManager>()._seq.PlayForward();
-        _seq.Join(_newPanel.DOScale(1,0.5f).SetEase(_animationCurve).SetDelay(0.25f).OnComplete(() =>
+            newPanel.GetComponent<MenuManager>()._seq.PlayForward();
+        _seq.Join(newPanel.DOScale(1,0.5f).SetEase(_animationCurve).SetDelay(0.25f).OnComplete(() =>
         {
                 StartCoroutine(test());
         }));
         
-        StartCoroutine(_newPanel.GetComponent<MenuManager>().ButtonSpawn());
+        StartCoroutine(newPanel.GetComponent<MenuManager>().ButtonSpawn());
 
         if (_isMainMenu)
             _seq.PlayBackwards();
