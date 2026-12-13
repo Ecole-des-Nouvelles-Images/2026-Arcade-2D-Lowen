@@ -21,10 +21,12 @@ public class SoundSlider : MonoBehaviour
     
     private Slider _slider;
     [SerializeField] private Sequence _seq;
+    private float _startSizeY;
 
     private void Start()
     {
         _slider = GetComponent<Slider>();
+        _startSizeY = Bar[0].rectTransform.sizeDelta.y;
     }
 
     public void ChangeValue(int value)
@@ -49,12 +51,12 @@ public class SoundSlider : MonoBehaviour
 
             if (value >= _barNumber + 1)
             {
-                _seq.Join(volumeLevel.rectTransform.DOSizeDelta(new Vector2(volumeLevel.rectTransform.sizeDelta.x, 50 + _barNumber * 10) , 0.5f).SetEase(Ease.OutElastic));
+                _seq.Join(volumeLevel.rectTransform.DOSizeDelta(new Vector2(volumeLevel.rectTransform.sizeDelta.x, _startSizeY + _barNumber * 10) , 0.5f).SetEase(Ease.OutElastic));
                 volumeLevel.sprite = BlueBar;
             }
             else
             {
-                _seq.Join(volumeLevel.rectTransform.DOSizeDelta(new Vector2(volumeLevel.rectTransform.sizeDelta.x, 50) , 0.5f).SetEase(Ease.OutBounce));
+                _seq.Join(volumeLevel.rectTransform.DOSizeDelta(new Vector2(volumeLevel.rectTransform.sizeDelta.x, _startSizeY) , 0.5f).SetEase(Ease.OutBounce));
                 volumeLevel.sprite = GreyBar;
             }
                 

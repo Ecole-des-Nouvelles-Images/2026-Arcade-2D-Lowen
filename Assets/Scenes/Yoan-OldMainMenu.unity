@@ -5571,6 +5571,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6534398040572538238, guid: c6f9edfc7d7ffa04fae3417aad93cd57, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8293585897582592684, guid: c6f9edfc7d7ffa04fae3417aad93cd57, type: 3}
       propertyPath: m_Navigation.m_Mode
       value: 4
@@ -5713,11 +5717,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8392042939192634003, guid: c6f9edfc7d7ffa04fae3417aad93cd57, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 299.0375
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8392042939192634003, guid: c6f9edfc7d7ffa04fae3417aad93cd57, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 97.19995
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8392042939192634003, guid: c6f9edfc7d7ffa04fae3417aad93cd57, type: 3}
       propertyPath: m_LocalScale.x

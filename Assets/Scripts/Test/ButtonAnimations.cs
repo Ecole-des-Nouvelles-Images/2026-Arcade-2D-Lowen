@@ -15,12 +15,13 @@ public class ButtonAnimations : MonoBehaviour, ISelectHandler, IDeselectHandler
     [SerializeField] private bool _endAnimation = false;
     
     [SerializeField] private Vector2 Size = new Vector2(1.15f, 1.15f);
-    [SerializeField] private Vector2 _oldSize;
+    private Vector2 _oldSize;
 
     private void Start()
     {
         _rect = GetComponent<RectTransform>();
         _oldSize = _rect.sizeDelta;
+        
     }
 
     public void StartAnimation()
