@@ -851,6 +851,36 @@ MonoBehaviour:
   _currentCenterPiece: {x: 0, y: 0, z: 0}
   _activeLevelPiecesType: 
   _levelPieceCulling: []
+  OnLevelPieceSpawned:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2717354339096560588}
+        m_TargetAssemblyTypeName: PowerUpSpawner, Assembly-CSharp
+        m_MethodName: SpawnPowerUp
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  OnLevelPieceDespawned:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2717354339096560588}
+        m_TargetAssemblyTypeName: PowerUpSpawner, Assembly-CSharp
+        m_MethodName: OnLevelPieceDispawned
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &4942229500915853886
 GameObject:
   m_ObjectHideFlags: 0
@@ -1019,6 +1049,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1041235347777593703}
   - {fileID: 7199177086317760584}
   - {fileID: 8105739272696820664}
   - {fileID: 4455949998956436201}
@@ -1180,3 +1211,54 @@ MonoBehaviour:
   _scrollEaseDuration: 0.45
   _scrollEaseIn: 8
   _scrollEaseOut: 9
+--- !u!1 &9073835851276316452
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1041235347777593703}
+  - component: {fileID: 2717354339096560588}
+  m_Layer: 0
+  m_Name: PowerUpSpawner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1041235347777593703
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9073835851276316452}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7483910372388563334}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2717354339096560588
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9073835851276316452}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e163b5b1eae61dc4e80d8e5a32c0c109, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PowerUpSpawner
+  _powerUpWeight:
+  - key: {fileID: 6461450890375794200, guid: d2e0cd29234b0be418626386ec569b2c, type: 3}
+    value: 1
+  - key: {fileID: 6341889632655177507, guid: 8676d31b53e67d3458993b3f306f18a6, type: 3}
+    value: 1
+  - key: {fileID: 1921825773093785523, guid: 755407e4c024e1b4b9834f373244cad8, type: 3}
+    value: 1

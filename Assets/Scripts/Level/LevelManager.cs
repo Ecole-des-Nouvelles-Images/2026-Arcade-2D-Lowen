@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using DG.Tweening;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace Level
 {
@@ -20,27 +21,27 @@ namespace Level
         [SerializeField] private Vector2 _transitionDirection;
         [SerializeField] private float  _transitionDistance;
 
-        private Sequence fadeSequence;
+        private Sequence _fadeSequence;
         
         public void FadeIn(float time)
         {
-            if(fadeSequence != null)  fadeSequence.Kill();
-            fadeSequence = DOTween.Sequence();
+            if(_fadeSequence != null)  _fadeSequence.Kill();
+            _fadeSequence = DOTween.Sequence();
             foreach (Transform trans in _transitionsElement)
             {
                 trans.localPosition = _transitionDirection * _transitionDistance;
-                fadeSequence.Join(trans.DOLocalMove(Vector3.zero, time).SetEase(_inEase));
+                _fadeSequence.Join(trans.DOLocalMove(Vector3.zero, time).SetEase(_inEase));
             }
         }
     
         public void FadeOut(float time)
         {
-            if(fadeSequence != null)  fadeSequence.Kill();
-            fadeSequence = DOTween.Sequence();
+            if(_fadeSequence != null)  _fadeSequence.Kill();
+            _fadeSequence = DOTween.Sequence();
             foreach (Transform trans in _transitionsElement)
             {
                 trans.localPosition = Vector3.zero;
-                fadeSequence.Join(trans.DOLocalMove(_transitionDirection * _transitionDistance, time).SetEase(_outEase));
+                _fadeSequence.Join(trans.DOLocalMove(_transitionDirection * _transitionDistance, time).SetEase(_outEase));
             }
         }
     

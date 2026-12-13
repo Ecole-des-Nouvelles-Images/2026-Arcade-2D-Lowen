@@ -38,7 +38,6 @@ public class PlayerAttackController : MonoBehaviour
     public void PowerUp(PowerUp.PowerUp powerUp)
     {
         onPowerUp?.Invoke(powerUp);
-        Debug.Log("Powerup atk");
     }
     
     public void Awake()

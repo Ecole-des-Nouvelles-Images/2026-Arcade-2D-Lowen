@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using DG.Tweening;
+using UnityEngine;
 
 namespace PowerUp
 {
@@ -9,6 +10,8 @@ namespace PowerUp
         protected override void ActivatePowerUp(PlayerController player)
         {
             Actions.CameraMoveMultiplier.Invoke(_cameraMoveMultiplier, _duration);
+            
+            DOTween.Sequence().AppendInterval(0.5f).OnComplete(()=> {Destroy(gameObject);});
         }
 
         protected override void ResetPowerUp()

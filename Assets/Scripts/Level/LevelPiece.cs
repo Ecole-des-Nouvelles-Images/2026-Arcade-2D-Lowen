@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Level;
 using NaughtyAttributes;
 using UnityEngine;
@@ -7,6 +8,8 @@ public class LevelPiece : MonoBehaviour
 {
     [Required] public Transform startPosition;
     [Required] public Transform endPosition;
+    [FormerlySerializedAs("powerUpSpawnPoints")] [SerializeField] private List<Transform> _powerUpSpawnPoints;
+    public List<Transform> PowerUpSpawnPoints => _powerUpSpawnPoints;
     
     [Header("Scroll Adjustment OPTIONAL AND NOT NEEDED")]
     [SerializeField] private CameraAutoScroll _scroller;
@@ -45,6 +48,16 @@ public class LevelPiece : MonoBehaviour
         
         Gizmos.color = Color.red;
         Gizmos.DrawSphere(endPosition.position, 0.5f);
+        
+        Color color = Color.salmon;
+        foreach (Transform transform in _powerUpSpawnPoints)
+        {
+            Gizmos.color = color;
+            Gizmos.DrawCube(transform.position, Vector3.one);
+            Color.RGBToHSV(color, out float h, out float s, out float v);
+            h += 0.15f;
+            color = Color.HSVToRGB(h, s, v);
+        }
         
         Gizmos.color = Color.lightCyan;
         Vector2 center = new Vector2(Mathf.Lerp(startPosition.position.x , endPosition.position.x,0.5f),

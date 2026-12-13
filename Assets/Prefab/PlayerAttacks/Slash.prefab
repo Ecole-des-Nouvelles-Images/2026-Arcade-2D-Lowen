@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 3286396990612020220}
   - component: {fileID: 4269122379983269226}
   - component: {fileID: 3538988522857403880}
-  m_Layer: 3
+  m_Layer: 0
   m_Name: Slash
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -177,7 +177,7 @@ MonoBehaviour:
   _knockBackMult: 0.6
   _damageVariationRange: {x: -7.5, y: 7.5}
   _environementTag: 
-  _canDamagePowerUp: 0
+  _canDamagePowerUp: 1
   _powerUpTag: PowerUp
   onPlayerHit:
     m_PersistentCalls:

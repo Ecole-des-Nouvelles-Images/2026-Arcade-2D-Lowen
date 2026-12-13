@@ -3818,16 +3818,20 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8944881216387793910, guid: 44261793a4e59be4b9fa5a94ce28c448, type: 3}
       propertyPath: _levelPiecesPrefab.Array.size
-      value: 2
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 8944881216387793910, guid: 44261793a4e59be4b9fa5a94ce28c448, type: 3}
       propertyPath: '_levelPiecesPrefab.Array.data[0]'
       value: 
-      objectReference: {fileID: 8134063652842248089, guid: 3f602f3cd05c38e45839934a4a2522a9, type: 3}
+      objectReference: {fileID: 2577035774723912091, guid: 074678d602324ab45b55b10dcaa36c8e, type: 3}
     - target: {fileID: 8944881216387793910, guid: 44261793a4e59be4b9fa5a94ce28c448, type: 3}
       propertyPath: '_levelPiecesPrefab.Array.data[1]'
       value: 
-      objectReference: {fileID: 7317763006024917959, guid: d4b0b2ff606571e4d81cfb38ec1097db, type: 3}
+      objectReference: {fileID: 8576365486947878048, guid: 4e89034b4d4cd9149bb581c9586bc633, type: 3}
+    - target: {fileID: 8944881216387793910, guid: 44261793a4e59be4b9fa5a94ce28c448, type: 3}
+      propertyPath: '_levelPiecesPrefab.Array.data[2]'
+      value: 
+      objectReference: {fileID: 5400968720099666160, guid: 93af885a4fdb48245b4430d9e747f9d8, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using NaughtyAttributes;
 using UnityEngine;
+using UnityEngine.Events;
 
 namespace Level
 {
@@ -11,12 +12,16 @@ namespace Level
         [SerializeField,Required] private CameraAutoScroll _cameraAutoScroll;
         [SerializeField] private bool _autoAddLevelPieces;
         [SerializeField] private int _levelPiecesDistance;
+        
     
         [Header("Read only")]
         [SerializeField,ReadOnly] private List<LevelPiece> _activeLevelPieces = new();
         [SerializeField,ReadOnly] private Vector3 _currentCenterPiece;
         [SerializeField,ReadOnly] private List<int> _activeLevelPiecesType = new();
         [SerializeField,ReadOnly] private Dictionary<int,List<LevelPiece>> _levelPieceCulling = new();
+        
+        public UnityEvent<LevelPiece> OnLevelPieceSpawned;
+        public UnityEvent<LevelPiece> OnLevelPieceDespawned;
 
         private int _currentLevelIndex;
         private Vector2 _currentCenterPosition;
@@ -81,6 +86,7 @@ namespace Level
             levelPiece.GoTo(goToPosition);
             _activeLevelPieces.Add(levelPiece);
             _activeLevelPiecesType.Add(pieceIndex);
+            OnLevelPieceSpawned.Invoke(levelPiece);
         }
     
         public void Reset()
@@ -128,6 +134,7 @@ namespace Level
                 
             _currentLevelIndex--;
             discard.gameObject.SetActive(false); 
+            OnLevelPieceDespawned.Invoke(discard);
         }
     
         [Button]
