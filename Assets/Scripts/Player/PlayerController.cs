@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.InputSystem;
 using UnityEngine.Serialization;
 
 public class PlayerController : MonoBehaviour
@@ -9,6 +10,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private PlayerHealthController _playerHealthController;
     [SerializeField] private PlayerMovementController _playerMovementController;
     [SerializeField] private PlayerAttackController _playerAttackController;
+    [SerializeField] private PlayerInput _playerInput;
     [SerializeField] private CosmetiqueController _cosmetiqueController;
     [SerializeField] private List<SpriteRenderer> _coloredSprites;
     [Header("Debug")]
@@ -21,6 +23,7 @@ public class PlayerController : MonoBehaviour
     public PlayerMovementController PlayerMovementController => _playerMovementController;
     public PlayerAttackController PlayerAttackController => PlayerAttackController;
     public CosmetiqueController CosmetiqueController => _cosmetiqueController;
+    public PlayerInput PlayerInput => _playerInput;
     
 
     public void Start()

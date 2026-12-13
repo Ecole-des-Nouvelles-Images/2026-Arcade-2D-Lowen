@@ -213,6 +213,7 @@ public class PlayerMovementController : MonoBehaviour
     }
     public void OnJump(InputAction.CallbackContext context)
     {
+        Debug.Log("OnJump");
         if (context.performed)
         {
             if (IsGrounded() && playerState == PlayerState.Base)

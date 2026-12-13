@@ -104,11 +104,14 @@ public class PlayerAttackController : MonoBehaviour
 
     private void SpecialAttack()
     {
-        var bubble = Instantiate(_bubblePrefab);
-        
-        bubble.Launch(playerMovementController.MoveInput);
-        bubble.transform.position = new Vector2(transform.position.x, transform.position.y) + new Vector2(playerMovementController.MoveInput.x * 2.5f, playerMovementController.MoveInput.y * 3) * 2;
-        
+        if(playerMovementController)
+        {
+            var bubble = Instantiate(_bubblePrefab);
+            bubble.Launch(playerMovementController.MoveInput);
+            bubble.transform.position = new Vector2(transform.position.x, transform.position.y) +
+                                        new Vector2(playerMovementController.MoveInput.x * 2.5f,
+                                            playerMovementController.MoveInput.y * 3) * 2;
+        }
     }
 
     private void Attack()

@@ -22,6 +22,7 @@ public class PlayerAnimatorController : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (!_playerController) return;
         if (!_playerController.isAlive) return;
         switch (_playerController.PlayerMovementController.playerState)
         {

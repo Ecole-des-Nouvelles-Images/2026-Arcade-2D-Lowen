@@ -573,7 +573,8 @@ MonoBehaviour:
   _playerHealthController: {fileID: 4992783990515733210}
   _playerMovementController: {fileID: 2709844319819125279}
   _playerAttackController: {fileID: -8210017960521970120}
-  _cosmetiqueController: {fileID: 0}
+  _playerInput: {fileID: 8023966666104609614}
+  _cosmetiqueController: {fileID: 8674845692120528271}
   _coloredSprites: []
   _debugMode: 0
   onPlayerDeath:

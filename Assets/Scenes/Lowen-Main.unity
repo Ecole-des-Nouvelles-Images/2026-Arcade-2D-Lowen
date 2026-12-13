@@ -1089,6 +1089,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   _baseColor: {r: 1, g: 0.7137255, b: 0.9529412, a: 1}
   _hueOffsetPerPlayer: 67
+  _playerPrefab: {fileID: 5991472619936232246, guid: 8112d42733770b040ab1a0848cec0d84, type: 3}
   _animationTime: 0.75
   _activeLevel: {fileID: 1449662937}
   _baseCamera: {fileID: 1276604511}
@@ -2773,6 +2774,10 @@ PrefabInstance:
     - target: {fileID: 3620286157366627166, guid: 6a0d43914a6b45648a96f80d3f0f769b, type: 3}
       propertyPath: m_Name
       value: LevelDebug
+      objectReference: {fileID: 0}
+    - target: {fileID: 8516036044867130771, guid: 6a0d43914a6b45648a96f80d3f0f769b, type: 3}
+      propertyPath: _scrollSpeedIncrease
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

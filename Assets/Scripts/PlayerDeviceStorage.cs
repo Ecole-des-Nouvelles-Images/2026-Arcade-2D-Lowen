@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
@@ -16,12 +17,14 @@ public class PlayerDeviceStorage : MonoBehaviour
     
     public void PlayerJoined(PlayerInput player)
     {
-        Debug.Log($"Player joined {player.gameObject.name}");
+        /*Debug.Log($"Player joined {player.gameObject.name}");
         Debug.Log($"Player joined {player.devices[0].name}");
-        Debug.Log($"Player joined {player.devices.Count}");
+        Debug.Log($"Player joined {player.devices.Count}");*/
         
         
+        if(player.devices.Count == 0) return;
         player.gameObject.name = $"Player [{player.devices[0].name}]";
+        
         OnPlayerConnected?.Invoke(player);
         
         

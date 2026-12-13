@@ -27,6 +27,11 @@ public class CosmetiqueController : MonoBehaviour
         _rightLegRenderer.sprite = skin.rightLeg;
     }
 
+    public void SetPlayerPreset(CosmetiquePreset preset)
+    {
+        if(preset.playerSkin) SetPlayerSkin(preset.playerSkin);
+    }
+    
     [Button]
     public void PutOnTestSkin()
     {

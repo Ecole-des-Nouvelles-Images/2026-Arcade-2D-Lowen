@@ -12,6 +12,7 @@ public class GameManger : MonoBehaviourSingleton<GameManger>
     [Header("Player Color Setting")]
     [SerializeField] private Color _baseColor;
     [SerializeField] private float _hueOffsetPerPlayer;
+    [SerializeField] private PlayerController _playerPrefab;
 
     [Header("Level Fading")] 
     [SerializeField] private float _animationTime;    
@@ -45,14 +46,34 @@ public class GameManger : MonoBehaviourSingleton<GameManger>
 
     private void Awake()
     {
-        PlayerDeviceStorage.OnPlayerConnected.AddListener(RegisterPlayer);
+        PlayerDeviceStorage.OnPlayerConnected.AddListener(player => RegisterPlayer(player));
+
     }
 
-    public void RegisterPlayer(PlayerInput player)
+    private void Start()
+    {
+        CheckForStaticPlayers();
+    }
+
+    public void CheckForStaticPlayers()
+    {
+        foreach(KeyValuePair<GameObject,StaticPlayer> valuePair in StaticPlayer.Players)
+        {
+            StaticPlayer staticPlayer = valuePair.Value;
+            
+            RegisterPlayer(staticPlayer.PlayerInput,staticPlayer.PlayerController);
+            Destroy(staticPlayer);
+        }
+    }
+
+    public void RegisterPlayer(PlayerInput player,PlayerController playerController = null)
     {
         if (_playerInputControllerLink.ContainsKey(player)) return;
-        
-        PlayerController pc = player.GetComponent<PlayerController>();
+        PlayerController pc = playerController;
+        if(!playerController)
+        {
+            pc = player.GetComponent<PlayerController>();
+        }
         _playerInputControllerLink.Add(player, pc);
         _playerStatus.Add(pc, false);
         pc.onPlayerDeath.AddListener(PlayerDeath);
@@ -94,7 +115,6 @@ public class GameManger : MonoBehaviourSingleton<GameManger>
                 // prompt for other players to join
             }
         }
-        
     }
     public void LevelStart()
     {
