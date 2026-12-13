@@ -18,6 +18,7 @@ namespace Player.Attack
         private Transform _playerTransform;
         private Collider2D _playerCollider;
         private bool _playerIsInBubbleCenter;
+        private bool _catchPlayer;
         
         [Range(0.1f,1)] private float knockbackForce; 
         
@@ -28,11 +29,11 @@ namespace Player.Attack
             _renderer = GetComponent<SpriteRenderer>();
         }
 
-        private void OnTriggerEnter2D(Collider2D other)
+        private void OnTriggerStay2D(Collider2D other)
         {
-            if (_bubbleLife < 0.5f) return;
-            if (!other.gameObject.CompareTag("Player")) return;
+            if (_catchPlayer|| !other.gameObject.CompareTag("Player") || _bubbleLife < 0.5f ) return;
             
+            _catchPlayer = true;
             _seq = DOTween.Sequence();
             _playerTransform = other.transform;
                 

@@ -5,41 +5,44 @@ using UnityEngine.EventSystems;
 
 public class ButtonAnimations : MonoBehaviour, ISelectHandler, IDeselectHandler
 {
-    private Sequence _seq;
+    public Sequence Seq;
     private RectTransform _rect;
     
     [SerializeField] private AnimationCurve _startingAnimationCurve;
     
     [SerializeField] private AnimationCurve _mouseOnAnimationCurve;
     
-    private bool _endAnimation = false;
+    [SerializeField] private bool _endAnimation = false;
 
     public void StartAnimation()
     {
         _rect = GetComponent<RectTransform>();
-        _seq = DOTween.Sequence();
+        Seq = DOTween.Sequence();
         
-        _seq.Join(_rect.DOScale(1,0.5f).SetEase(_startingAnimationCurve));
+        Seq.Join(_rect.DOScale(1,0.5f).SetEase(_startingAnimationCurve));
     }
     
     public void EndAnimation()
     {
         _rect = GetComponent<RectTransform>();
-        _seq = DOTween.Sequence();
+        Seq = DOTween.Sequence();
         
+        Debug.Log(gameObject.name);
         _endAnimation = true;
-        _seq.Join(_rect.DOScale(0,0.5f).SetEase(_startingAnimationCurve)).OnComplete(()=>_endAnimation = false);
+        Seq.Join(_rect.DOScale(0, 0.5f).SetEase(_startingAnimationCurve)).OnComplete(() => _endAnimation = false);
     }
 
     public void OnSelect(BaseEventData eventData)
     {   
+        Debug.Log("OnSelect");
         if (!_endAnimation)
-            _seq.Join(_rect.DOScale(1.15f,0.25f).SetEase(Ease.OutCirc));
+            Seq.Join(_rect.DOScale(1.15f,0.25f).SetEase(Ease.OutCirc));
     }   
 
     public void OnDeselect(BaseEventData eventData)
     {
+        Debug.Log("OnDeselect");
         if (!_endAnimation)
-            _seq.Join(_rect.DOScale(1f,0.25f).SetEase(_mouseOnAnimationCurve));
+            Seq.Join(_rect.DOScale(1f,0.25f).SetEase(_mouseOnAnimationCurve));
     }
 }

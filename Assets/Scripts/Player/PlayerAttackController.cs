@@ -97,7 +97,7 @@ public class PlayerAttackController : MonoBehaviour
             }
             else
             {
-                _attackBuffer.RegisterInput();
+               // _attackBuffer.RegisterInput();
             }
         }
     }
