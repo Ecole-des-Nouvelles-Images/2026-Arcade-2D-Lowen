@@ -10,16 +10,26 @@ public class ButtonAnimations : MonoBehaviour, ISelectHandler, IDeselectHandler
     
     [SerializeField] private AnimationCurve _startingAnimationCurve;
     
-    [SerializeField] private AnimationCurve _mouseOnAnimationCurve;
+    [SerializeField] private AnimationCurve _selectedAnimationCurve;
     
     [SerializeField] private bool _endAnimation = false;
+    
+    [SerializeField] private Vector2 Size = new Vector2(1.15f, 1.15f);
+    private Vector2 _oldSize;
+
+    private void Start()
+    {
+        _rect = GetComponent<RectTransform>();
+        _oldSize = _rect.sizeDelta;
+        
+    }
 
     public void StartAnimation()
     {
-        _rect = GetComponent<RectTransform>();
+
         Seq = DOTween.Sequence();
-        
-        Seq.Join(_rect.DOScale(1,0.5f).SetEase(_startingAnimationCurve));
+
+        Seq.Join(_rect.DOScale(1, 0.5f).SetEase(_startingAnimationCurve));
     }
     
     public void EndAnimation()
@@ -36,13 +46,20 @@ public class ButtonAnimations : MonoBehaviour, ISelectHandler, IDeselectHandler
     {   
         Debug.Log("OnSelect");
         if (!_endAnimation)
-            Seq.Join(_rect.DOScale(1.15f,0.25f).SetEase(Ease.OutCirc));
+            if (Size.x == Size.y)
+                Seq.Join(_rect.DOScale(Size,0.25f).SetEase(_selectedAnimationCurve));
+            else
+                Seq.Join(_rect.DOSizeDelta(_oldSize * Size, 0.25f)).SetEase(_selectedAnimationCurve);
     }   
 
     public void OnDeselect(BaseEventData eventData)
     {
         Debug.Log("OnDeselect");
         if (!_endAnimation)
-            Seq.Join(_rect.DOScale(1f,0.25f).SetEase(_mouseOnAnimationCurve));
+            if (Size.x == Size.y)
+                Seq.Join(_rect.DOScale(1f,0.25f).SetEase(_selectedAnimationCurve));
+            else
+                Seq.Join(_rect.DOSizeDelta(_oldSize, 0.25f)).SetEase(_selectedAnimationCurve);
+        
     }
 }
