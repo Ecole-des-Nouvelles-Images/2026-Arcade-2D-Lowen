@@ -5,9 +5,6 @@ using Vector3 = UnityEngine.Vector3;
 
 public class FishProjectile : ProjectileLogic
 {
-    [SerializeField] private Vector2 _launchDirection;
-    [SerializeField] private float _launchForce;
-    
     [SerializeField] private Vector2 _bounceDirection;
     [SerializeField] private float _bounceForce;
     [SerializeField] private float _lifeTime;
@@ -22,10 +19,9 @@ public class FishProjectile : ProjectileLogic
     private bool _groundBounced;
     private bool _leftBounced;
     private bool _rightBounced;
-    void Awake()
+
+    private void Awake()
     {
-        _rb = GetComponent<Rigidbody2D>();
-        _launchDirection.Normalize();
         _bounceDirection.Normalize();
     }
 
@@ -85,9 +81,6 @@ public class FishProjectile : ProjectileLogic
         {
             _rightBounced = false;
         }
-
-        
-
     }
 
     void Explode()

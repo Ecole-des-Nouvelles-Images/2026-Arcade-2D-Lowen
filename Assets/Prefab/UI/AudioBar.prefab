@@ -791,7 +791,7 @@ MonoBehaviour:
   - {fileID: 6087943284319379002}
   - {fileID: 1475595004672893743}
   GreyBar: {fileID: 21300000, guid: 41f12e97a93d8d742b78d9758331ca04, type: 3}
-  BlueBar: {fileID: 21300000, guid: 7f0669e2a3e02a3408c31774addf2e1f, type: 3}
+  BlueBar: {fileID: 21300000, guid: 1488d5eef7bc85144b930847697674b0, type: 3}
   _less: {fileID: 2138016577744038712}
   _more: {fileID: 5499084606096489969}
 --- !u!1 &8437494586853782690
