@@ -202,6 +202,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7c94c1055694018448c9b1800ca77186, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+--- !u!114 &1351956206250147231 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8023966666104609614, guid: 8112d42733770b040ab1a0848cec0d84, type: 3}
+  m_PrefabInstance: {fileID: 9050482810805102289}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5181507199120187922}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.PlayerInput
 --- !u!4 &3003416163206105396 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6068461118798442469, guid: 8112d42733770b040ab1a0848cec0d84, type: 3}
@@ -238,6 +249,7 @@ MonoBehaviour:
   _cosmetiqueController: {fileID: 430929497135174494}
   _defaultCosmetiquePreset:
     playerSkin: {fileID: 11400000, guid: 93c1f93f0153f194baee9493a229eabb, type: 2}
+  _playerInput: {fileID: 1351956206250147231}
   _componentsToDisable:
   - {fileID: 4093816849553404939}
   - {fileID: 8325447086586980585}

@@ -13,6 +13,7 @@ public class StaticPlayer : MonoBehaviour
     [Header("References")]
     [SerializeField] private CosmetiqueController _cosmetiqueController;
     [SerializeField] private CosmetiquePreset _defaultCosmetiquePreset;
+    [SerializeField] private PlayerInput _playerInput;
     [SerializeField] private List<MonoBehaviour> _componentsToDisable = new List<MonoBehaviour>();
     
     [Header("SelectionScene")]
@@ -28,7 +29,7 @@ public class StaticPlayer : MonoBehaviour
     public UnityEvent<StaticPlayer,CosmetiquePreset> OnCosmetiquePresetChanged;
     public UnityEvent<StaticPlayer> OnThisDestroy;
     
-    private PlayerInput _playerInput;
+    
     public PlayerInput PlayerInput => _playerInput;
  
     public bool IsReady
@@ -55,8 +56,6 @@ public class StaticPlayer : MonoBehaviour
         _playerController.enabled = false;
         _rigidbody2D = GetComponent<Rigidbody2D>();
         _rigidbody2D.bodyType = RigidbodyType2D.Static;
-        _playerInput = GetComponent<PlayerInput>();
-        _playerInput.DeactivateInput();
     }
 
     void OnDestroy()

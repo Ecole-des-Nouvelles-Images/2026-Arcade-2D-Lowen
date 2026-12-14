@@ -1,25 +1,63 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
+using UnityEngine.Events;
+using UnityEngine.InputSystem.UI;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 public class UIPlayerMenu : MonoBehaviour
 {
     [SerializeField] private Dictionary<PlayerSkin,Sprite> _spritesPerSkin;
-    [SerializeField] private Image _image;
+    [FormerlySerializedAs("_image")] [SerializeField] private Selection _cosmetiqueColection;
     [SerializeField] private RawImage _selectionPreview;
+    [SerializeField] private InputSystemUIInputModule _multiplayerEventSystem;
     
     public RawImage SelectionPreview => _selectionPreview;
+    public InputSystemUIInputModule MultiplayerEventSystem => _multiplayerEventSystem;
+    
+    public List<PlayerSkin> _skins = new List<PlayerSkin>();
+    private int _currentActiveIndex;
+    
+    public UnityEvent<PlayerSkin> OnChangeSkin = new();
+    public UnityEvent OnReadyToggle;
 
+    public void Awake()
+    {
+        _cosmetiqueColection.OnLeft.AddListener(() => {OnSkinSwitch(-1);});
+        _cosmetiqueColection.OnRight.AddListener(() => {OnSkinSwitch(1);});
+        _skins = _spritesPerSkin.Keys.ToList();
+
+    }
     public void SetCosmetiquePreset(CosmetiquePreset cosmetiquePreset)
     {
-        if (_spritesPerSkin.TryGetValue(cosmetiquePreset.playerSkin, out Sprite sprite))
+        SetSkin(cosmetiquePreset.playerSkin);
+    }
+
+    public void SetSkin(PlayerSkin skin)
+    {
+        if (_spritesPerSkin.TryGetValue(skin, out Sprite sprite))
         {
-            _image.sprite = sprite;
+            _cosmetiqueColection.SetSprite(sprite);
         }
         else
         {
-            _image.sprite = null;
-            _image.color = Color.magenta;
+            _cosmetiqueColection.SetSprite(null);
         }
+    } 
+    //
+    public void OnSkinSwitch(int switchIndex)
+    {
+        _currentActiveIndex += switchIndex;
+        if(_currentActiveIndex < 0) _currentActiveIndex = _spritesPerSkin.Count - 1;
+        if(_currentActiveIndex > _spritesPerSkin.Count - 1) _currentActiveIndex = 0;
+        SetSkin(_skins[_currentActiveIndex]);
+        OnChangeSkin.Invoke(_skins[_currentActiveIndex]);
+        Debug.Log(_currentActiveIndex);
+    }
+
+    public void ToggleReady()
+    {
+        OnReadyToggle.Invoke();
     }
 }

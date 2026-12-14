@@ -8,17 +8,21 @@ public class UIStaticPlayer : MonoBehaviour
     [SerializeField] private UIPlayerMenu _uiPrefab;
     [SerializeField] private RectTransform _prefabParent;
     [SerializeField,ReadOnly] private Dictionary<StaticPlayer,UIPlayerMenu> _playerUiLink = new();
-
+    
     public void OnPlayerJoined(PlayerInput playerInput)
     {
         if (playerInput.TryGetComponent(out StaticPlayer staticPlayer))
         {
             UIPlayerMenu uiPrefab = Instantiate(_uiPrefab, _prefabParent);
             _playerUiLink.Add(staticPlayer, uiPrefab);
+            uiPrefab.OnChangeSkin.AddListener(staticPlayer.SetSkin);
+            uiPrefab.OnReadyToggle.AddListener(staticPlayer.ToggleReady);
+            
             staticPlayer.transform.position = new Vector3(15 * _playerUiLink.Count,0);
             staticPlayer.gameObject.name = $"StaticPlayer_{_playerUiLink.Count}";
             staticPlayer.OnCosmetiquePresetChanged.AddListener(OnCosmetiquePresetChanged);
             staticPlayer.OnThisDestroy.AddListener(OnPlayerDestroy);
+            staticPlayer.PlayerInput.uiInputModule = uiPrefab.MultiplayerEventSystem;
             
             RenderTexture renderTexture = new RenderTexture((int)uiPrefab.SelectionPreview.rectTransform.sizeDelta.x,
                 (int)uiPrefab.SelectionPreview.rectTransform.sizeDelta.y, 24);

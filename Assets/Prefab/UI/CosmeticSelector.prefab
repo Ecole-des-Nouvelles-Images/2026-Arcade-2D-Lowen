@@ -119,19 +119,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 8474644925475293309}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1886375794508830497}
-        m_TargetAssemblyTypeName: Selection, Assembly-CSharp
-        m_MethodName: Left
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!1 &2520705215632634656
 GameObject:
   m_ObjectHideFlags: 0
@@ -251,19 +239,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 8937865044879630889}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1886375794508830497}
-        m_TargetAssemblyTypeName: Selection, Assembly-CSharp
-        m_MethodName: Right
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!1 &2677275491690575877
 GameObject:
   m_ObjectHideFlags: 0
@@ -331,7 +307,7 @@ MonoBehaviour:
       m_Calls: []
   m_Sprite: {fileID: 21300000, guid: 74086c9b0f38a034e9381f00a425d65e, type: 3}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -394,6 +370,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1183064486794469830}
+  - component: {fileID: 8385409588510010875}
   m_Layer: 5
   m_Name: CosmeticSelector
   m_TagString: Untagged
@@ -423,6 +400,27 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 200, y: 97.19998}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &8385409588510010875
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4345970339164879708}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b8077a7c9361b746a9c27bf1172e1f2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Selection
+  _playerColorImage: {fileID: 9115904859213040746}
+  _left: {fileID: 1509785705876132228}
+  _right: {fileID: 2520705215632634656}
+  OnLeft:
+    m_PersistentCalls:
+      m_Calls: []
+  OnRight:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &4707046480314144014
 GameObject:
   m_ObjectHideFlags: 0
@@ -435,7 +433,6 @@ GameObject:
   - component: {fileID: 7320220092613166138}
   - component: {fileID: 6479385884715051821}
   - component: {fileID: 6157523844786382480}
-  - component: {fileID: 1886375794508830497}
   m_Layer: 5
   m_Name: Glass
   m_TagString: Untagged
@@ -544,24 +541,3 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &1886375794508830497
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4707046480314144014}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3b8077a7c9361b746a9c27bf1172e1f2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Selection
-  PlayerColor: {fileID: 2677275491690575877}
-  Colors:
-  - {fileID: 21300000, guid: 74086c9b0f38a034e9381f00a425d65e, type: 3}
-  - {fileID: 21300000, guid: 276f2b3564f3d1c4d96d6e5f95256c56, type: 3}
-  - {fileID: 21300000, guid: 31457c7b531bb8e47a1101f4f337b715, type: 3}
-  - {fileID: 21300000, guid: c416b36b2037e354e8e5f21fda637600, type: 3}
-  _colorIndex: 0
-  _left: {fileID: 1509785705876132228}
-  _right: {fileID: 2520705215632634656}
