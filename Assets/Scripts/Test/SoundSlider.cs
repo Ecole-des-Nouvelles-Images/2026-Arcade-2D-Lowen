@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using DG.Tweening;
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.UI;
 
 public class SoundSlider : MonoBehaviour
@@ -14,6 +15,8 @@ public class SoundSlider : MonoBehaviour
 
     [SerializeField] private Image _less;
     [SerializeField] private Image _more;
+    
+    [SerializeField] private AudioMixer  _audioMixer;
     
     private float _oldValue;
 
@@ -27,11 +30,16 @@ public class SoundSlider : MonoBehaviour
     {
         _slider = GetComponent<Slider>();
         _startSizeY = Bar[0].rectTransform.sizeDelta.y;
+        
+        if (PlayerPrefs.HasKey(gameObject.name))
+            _slider.value = PlayerPrefs.GetFloat(gameObject.name);
     }
 
     public void ChangeValue(int value)
     {
-        _seq = DOTween.Sequence();
+        var volume = _slider.value;
+        _audioMixer.SetFloat(gameObject.name, volume * 18 - 80);
+        PlayerPrefs.SetFloat(gameObject.name, volume);
         
         if (_slider.value > _oldValue)
         { 
