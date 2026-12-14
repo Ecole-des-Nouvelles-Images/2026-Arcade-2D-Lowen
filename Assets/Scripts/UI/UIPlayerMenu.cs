@@ -56,6 +56,7 @@ public class UIPlayerMenu : MonoBehaviour
         Debug.Log(_currentActiveIndex);
     }
 
+    [NaughtyAttributes.Button]
     public void ToggleReady()
     {
         OnReadyToggle.Invoke();

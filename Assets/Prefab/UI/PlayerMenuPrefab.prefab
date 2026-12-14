@@ -148,16 +148,16 @@ MonoBehaviour:
   m_MoveRepeatRate: 0.1
   m_XRTrackingOrigin: {fileID: 0}
   m_ActionsAsset: {fileID: -944628639613478452, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_PointAction: {fileID: -1654692200621890270, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_MoveAction: {fileID: -8784545083839296357, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_SubmitAction: {fileID: 392368643174621059, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_CancelAction: {fileID: 7727032971491509709, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_LeftClickAction: {fileID: 3001919216989983466, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_MiddleClickAction: {fileID: -2185481485913320682, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_RightClickAction: {fileID: -4090225696740746782, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_ScrollWheelAction: {fileID: 6240969308177333660, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_TrackedDevicePositionAction: {fileID: 6564999863303420839, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_TrackedDeviceOrientationAction: {fileID: 7970375526676320489, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
+  m_PointAction: {fileID: -111701723196339491, guid: 799e6f9395d8f164d80625e6e88a2fcb, type: 3}
+  m_MoveAction: {fileID: -1983041178628912689, guid: 799e6f9395d8f164d80625e6e88a2fcb, type: 3}
+  m_SubmitAction: {fileID: 2481541413140647916, guid: 799e6f9395d8f164d80625e6e88a2fcb, type: 3}
+  m_CancelAction: {fileID: 7268199199460468247, guid: 799e6f9395d8f164d80625e6e88a2fcb, type: 3}
+  m_LeftClickAction: {fileID: 0}
+  m_MiddleClickAction: {fileID: 0}
+  m_RightClickAction: {fileID: 0}
+  m_ScrollWheelAction: {fileID: 0}
+  m_TrackedDevicePositionAction: {fileID: 0}
+  m_TrackedDeviceOrientationAction: {fileID: 0}
   m_DeselectOnBackgroundClick: 1
   m_PointerBehavior: 0
   m_CursorLockBehavior: 0
@@ -403,6 +403,10 @@ PrefabInstance:
       value: CosmeticSelector
       objectReference: {fileID: 0}
     - target: {fileID: 6157523844786382480, guid: 81490f18ef4c1604baca0e434b265c0d, type: 3}
+      propertyPath: m_Transition
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6157523844786382480, guid: 81490f18ef4c1604baca0e434b265c0d, type: 3}
       propertyPath: m_Navigation.m_SelectOnUp
       value: 
       objectReference: {fileID: 5958939353352315871}
@@ -438,6 +442,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
+    - target: {fileID: 8385409588510010875, guid: 81490f18ef4c1604baca0e434b265c0d, type: 3}
+      propertyPath: _eventSystem
+      value: 
+      objectReference: {fileID: 8867888617854836404}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -550,6 +558,14 @@ PrefabInstance:
     - target: {fileID: 4345970339164879708, guid: c8dc1f30ea8b4824fb53fc8fce83261c, type: 3}
       propertyPath: m_Name
       value: Selector
+      objectReference: {fileID: 0}
+    - target: {fileID: 5252594302271587238, guid: c8dc1f30ea8b4824fb53fc8fce83261c, type: 3}
+      propertyPath: _eventSystem
+      value: 
+      objectReference: {fileID: 8867888617854836404}
+    - target: {fileID: 6157523844786382480, guid: c8dc1f30ea8b4824fb53fc8fce83261c, type: 3}
+      propertyPath: m_Transition
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6157523844786382480, guid: c8dc1f30ea8b4824fb53fc8fce83261c, type: 3}
       propertyPath: m_Navigation.m_SelectOnUp
