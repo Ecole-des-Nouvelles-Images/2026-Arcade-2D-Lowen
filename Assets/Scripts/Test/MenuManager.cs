@@ -12,28 +12,20 @@ public class MenuManager : MonoBehaviour
 {
     private Sequence _seq;
     private RectTransform _rect;
+    private CanvasGroup _canvasGroups;
+    
+    private Button _backButton;
+    private Transform _oldPanel;
+    private GameObject _previousSelection;
 
+    [SerializeField] private RectTransform _logoRect;
+    [SerializeField] private List<Transform> _buttonsList;
+    [SerializeField] private bool _disableBusLaunched;
     
     [SerializeField] private AnimationCurve _animationCurve;
-    
-    [SerializeField] private RectTransform _logoRect;
 
-    
-    [SerializeField] private List<Transform> _buttonsList;
-
-    private GameObject _previousSelection;
-    
-
-    private CanvasGroup _canvasGroups;
-    [SerializeField] private bool _disableButtonIsLaunched;
-    
+    private bool _disableButtonIsLaunched;
     private bool _startedOnce;
-    [SerializeField] private float _nextSceneActivateButtonCooldown = 0.3f;
-
-    private List<GameObject> _currentPanel ;
-    private Transform _oldPanel;
-    
-    private Button Backbutton;
     
     private void Start()
     {
@@ -48,13 +40,10 @@ public class MenuManager : MonoBehaviour
                 .Join(_logoRect.DOAnchorMax(new Vector2(0.8f, _logoRect.anchorMax.y), 0.35f)).SetEase(_animationCurve).Pause();
 
         if (_buttonsList.Count != 0) return;
+        
         foreach (Transform button in transform)
-        {
             if (button.GetComponent<Button>())
-            {
                 _buttonsList.Add(button);
-            }   
-        }
     }
 
     private void OnConfirm(InputValue value)
@@ -72,7 +61,6 @@ public class MenuManager : MonoBehaviour
     
     private IEnumerator ButtonSpawn()
     {
-        
         foreach (var button in _buttonsList)
         {
             button.gameObject.SetActive(true);
@@ -83,30 +71,24 @@ public class MenuManager : MonoBehaviour
         }
     }
 
-    private void Update()
-    {
-        Debug.Log(Backbutton);
-    }
-
     private void OnBack(InputValue value)
     {
         Debug.Log(gameObject.name);
-        if (!Backbutton) return;
-       Backbutton.onClick.Invoke();
-       Backbutton = null;
+        if (!_backButton) return;
+       _backButton.onClick.Invoke();
     }
 
     public void BackButton(Button backButton)
     {
-        Backbutton = backButton;
+        _backButton = backButton;
+        if (!backButton)
+            _backButton = null;
     }
     
     private void ButtonDestroy()
     {
         foreach (var buttonScript in _buttonsList.Select(button => button.GetComponent<ButtonAnimations>()))
-        {
             buttonScript.EndAnimation();
-        }
     }
 
     public void ChangePanel(Transform newPanel)
@@ -132,13 +114,11 @@ public class MenuManager : MonoBehaviour
 
     private IEnumerator DisableButtons()
     {
+        if (_disableButtonIsLaunched) yield break;
         
-        if (_disableButtonIsLaunched == false)
-        {
-            _disableButtonIsLaunched = true;
-            yield return new WaitForSeconds(0.3f);
-            _canvasGroups.interactable = true;
-            _disableButtonIsLaunched = false;
-        }
+        _disableButtonIsLaunched = true;
+        yield return new WaitForSeconds(0.3f);
+        _canvasGroups.interactable = true;
+        _disableButtonIsLaunched = false;
     }
 }

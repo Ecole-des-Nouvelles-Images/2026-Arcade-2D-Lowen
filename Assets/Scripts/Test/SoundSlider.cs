@@ -8,24 +8,20 @@ using UnityEngine.UI;
 
 public class SoundSlider : MonoBehaviour
 {
+    private Sequence _seq;
+    private Slider _slider;
+    [SerializeField] private AudioMixer _audioMixer;
+    
     [SerializeField] private List<Image> Bar;
+    private int _barNumber;
+    private float _oldValue;
+    private float _startSizeY;
 
-    [SerializeField] private Sprite GreyBar;
-    [SerializeField] private Sprite BlueBar;
+    [SerializeField] private List<Sprite> _barColor;
 
     [SerializeField] private Image _less;
     [SerializeField] private Image _more;
     
-    [SerializeField] private AudioMixer  _audioMixer;
-    
-    private float _oldValue;
-
-    private int _barNumber;
-    
-    private Slider _slider;
-    [SerializeField] private Sequence _seq;
-    private float _startSizeY;
-
     private void Start()
     {
         _slider = GetComponent<Slider>();
@@ -56,19 +52,16 @@ public class SoundSlider : MonoBehaviour
         value = (int)_slider.value;
         foreach (var volumeLevel in Bar)
         {
-
             if (value >= _barNumber + 1)
             {
                 _seq.Join(volumeLevel.rectTransform.DOSizeDelta(new Vector2(volumeLevel.rectTransform.sizeDelta.x, _startSizeY + _barNumber * 10) , 0.5f).SetEase(Ease.OutElastic));
-                volumeLevel.sprite = BlueBar;
+                volumeLevel.sprite = _barColor[1];
             }
             else
             {
                 _seq.Join(volumeLevel.rectTransform.DOSizeDelta(new Vector2(volumeLevel.rectTransform.sizeDelta.x, _startSizeY) , 0.5f).SetEase(Ease.OutBounce));
-                volumeLevel.sprite = GreyBar;
+                volumeLevel.sprite = _barColor[0];
             }
-                
-            
             _barNumber++;
         }
         _barNumber = 0;

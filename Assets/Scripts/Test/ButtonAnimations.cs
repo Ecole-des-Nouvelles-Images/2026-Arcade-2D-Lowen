@@ -10,8 +10,8 @@ public class ButtonAnimations : MonoBehaviour, ISelectHandler, IDeselectHandler
     [SerializeField] private AnimationCurve _startingAnimationCurve;
     [SerializeField] private AnimationCurve _selectedAnimationCurve;
     
-    [SerializeField] private bool _endAnimation = false;
-    [SerializeField] private Vector2 Size = new Vector2(1.15f, 1.15f);
+    [SerializeField] private bool _endAnimation;
+    [SerializeField] private Vector2 Size = new(1.15f, 1.15f);
     private Vector2 _oldSize;
 
     private void Start()
@@ -31,26 +31,25 @@ public class ButtonAnimations : MonoBehaviour, ISelectHandler, IDeselectHandler
         _rect = GetComponent<RectTransform>();
         Seq = DOTween.Sequence();
         
-        Debug.Log(gameObject.name);
         _endAnimation = true;
         Seq.Join(_rect.DOScale(0, 0.5f).SetEase(_startingAnimationCurve)).OnComplete(() => _endAnimation = false);
     }
 
     public void OnSelect(BaseEventData eventData)
-    {   
-        if (!_endAnimation)
-            if (Size.x == Size.y)
-                Seq.Join(_rect.DOScale(Size,0.25f).SetEase(_selectedAnimationCurve));
-            else
-                Seq.Join(_rect.DOSizeDelta(_oldSize * Size, 0.25f)).SetEase(_selectedAnimationCurve);
+    {
+        if (_endAnimation) return;
+        if (Size.x == Size.y)
+            Seq.Join(_rect.DOScale(Size,0.25f).SetEase(_selectedAnimationCurve));
+        else
+            Seq.Join(_rect.DOSizeDelta(_oldSize * Size, 0.25f)).SetEase(_selectedAnimationCurve);
     }   
 
     public void OnDeselect(BaseEventData eventData)
     {
-        if (!_endAnimation)
-            if (Size.x == Size.y)
-                Seq.Join(_rect.DOScale(1f,0.25f).SetEase(_selectedAnimationCurve));
-            else
-                Seq.Join(_rect.DOSizeDelta(_oldSize, 0.25f)).SetEase(_selectedAnimationCurve);
+        if (_endAnimation) return;
+        if (Size.x == Size.y)
+            Seq.Join(_rect.DOScale(1f,0.25f).SetEase(_selectedAnimationCurve));
+        else
+            Seq.Join(_rect.DOSizeDelta(_oldSize, 0.25f)).SetEase(_selectedAnimationCurve);
     }
 }

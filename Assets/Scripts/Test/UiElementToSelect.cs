@@ -15,7 +15,6 @@ public class UiElementToSelect : MonoBehaviour
 
     public void JumpToElement()
     {
-        Debug.Log("JumpToElement"); 
         _eventSystem.SetSelectedGameObject(elementToSelect.gameObject);
     }
 }

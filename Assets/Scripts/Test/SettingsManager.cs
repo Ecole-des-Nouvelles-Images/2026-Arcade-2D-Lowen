@@ -7,47 +7,38 @@ using UnityEngine.UI;
 public class SettingsManager : MonoBehaviour
 {
     private Sequence _seq;
+    private EventSystem _eventSystem;
     
     [SerializeField] private RectTransform _graphicsRect;
     [SerializeField] private RectTransform _audioRect;
     [SerializeField] private RectTransform _controlRect;
 
-    [SerializeField] private Transform _selectionedTransform;
-    private bool _selectionedTransformActive;
-    private EventSystem _eventSystem;
-
-    private bool _playingAnimation;
+    [SerializeField] private Transform _selectedTransform;
+    private bool _selectedActiveTransform;
     
-    [SerializeField] private List<Slider> _audioSliders = new List<Slider>();
+    private bool _playingAnimation;
 
     private void Start()
     {
         _eventSystem = EventSystem.current;
         
-        _audioSliders[0].value = PlayerPrefs.GetFloat("MasterVolume");
-        _audioSliders[1].value = PlayerPrefs.GetFloat("SFXVolume");
-        _audioSliders[2].value = PlayerPrefs.GetFloat("MusicVolume");
-        _audioSliders[3].value = PlayerPrefs.GetFloat("EnvironmentVolume");
     }
     
     private void Update()
     {
-        if (_selectionedTransformActive)
-        {
-            _selectionedTransform.position = _eventSystem.currentSelectedGameObject.transform.position;
-            if (!_eventSystem.currentSelectedGameObject.GetComponent<Slider>())
-            {
-                _selectionedTransform.DOKill();
-                _selectionedTransformActive = false;
-                _selectionedTransform.DOScaleX(0, 0f).SetEase(Ease.OutCirc);
-            }
-        }
+        if (!_selectedActiveTransform) return;
+        _selectedTransform.position = _eventSystem.currentSelectedGameObject.transform.position;
+        
+        if (_eventSystem.currentSelectedGameObject.GetComponent<Slider>()) return;
+        _selectedTransform.DOKill();
+        _selectedActiveTransform = false;
+        _selectedTransform.DOScaleX(0, 0f).SetEase(Ease.OutCirc);
     }
     
     public void Selection()
     {
-        _selectionedTransformActive = true;
-        _selectionedTransform.DOScaleX(1, 0.25f).SetDelay(0.25f).SetEase(Ease.OutElastic);
+        _selectedActiveTransform = true;
+        _selectedTransform.DOScaleX(1, 0.25f).SetDelay(0.25f).SetEase(Ease.OutElastic);
     }
 
     //graphics button
@@ -74,11 +65,6 @@ public class SettingsManager : MonoBehaviour
         
         _playingAnimation = true;
         _seq.Append(_audioRect.DOScaleX(1, 0.25f).SetEase(Ease.OutElastic).OnComplete(()=> _playingAnimation = false));
-    }
-    
-    public void Control()
-    {
-
     }
 
     public void Back()

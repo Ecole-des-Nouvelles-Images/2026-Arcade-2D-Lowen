@@ -1,36 +1,23 @@
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using DG.Tweening;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
-using UnityEngine.UI;
 
 public class MainMenuManager : MonoBehaviour
 {
     private Sequence _seq;
     private RectTransform _rect;
-    [SerializeField] private EventSystem _eventSystem;
-    
-    [SerializeField] private AnimationCurve _animationCurve;
-    
     private RectTransform _logoRectTransform;
+    
     [SerializeField] private Transform _logoTransform;
     [SerializeField] private Transform _settingsPanel;
     
+    [SerializeField] private AnimationCurve _animationCurve;
     [SerializeField] private List<Transform> _buttonsList;
 
     private GameObject _previousSelection;
-    
     private bool _startedOnce;
-
-    private void Update()
-    {
-
-        
-        Debug.Log(_eventSystem.currentSelectedGameObject.name);
-    }
 
     private void Start()
     {
@@ -57,7 +44,7 @@ public class MainMenuManager : MonoBehaviour
         _startedOnce = true;
     }
 
-    public void StartAnimation()
+    private void StartAnimation()
     {
         //_seq = DOTween.Sequence().SetAutoKill(false).SetEase(_animationCurve);
         _seq.Play().SetEase(_animationCurve).OnComplete(() => StartCoroutine(ButtonSpawn()));

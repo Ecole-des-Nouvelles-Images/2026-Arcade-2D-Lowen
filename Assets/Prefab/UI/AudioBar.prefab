@@ -87,7 +87,7 @@ GameObject:
   - component: {fileID: 2382714740947988098}
   - component: {fileID: 1015863331690062167}
   m_Layer: 5
-  m_Name: Image
+  m_Name: Bar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -387,7 +387,7 @@ GameObject:
   - component: {fileID: 4240637543611726184}
   - component: {fileID: 1547516176934235418}
   m_Layer: 5
-  m_Name: Image (2)
+  m_Name: Bar3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -462,7 +462,7 @@ GameObject:
   - component: {fileID: 7498326014664894599}
   - component: {fileID: 5059885658307904182}
   m_Layer: 5
-  m_Name: Image (1)
+  m_Name: Bar2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -537,7 +537,7 @@ GameObject:
   - component: {fileID: 5146979239467084126}
   - component: {fileID: 1475595004672893743}
   m_Layer: 5
-  m_Name: Image (4)
+  m_Name: Bar5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -784,14 +784,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 45f24396abb27fc4a937375463969896, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  _audioMixer: {fileID: 24100000, guid: 514a6ebef60a7754b837718012c584e8, type: 2}
   Bar:
   - {fileID: 1015863331690062167}
   - {fileID: 5059885658307904182}
   - {fileID: 1547516176934235418}
   - {fileID: 6087943284319379002}
   - {fileID: 1475595004672893743}
-  GreyBar: {fileID: 21300000, guid: 41f12e97a93d8d742b78d9758331ca04, type: 3}
-  BlueBar: {fileID: 21300000, guid: 1488d5eef7bc85144b930847697674b0, type: 3}
+  _barColor:
+  - {fileID: 21300000, guid: 41f12e97a93d8d742b78d9758331ca04, type: 3}
+  - {fileID: 21300000, guid: 1488d5eef7bc85144b930847697674b0, type: 3}
   _less: {fileID: 2138016577744038712}
   _more: {fileID: 5499084606096489969}
 --- !u!1 &8437494586853782690
@@ -842,7 +844,7 @@ GameObject:
   - component: {fileID: 7091874053376401196}
   - component: {fileID: 6087943284319379002}
   m_Layer: 5
-  m_Name: Image (3)
+  m_Name: Bar4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
