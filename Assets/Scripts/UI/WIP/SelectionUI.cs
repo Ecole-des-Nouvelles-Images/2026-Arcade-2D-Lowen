@@ -19,11 +19,14 @@ public class SelectionUI : MonoBehaviour
 
     private void Update()
     {
-        _previousSelectedGameObject = _eventSystem.currentSelectedGameObject;
+        if (_previousSelectedGameObject != _eventSystem.currentSelectedGameObject)
+            Tween();
             
-        
-        _seq.Join(transform.DOMove(_eventSystem.currentSelectedGameObject.transform.position, 0.1f).SetEase(Ease.InCirc));
-        
-        //transform.position = _eventSystem.currentSelectedGameObject.transform.position;
+        _previousSelectedGameObject = _eventSystem.currentSelectedGameObject;
+    }
+
+    private void Tween()
+    {
+        _seq.Join(transform.DOMove(_eventSystem.currentSelectedGameObject.transform.position, 0.05f).SetEase(Ease.OutCirc));
     }
 }
