@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class Pufferfish : ProjectileLogic
@@ -6,6 +7,11 @@ public class Pufferfish : ProjectileLogic
     [SerializeField] private float _explosionRange = 2;
     
     [SerializeField] private LayerMask _playersLayerMask;
+
+    private void Start()
+    {
+        damageSource = GetComponent<>()
+    }
 
     private void Update()
     {
