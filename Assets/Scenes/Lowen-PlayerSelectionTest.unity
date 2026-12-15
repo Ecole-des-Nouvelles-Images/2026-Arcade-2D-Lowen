@@ -439,7 +439,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   _uiPrefab: {fileID: 4773451287772755331, guid: 18a114321b6298840b6204210e850dbf, type: 3}
   _prefabParent: {fileID: 1791069015}
+  _gameplayerScene: Lowen-Main
   _playerUiLink: []
+  _playerMenu: []
 --- !u!1 &1529796389
 GameObject:
   m_ObjectHideFlags: 0

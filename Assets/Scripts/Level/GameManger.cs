@@ -91,18 +91,19 @@ public class GameManger : MonoBehaviourSingleton<GameManger>
         pc.onPlayerDeath.AddListener(PlayerDeath);
 
         int skinIndex = 0;
-        
-        while(IsSkinIndexUsed(_playerSkins[skinIndex]))
+        if(!pc.CosmetiqueController.CurrentPlayerSkin)
         {
-            skinIndex ++;
-            if (skinIndex < 0) skinIndex = _playerSkins.Count - 1;
-            if (skinIndex > _playerSkins.Count - 1)
+            while (IsSkinIndexUsed(_playerSkins[skinIndex]))
             {
-                Debug.LogWarning("Not enough Skin");
+                skinIndex++;
+                if (skinIndex < 0) skinIndex = _playerSkins.Count - 1;
+                if (skinIndex > _playerSkins.Count - 1)
+                {
+                    Debug.LogWarning("Not enough Skin");
+                }
             }
+            pc.CosmetiqueController.SetPlayerSkin(_playerSkins[skinIndex]);
         }
-        
-        pc.CosmetiqueController.SetPlayerSkin(_playerSkins[skinIndex]);
         
         foreach (UIPlayerHealth uiPlayerHealth in _playerHealthsUI)
         {

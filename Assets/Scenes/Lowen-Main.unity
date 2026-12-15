@@ -1744,7 +1744,7 @@ MonoBehaviour:
     CustomLookAtTarget: 0
   Lens:
     FieldOfView: 40
-    OrthographicSize: 20
+    OrthographicSize: 10
     NearClipPlane: 0.1
     FarClipPlane: 5000
     Dutch: 0
@@ -2723,6 +2723,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6997169034557532084, guid: 883c39c0f9b82c04b8c14ee6008a696e, type: 3}
+      propertyPath: orthographic size
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 7068779999087859295, guid: 883c39c0f9b82c04b8c14ee6008a696e, type: 3}
       propertyPath: m_Name
       value: CinemachinBrain
@@ -2784,9 +2788,21 @@ PrefabInstance:
       propertyPath: _levelPiecesDistance
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 1746931769101131372, guid: 6a0d43914a6b45648a96f80d3f0f769b, type: 3}
+      propertyPath: Lens.OrthographicSize
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 3620286157366627166, guid: 6a0d43914a6b45648a96f80d3f0f769b, type: 3}
       propertyPath: m_Name
       value: LevelDebug
+      objectReference: {fileID: 0}
+    - target: {fileID: 8516036044867130771, guid: 6a0d43914a6b45648a96f80d3f0f769b, type: 3}
+      propertyPath: _baseScrollSpeed
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 8516036044867130771, guid: 6a0d43914a6b45648a96f80d3f0f769b, type: 3}
+      propertyPath: _scrollSpeedIncrease
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

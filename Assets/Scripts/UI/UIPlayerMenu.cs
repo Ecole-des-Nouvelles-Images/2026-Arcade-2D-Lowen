@@ -86,12 +86,12 @@ public class UIPlayerMenu : MonoBehaviour
     [NaughtyAttributes.Button]
     public void ToggleReady()
     {
-        OnReadyToggle.Invoke();
         isReady = !isReady;
         
         _multiplayerEventSystem.SetSelectedGameObject(isReady ? _readySelected.gameObject : _defaultSelected);
         
         _readyGroup.DOFade(isReady ? 1 : 0, 0.3f).SetEase(Ease.InOutCubic);
+        OnReadyToggle.Invoke();
     }
 
     public bool IsSkinIndexUsed(int index)

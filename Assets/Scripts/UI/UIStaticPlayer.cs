@@ -2,19 +2,25 @@ using System.Collections.Generic;
 using NaughtyAttributes;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class UIStaticPlayer : MonoBehaviour
 {
     [SerializeField] private UIPlayerMenu _uiPrefab;
     [SerializeField] private RectTransform _prefabParent;
+    [SerializeField,Scene] private string _gameplayerScene;
     [SerializeField,ReadOnly] private Dictionary<StaticPlayer,UIPlayerMenu> _playerUiLink = new();
-    
+    [SerializeField,ReadOnly] private List<UIPlayerMenu> _playerMenu = new();
+     
     public void OnPlayerJoined(PlayerInput playerInput)
     {
         if (playerInput.TryGetComponent(out StaticPlayer staticPlayer))
         {
             UIPlayerMenu uiPrefab = Instantiate(_uiPrefab, _prefabParent);
             _playerUiLink.Add(staticPlayer, uiPrefab);
+            _playerMenu.Add(uiPrefab);
+            uiPrefab.OnReadyToggle.AddListener(OnReady);
+            
             uiPrefab.OnChangeSkin.AddListener(staticPlayer.SetSkin);
             staticPlayer.SetSkin(uiPrefab.GetCurrentSkin());
             uiPrefab.OnReadyToggle.AddListener(staticPlayer.ToggleReady);
@@ -34,6 +40,25 @@ public class UIStaticPlayer : MonoBehaviour
         }
     }
 
+    public void OnReady()
+    {
+        Debug.Log($"OnReady, everyone ready : {IsEveryPlayerReady()} at {_playerMenu.Count} players");
+        if (IsEveryPlayerReady() && _playerMenu.Count >= 2)
+        {
+            Debug.Log("Start");
+            SceneManager.LoadScene(_gameplayerScene);
+        }
+    }
+
+
+    public bool IsEveryPlayerReady()
+    {
+        foreach (UIPlayerMenu playerMenu in _playerMenu)
+            if (!playerMenu.isReady)
+                return false;
+        return true;
+    }
+    
     public void OnDestroy()
     {
         foreach (StaticPlayer staticPlayer in _playerUiLink.Keys)
