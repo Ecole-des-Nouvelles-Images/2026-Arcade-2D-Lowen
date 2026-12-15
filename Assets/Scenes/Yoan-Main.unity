@@ -1300,9 +1300,17 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: -8210017960521970120, guid: 8112d42733770b040ab1a0848cec0d84, type: 3}
+      propertyPath: _debutType
+      value: 
+      objectReference: {fileID: 11400000, guid: a7945011736a93b4d9f4f88a70492a94, type: 2}
+    - target: {fileID: -8210017960521970120, guid: 8112d42733770b040ab1a0848cec0d84, type: 3}
       propertyPath: _bubblePrefab
       value: 
       objectReference: {fileID: 4482875691194480775, guid: f12545103d1f81a4cba4522377483a36, type: 3}
+    - target: {fileID: -8210017960521970120, guid: 8112d42733770b040ab1a0848cec0d84, type: 3}
+      propertyPath: _currentAttackType
+      value: 
+      objectReference: {fileID: 11400000, guid: a7945011736a93b4d9f4f88a70492a94, type: 2}
     - target: {fileID: 1354646358038134566, guid: 8112d42733770b040ab1a0848cec0d84, type: 3}
       propertyPath: m_LocalRotation.w
       value: 0.9999992
@@ -1758,7 +1766,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 20
+  orthographic size: 15
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -2683,7 +2691,7 @@ TilemapRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 708db1fc827d52342b2b29030e689fd0, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
