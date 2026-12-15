@@ -1090,6 +1090,19 @@ MonoBehaviour:
   _baseColor: {r: 1, g: 0.7137255, b: 0.9529412, a: 1}
   _hueOffsetPerPlayer: 67
   _playerPrefab: {fileID: 5991472619936232246, guid: 8112d42733770b040ab1a0848cec0d84, type: 3}
+  _playerSkins:
+  - {fileID: 11400000, guid: d10722b683ecf8942b734e51871287d9, type: 2}
+  - {fileID: 11400000, guid: 99257e7d531553545bc0056f064c8cbf, type: 2}
+  - {fileID: 11400000, guid: 4e96b370f76bac547a0d4b14fdcb14f1, type: 2}
+  - {fileID: 11400000, guid: 3b52a804daff65a4482c31741143a59c, type: 2}
+  - {fileID: 11400000, guid: cf3f4fdc61abef244bc4a0e60f1c98ad, type: 2}
+  - {fileID: 11400000, guid: fcf38e63298d4e04bae64a3d2cfbf09b, type: 2}
+  - {fileID: 11400000, guid: 5b014b5d750974b44bdc7253727243a6, type: 2}
+  - {fileID: 11400000, guid: 8a57e9e9912306d4d9da233cdf274f1e, type: 2}
+  - {fileID: 11400000, guid: a05ec6b9d753a3043ba7c2058f48503d, type: 2}
+  - {fileID: 11400000, guid: 93c1f93f0153f194baee9493a229eabb, type: 2}
+  - {fileID: 11400000, guid: 0910c3494e091ab4aa573fcc02dfb7c8, type: 2}
+  - {fileID: 11400000, guid: 1101e8b1a33e47d4ba10312cf507864a, type: 2}
   _animationTime: 0.75
   _activeLevel: {fileID: 1449662937}
   _baseCamera: {fileID: 1276604511}
@@ -2774,10 +2787,6 @@ PrefabInstance:
     - target: {fileID: 3620286157366627166, guid: 6a0d43914a6b45648a96f80d3f0f769b, type: 3}
       propertyPath: m_Name
       value: LevelDebug
-      objectReference: {fileID: 0}
-    - target: {fileID: 8516036044867130771, guid: 6a0d43914a6b45648a96f80d3f0f769b, type: 3}
-      propertyPath: _scrollSpeedIncrease
-      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

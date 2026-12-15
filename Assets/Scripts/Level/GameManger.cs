@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using DG.Tweening;
 using Level;
 using NaughtyAttributes;
@@ -13,6 +14,7 @@ public class GameManger : MonoBehaviourSingleton<GameManger>
     [SerializeField] private Color _baseColor;
     [SerializeField] private float _hueOffsetPerPlayer;
     [SerializeField] private PlayerController _playerPrefab;
+    [SerializeField] private List<PlayerSkin> _playerSkins;
 
     [Header("Level Fading")] 
     [SerializeField] private float _animationTime;    
@@ -66,6 +68,16 @@ public class GameManger : MonoBehaviourSingleton<GameManger>
         }
     }
 
+    public bool IsSkinIndexUsed(PlayerSkin skin)
+    {
+        foreach (PlayerController player in _playerStatus.Keys.ToList())
+        {
+            if (skin == player.CosmetiqueController.CurrentPlayerSkin) return true;
+        }
+
+        return false;
+    }
+
     public void RegisterPlayer(PlayerInput player,PlayerController playerController = null)
     {
         if (_playerInputControllerLink.ContainsKey(player)) return;
@@ -77,19 +89,27 @@ public class GameManger : MonoBehaviourSingleton<GameManger>
         _playerInputControllerLink.Add(player, pc);
         _playerStatus.Add(pc, false);
         pc.onPlayerDeath.AddListener(PlayerDeath);
+
+        int skinIndex = 0;
         
-        Color.RGBToHSV(_baseColor,  out float h, out float s, out float v);
-        float newH = h + (_hueOffsetPerPlayer / 255 * (_playerInputControllerLink.Count - 1));
-        newH -= Mathf.Floor(newH);
-        //Debug.Log($"h: {newH}, s: {s}, v: {v}");
-        Color color = Color.HSVToRGB( newH, s, v);
-        pc.SetColor(color);
+        while(IsSkinIndexUsed(_playerSkins[skinIndex]))
+        {
+            skinIndex ++;
+            if (skinIndex < 0) skinIndex = _playerSkins.Count - 1;
+            if (skinIndex > _playerSkins.Count - 1)
+            {
+                Debug.LogWarning("Not enough Skin");
+            }
+        }
+        
+        pc.CosmetiqueController.SetPlayerSkin(_playerSkins[skinIndex]);
+        
         foreach (UIPlayerHealth uiPlayerHealth in _playerHealthsUI)
         {
             if (!uiPlayerHealth.IsLinked)
             {
                 uiPlayerHealth.Link(pc.PlayerHealthController);
-                uiPlayerHealth.SetColor(color);
+                //uiPlayerHealth.SetColor(color);
                 break;
             }
         }

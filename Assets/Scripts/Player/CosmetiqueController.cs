@@ -16,6 +16,9 @@ public class CosmetiqueController : MonoBehaviour
     [Header("Debug")] 
     [SerializeField] private PlayerSkin _testSkin;
     
+    private PlayerSkin _currentPlayerSkin;
+
+    public PlayerSkin CurrentPlayerSkin => _currentPlayerSkin;
     
     public void SetPlayerSkin(PlayerSkin skin)
     {
@@ -25,6 +28,7 @@ public class CosmetiqueController : MonoBehaviour
         _rightArmRenderer.sprite = skin.rightArm;
         _leftLegRenderer.sprite = skin.leftLeg;
         _rightLegRenderer.sprite = skin.rightLeg;
+        _currentPlayerSkin = skin;
     }
 
     public void SetPlayerPreset(CosmetiquePreset preset)

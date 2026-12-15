@@ -16,13 +16,14 @@ public class UIStaticPlayer : MonoBehaviour
             UIPlayerMenu uiPrefab = Instantiate(_uiPrefab, _prefabParent);
             _playerUiLink.Add(staticPlayer, uiPrefab);
             uiPrefab.OnChangeSkin.AddListener(staticPlayer.SetSkin);
+            staticPlayer.SetSkin(uiPrefab.GetCurrentSkin());
             uiPrefab.OnReadyToggle.AddListener(staticPlayer.ToggleReady);
             
             staticPlayer.transform.position = new Vector3(15 * _playerUiLink.Count,0);
             staticPlayer.gameObject.name = $"StaticPlayer_{_playerUiLink.Count}";
             staticPlayer.OnCosmetiquePresetChanged.AddListener(OnCosmetiquePresetChanged);
             staticPlayer.OnThisDestroy.AddListener(OnPlayerDestroy);
-            staticPlayer.PlayerInput.uiInputModule = uiPrefab.MultiplayerEventSystem;
+            staticPlayer.PlayerInput.uiInputModule = uiPrefab.InputModule;
             
             RenderTexture renderTexture = new RenderTexture((int)uiPrefab.SelectionPreview.rectTransform.sizeDelta.x,
                 (int)uiPrefab.SelectionPreview.rectTransform.sizeDelta.y, 24);

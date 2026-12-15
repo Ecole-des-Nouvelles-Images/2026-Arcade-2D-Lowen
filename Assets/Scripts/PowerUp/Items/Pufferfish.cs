@@ -10,7 +10,7 @@ public class Pufferfish : ProjectileLogic
 
     private void Start()
     {
-        damageSource = GetComponent<>()
+        
     }
 
     private void Update()
