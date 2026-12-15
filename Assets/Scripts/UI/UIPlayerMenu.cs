@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using DG.Tweening;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem.UI;
@@ -10,6 +11,7 @@ public class UIPlayerMenu : MonoBehaviour
 {
     [SerializeField] private Dictionary<PlayerSkin,Sprite> _spritesPerSkin;
     [FormerlySerializedAs("_image")] [SerializeField] private Selection _cosmetiqueColection;
+    [SerializeField] private CanvasGroup _readyGroup; 
     [SerializeField] private RawImage _selectionPreview;
     [SerializeField] private InputSystemUIInputModule _multiplayerEventSystem;
     
@@ -21,6 +23,8 @@ public class UIPlayerMenu : MonoBehaviour
     
     public UnityEvent<PlayerSkin> OnChangeSkin = new();
     public UnityEvent OnReadyToggle;
+
+    public bool isReady;
 
     public void Awake()
     {
@@ -60,5 +64,8 @@ public class UIPlayerMenu : MonoBehaviour
     public void ToggleReady()
     {
         OnReadyToggle.Invoke();
+        isReady = !isReady;
+        
+        _readyGroup.DOFade(isReady ? 1 : 0, 0.3f).SetEase(Ease.InOutCubic);
     }
 }
