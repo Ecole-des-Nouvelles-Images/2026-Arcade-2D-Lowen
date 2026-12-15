@@ -7,6 +7,7 @@ using NaughtyAttributes;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Random = UnityEngine.Random;
 
 public class GameManger : MonoBehaviourSingleton<GameManger>
 {
@@ -90,7 +91,7 @@ public class GameManger : MonoBehaviourSingleton<GameManger>
         _playerStatus.Add(pc, false);
         pc.onPlayerDeath.AddListener(PlayerDeath);
 
-        int skinIndex = 0;
+        int skinIndex = Random.Range(0, _playerSkins.Count-1);
         if(!pc.CosmetiqueController.CurrentPlayerSkin)
         {
             while (IsSkinIndexUsed(_playerSkins[skinIndex]))
