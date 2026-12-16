@@ -132,6 +132,10 @@ public class PlayerAttackController : MonoBehaviour
                 ProjectileLogic projectile = Instantiate(_currentAttackType.projectileLogic);
                 projectile.transform.position = _attackPoint.position;
                 projectile.Launch(playerMovementController.xMoveInputMemory);
+                
+                if (projectile.TryGetComponent<Pufferfish>(out Pufferfish pufferfish))
+                    pufferfish.Player(gameObject);
+                
                 _currentDamageSource = projectile.damageSource;
             }
             else

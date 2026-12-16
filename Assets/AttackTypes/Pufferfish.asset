@@ -16,7 +16,7 @@ MonoBehaviour:
   attackUptime: 0
   isProjectile: 1
   attackPrefab: {fileID: 0}
-  projectileLogic: {fileID: 0}
+  projectileLogic: {fileID: 559673738192641557, guid: 61f50f36a724b0b4ebf35f58c2bcb018, type: 3}
   isLimited: 1
   maxUses: 1
   overrideAnimator: {fileID: 0}

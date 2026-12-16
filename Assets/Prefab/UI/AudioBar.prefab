@@ -785,7 +785,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   _audioMixer: {fileID: 24100000, guid: 514a6ebef60a7754b837718012c584e8, type: 2}
-  Bar:
+  _bar:
   - {fileID: 1015863331690062167}
   - {fileID: 5059885658307904182}
   - {fileID: 1547516176934235418}
