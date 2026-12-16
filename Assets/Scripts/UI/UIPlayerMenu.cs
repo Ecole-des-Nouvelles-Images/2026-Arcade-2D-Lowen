@@ -13,19 +13,20 @@ public class UIPlayerMenu : MonoBehaviour
 {
     public static List<UIPlayerMenu> PlayerMenus = new();
     
-    [SerializeField] private Dictionary<PlayerSkin,Sprite> _spritesPerSkin;
     [SerializeField] private GameObject _defaultSelected;
     [SerializeField] private Button _readySelected;
-    [SerializeField] private Selection _cosmetiqueColection;
+    [SerializeField] private Selection _skinSelection;
+    [SerializeField] private UIGradientHelper _skinGradientHelper;
     [SerializeField] private CanvasGroup _readyGroup; 
     [SerializeField] private RawImage _selectionPreview;
     [SerializeField] private InputSystemUIInputModule _inputModule;
     [SerializeField] private MultiplayerEventSystem _multiplayerEventSystem;
+    public List<PlayerSkin> _skins = new List<PlayerSkin>();
     
     public RawImage SelectionPreview => _selectionPreview;
     public InputSystemUIInputModule InputModule => _inputModule;
     
-    public List<PlayerSkin> _skins = new List<PlayerSkin>();
+    
 
     public int CurrentActiveIndex => _currentActiveIndex;
 
@@ -38,9 +39,8 @@ public class UIPlayerMenu : MonoBehaviour
 
     public void Awake()
     {
-        _cosmetiqueColection.OnLeft.AddListener(() => {OnSkinSwitch(-1);});
-        _cosmetiqueColection.OnRight.AddListener(() => {OnSkinSwitch(1);});
-        _skins = _spritesPerSkin.Keys.ToList();
+        _skinSelection.OnLeft.AddListener(() => {OnSkinSwitch(-1);});
+        _skinSelection.OnRight.AddListener(() => {OnSkinSwitch(1);});
         _readySelected.onClick.AddListener(ToggleReady);
         PlayerMenus.Add(this);
     }
@@ -57,14 +57,7 @@ public class UIPlayerMenu : MonoBehaviour
 
     public void SetSkin(PlayerSkin skin)
     {
-        if (_spritesPerSkin.TryGetValue(skin, out Sprite sprite))
-        {
-            _cosmetiqueColection.SetSprite(sprite);
-        }
-        else
-        {
-            _cosmetiqueColection.SetSprite(null);
-        }
+        _skinGradientHelper.SetMaterialColor(skin);
     } 
     public void OnSkinSwitch(int switchIndex)
     {
@@ -72,8 +65,8 @@ public class UIPlayerMenu : MonoBehaviour
         while(IsSkinIndexUsed(newIndex))
         {
             newIndex += switchIndex;
-            if (newIndex < 0) newIndex = _spritesPerSkin.Count - 1;
-            if (newIndex > _spritesPerSkin.Count - 1) newIndex = 0;
+            if (newIndex < 0) newIndex = _skins.Count - 1;
+            if (newIndex > _skins.Count - 1) newIndex = 0;
         }
         
         _currentActiveIndex = newIndex;

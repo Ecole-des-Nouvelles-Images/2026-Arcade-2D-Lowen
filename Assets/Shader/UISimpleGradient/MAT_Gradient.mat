@@ -58,8 +58,8 @@ Material:
     m_Colors:
     - _ClipRect: {r: 0, g: 0, b: 0, a: 0}
     - _GradientDirection: {r: 0, g: 1, b: 0, a: 0}
-    - _HighColor: {r: 0.2688679, g: 1, b: 0.71020323, a: 1}
-    - _LowColor: {r: 0.7019608, g: 0.81653273, b: 1, a: 1}
-    - _MidColor: {r: 0.4198113, g: 0.9500217, b: 1, a: 1}
+    - _HighColor: {r: 0.10980392, g: 0.101960786, b: 0.16862746, a: 1}
+    - _LowColor: {r: 0.4509804, g: 0.44705883, b: 0.49019608, a: 1}
+    - _MidColor: {r: 0.2, g: 0.19215687, b: 0.24705882, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
