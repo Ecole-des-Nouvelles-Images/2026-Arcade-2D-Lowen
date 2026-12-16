@@ -18,11 +18,11 @@ namespace UI.WIP
         
         [SerializeField] private float _animationTime = 0.5f;
     
-        private Button _backButton;
+        public Button _backButton;
         private Transform _oldPanel;
         private GameObject _previousSelection;
 
-        [SerializeField] private RectTransform _logoRect;
+        [SerializeField] private RectTransform _blackRect;
         [SerializeField] private List<Transform> _buttonsList;
         [SerializeField] private bool _disableBusLaunched;
         [SerializeField] private AnimationCurve _animationCurve;
@@ -47,12 +47,12 @@ namespace UI.WIP
 
         private void PanelSpawning(MenuManager2 newPanel)
         {
-            newPanel._seq.Join(newPanel.transform.DOScale(1, newPanel._animationTime).SetEase(Ease.OutCirc));
+            newPanel._seq.Join(newPanel.transform.DOScale(1, newPanel._animationTime).SetEase(_animationCurve));
         }
 
         private void PanelDespawn()
         {
-            _seq.Join(transform.DOScale(0, _animationTime).SetEase(Ease.OutCirc));
+            _seq.Join(transform.DOScale(0, _animationTime/2f).SetEase(Ease.InCirc));
         }
 
         public void ChangePanel(GameObject newPanel)
@@ -60,7 +60,15 @@ namespace UI.WIP
             var newPanelMenuManager = newPanel.GetComponent<MenuManager2>();
             
             newPanelMenuManager.PanelSpawning(newPanelMenuManager);
-            if (_fixedPanel) return;
+            
+            if (_fixedPanel)
+            {
+                _seq.Join(_blackRect.GetComponent<Image>().DOFade(0.75f, _animationTime/2).SetEase(Ease.OutCubic));
+                return;
+            }
+
+            _seq.Join(_blackRect.GetComponent<Image>().DOFade(0, _animationTime).SetEase(Ease.OutCubic));
+            
             PanelDespawn();
             
         }
@@ -70,7 +78,8 @@ namespace UI.WIP
             Debug.Log(gameObject.name);
             if (!_backButton) return;
             _backButton.onClick.Invoke();
-            
+            //faire attention en bas 
+            _backButton = null;
         }
         
         public void BackButton(Button backButton)

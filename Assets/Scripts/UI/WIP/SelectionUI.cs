@@ -27,6 +27,6 @@ public class SelectionUI : MonoBehaviour
 
     private void Tween()
     {
-        _seq.Join(transform.DOMove(_eventSystem.currentSelectedGameObject.transform.position, 0.05f).SetEase(Ease.OutCirc));
+        _seq.Join(transform.DOMove(_eventSystem.currentSelectedGameObject.transform.position, 0.25f).SetEase(Ease.OutQuint));
     }
 }
