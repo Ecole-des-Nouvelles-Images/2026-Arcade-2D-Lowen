@@ -28,12 +28,18 @@ public class TaskBar : MonoBehaviour
     private void Update()
     {
         _BButton.gameObject.SetActive(_menuManager._backButton != null);
-        
-        if (_eventSystem.currentSelectedGameObject.name == "PlayButton")
-            _AText.text = AText[0];
-        else if (_eventSystem.currentSelectedGameObject.name == "LeaveButton")
-            _AText.text = AText[1];
-        else 
-            _AText.text = AText[2];
+        if (_eventSystem.currentSelectedGameObject == null) return;
+        switch (_eventSystem.currentSelectedGameObject.name)
+        {
+            case "PlayButton":
+                _AText.text = AText[0];
+                break;
+            case "LeaveButton":
+                _AText.text = AText[1];
+                break;
+            default:
+                _AText.text = AText[2];
+                break;
+        }
     }
 }

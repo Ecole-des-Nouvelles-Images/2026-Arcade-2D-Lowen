@@ -52,7 +52,7 @@ namespace Player.Attack
 
             if (!_renderer.enabled) return;
             
-            _playerCollider = Physics2D.OverlapBox(new Vector2(transform.position.x, transform.position.y + 1.25f), new Vector2(3,1),180 , _playerLayer );
+            _playerCollider = Physics2D.OverlapBox(new Vector2(transform.position.x, transform.position.y + 1.25f), new Vector2(3,1),180 , _playerLayer);
             if (_playerCollider)
             {
                 _playerCollider.attachedRigidbody.AddForce(new Vector2(0, 10), ForceMode2D.Impulse);

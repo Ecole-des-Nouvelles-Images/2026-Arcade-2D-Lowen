@@ -7,7 +7,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Utilities;
 using UnityEngine.UI;
 
-public class ConnectingMenu : MonoBehaviour
+public class ConnexionMenuManager : MonoBehaviour
 {
     private Sequence _seq;
     private EventSystem _eventSystem;
@@ -24,7 +24,6 @@ public class ConnectingMenu : MonoBehaviour
         InputSystem.onAnyButtonPress.CallOnce(currentAction =>
         {
             _eventSystem =  EventSystem.current;
-            
             
             if (_inputPressed) return;
             _inputPressed = true;

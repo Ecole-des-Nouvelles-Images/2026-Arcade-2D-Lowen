@@ -19,7 +19,10 @@ public class Pufferfish : ProjectileLogic
 
     private void Start()
     {
-        _oldMoveInput = Vector2.right;
+        _player.GetComponent<PlayerMovementController>().FreezePlayer(true);
+        Debug.Log(_player.transform.GetChild(0).gameObject.name);
+        _oldMoveInput.x = _player.transform.GetChild(0).rotation.y != 0 ? -1 : 1;
+        _oldMoveInput.y = _player.GetComponent<PlayerMovementController>().MoveInput.y;
     }
 
     private void Update()
@@ -29,20 +32,12 @@ public class Pufferfish : ProjectileLogic
             Explosion();
         
         var aa = Physics2D.OverlapCircle(transform.position, _explosionRange, _playersLayerMask);
-        if (aa != null)
+        if (aa != null && aa != _player.GetComponent<Collider2D>())
         {
+            Debug.Log(_player);
+            Debug.Log(aa);
             Explosion();
         }
-        
-       // if ((_rb.linearVelocityX + _rb.linearVelocityY) /2 < _pufferfishMaxSpeed)
-         //   _rb.AddForce(_player.GetComponent<PlayerMovementController>().MoveInput * _acceleration, ForceMode2D.Impulse);
-
-
-
-
-        //_rb.linearVelocity = _player.GetComponent<PlayerMovementController>().MoveInput * _pufferfishSpeed;
-
-        //_rb.linearVelocity = 
     }
 
     private void FixedUpdate()
@@ -62,7 +57,8 @@ public class Pufferfish : ProjectileLogic
     private void Explosion()
     {
 
-        
+        _player.GetComponent<PlayerMovementController>().FreezePlayer(false);
+        Debug.Log(_player.GetComponent<PlayerMovementController>().playerState);
         Destroy(gameObject);
     }
 
