@@ -60,9 +60,7 @@ public class PlayerAttackController : MonoBehaviour
                 FinishAttack();
             }
         }
-        
-        
-        if(!_isAttacking)
+        else
         {
             _timeSinceLastAttack += Time.deltaTime;
             if (CanAttack() && _attackBuffer.isPressed)
@@ -74,17 +72,11 @@ public class PlayerAttackController : MonoBehaviour
 
     public void OnAttack(InputAction.CallbackContext context)
     {
-        if (context.performed)
-        {
-            if (CanAttack())
-            {
-                Attack();
-            }
-            else
-            {
-                _attackBuffer.RegisterInput();
-            }
-        }
+        if (!context.performed) return;
+        if (CanAttack())
+            Attack();
+        else
+            _attackBuffer.RegisterInput();
     }
 
     public void OnSpecialAttack(InputAction.CallbackContext context)
