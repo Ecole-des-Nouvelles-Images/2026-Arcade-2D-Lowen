@@ -18,3 +18,6 @@ MonoBehaviour:
   leftArm: {fileID: 58361873218828567, guid: 442eb7f68343c8b4a929c4d1a6b857fd, type: 3}
   rightArm: {fileID: -2010271470965028295, guid: 442eb7f68343c8b4a929c4d1a6b857fd, type: 3}
   torso: {fileID: 2357725888739360393, guid: 442eb7f68343c8b4a929c4d1a6b857fd, type: 3}
+  highColor: {r: 0.13333334, g: 0.5921569, b: 0.24705882, a: 1}
+  midColor: {r: 0.34901962, g: 0.8352941, b: 0.28627452, a: 1}
+  lowColor: {r: 0.7254902, g: 0.9254902, b: 0.63529414, a: 1}

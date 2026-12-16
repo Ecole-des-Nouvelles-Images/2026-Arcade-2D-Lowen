@@ -16,4 +16,8 @@ public class PlayerSkin : ScriptableObject
     public Sprite rightArm;
     [ShowAssetPreview(64, 64)]
     public Sprite torso;
+    
+    public Color highColor = Color.white;
+    public Color midColor = Color.white;
+    public Color lowColor = Color.white;
 }
