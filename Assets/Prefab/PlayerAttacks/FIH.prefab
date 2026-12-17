@@ -189,8 +189,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   damageSource: {fileID: 4413636771762452756}
-  _launchDirection: {x: 1, y: 1}
-  _launchForce: 15
+  launchDirection: {x: 0.5, y: 1}
+  launchForce: 15
+  rb: {fileID: 331608844937237339}
   _bounceDirection: {x: 1, y: 1}
   _bounceForce: 9
   _lifeTime: 10

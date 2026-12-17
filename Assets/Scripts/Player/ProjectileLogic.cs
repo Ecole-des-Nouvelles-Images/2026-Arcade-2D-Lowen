@@ -1,20 +1,20 @@
 using NaughtyAttributes;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public abstract class ProjectileLogic : MonoBehaviour
 {
     [Required] public DamageSource damageSource;
-    [Required] public Vector2 _launchDirection;
-    [Required] public float _launchForce;
-    
-    [HideInInspector] public Rigidbody2D _rb;
+    public Vector2 launchDirection;
+    public float launchForce;
+    [Required] public Rigidbody2D rb;
 
 
     private void Awake()
     {
-        _rb = GetComponent<Rigidbody2D>();
-        _launchDirection.Normalize();
+        rb = GetComponent<Rigidbody2D>();
+        launchDirection.Normalize();
     }
     
-    public abstract void Launch(float direction);
+    public abstract void Launch(PlayerMovementController player);
 }

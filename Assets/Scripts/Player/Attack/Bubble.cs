@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Player.Attack
 {
-    public class Bubble : MonoBehaviour
+    public class Bubble : ProjectileLogic
     {
         private Rigidbody2D _rb;
         private Collider2D _collider;
@@ -15,7 +15,7 @@ namespace Player.Attack
         private float _bubbleLife;
 
         [SerializeField] private LayerMask _playerLayer;
-        private Transform _playerTransform;
+        private PlayerMovementController _trappedPlayer;
         private Collider2D _playerCollider;
         private bool _playerIsInBubbleCenter;
         private bool _catchPlayer;
@@ -29,16 +29,33 @@ namespace Player.Attack
             _renderer = GetComponent<SpriteRenderer>();
         }
 
+        public override void Launch(PlayerMovementController player)
+        {
+            _rb.linearVelocity = player.MoveInput.magnitude == 0 ? 
+                new Vector2(player.xMoveInputMemory,0)
+                : player.MoveInput;
+            
+            if(player.MoveInput.magnitude != 0)
+                transform.position = new Vector2(transform.position.x, transform.position.y) +
+                                     new Vector2(player.MoveInput.x * 2.5f,
+                                         player.MoveInput.y * 3) * 2;
+            
+            else
+                transform.position = new Vector2(transform.position.x, transform.position.y) 
+                                     + new Vector2(player.xMoveInputMemory * 2.5f, 0) * 2;
+            
+        }
+
         private void OnTriggerStay2D(Collider2D other)
         {
             if (_catchPlayer|| !other.gameObject.CompareTag("Player") || _bubbleLife < 0.5f ) return;
             
             _catchPlayer = true;
             _seq = DOTween.Sequence();
-            _playerTransform = other.transform;
+            _trappedPlayer = other.GetComponent<PlayerMovementController>();
                 
             other.transform.SetParent(transform);
-            other.gameObject.GetComponent<PlayerMovementController>().FreezePlayer(true);
+            _trappedPlayer.FreezePlayer(true);
             _seq.Append(other.transform.DOLocalMove(new Vector2(0,0), 0.5f).SetEase(Ease.OutElastic).OnComplete(()=> _playerIsInBubbleCenter = true));
         }
 
@@ -52,6 +69,7 @@ namespace Player.Attack
 
             if (!_renderer.enabled) return;
             
+            //launch
             _playerCollider = Physics2D.OverlapBox(new Vector2(transform.position.x, transform.position.y + 1.25f), new Vector2(3,1),180 , _playerLayer);
             if (_playerCollider)
             {
@@ -60,7 +78,7 @@ namespace Player.Attack
             }
 
             if (_playerIsInBubbleCenter)
-                _playerTransform.localPosition = new Vector2(0, 0);
+                _trappedPlayer.transform.localPosition = new Vector2(0, 0);
         }
 
         private void DestroyBubble()
@@ -70,19 +88,10 @@ namespace Player.Attack
             _collider.enabled = false;
             _bubbleExplodeParticles.Play();
             
-            if (!_playerTransform) return;
-            _playerTransform.SetParent(null);
-            
-            var playerMovementController = _playerTransform.GetComponent<PlayerMovementController>();
-            playerMovementController.FreezePlayer(false); 
-            playerMovementController.Knockback(15, playerMovementController.MoveInput);
-        }
-
-        public void Launch(Vector2 moveInput)
-        {
-           // var playerInputMove = GetComponent<PlayerMovementController>().MoveInput;
-            
-            _rb.linearVelocity = moveInput;
+            if (!_trappedPlayer) return;
+            _trappedPlayer.transform.SetParent(null);
+            _trappedPlayer.FreezePlayer(false); 
+            _trappedPlayer.Knockback(15, _trappedPlayer.MoveInput);
         }
     }
 }

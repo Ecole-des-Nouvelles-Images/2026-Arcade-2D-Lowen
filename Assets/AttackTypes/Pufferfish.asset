@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9d18815b6ab84543820a459f224fd41b, type: 3}
   m_Name: Pufferfish
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAttackType
-  attackCooldown: 0
+  attackCooldown: 0.5
   attackUptime: 0
   isProjectile: 1
   attackPrefab: {fileID: 0}
