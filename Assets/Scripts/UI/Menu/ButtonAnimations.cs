@@ -70,7 +70,7 @@ namespace UI.Menu
         public void OnDeselect(BaseEventData eventData)
         {
             _seq.Kill();
-            _seq.Join(_rect.DOMoveY(_basePosition.y, 0.25f).SetEase(_selectedAnimationCurve));
+            if (_movingAnimation) _seq.Join(_rect.DOMoveY(_basePosition.y, 0.25f).SetEase(_selectedAnimationCurve));
             
             if (_endAnimation) return;
             if (_size.x == _size.y)
