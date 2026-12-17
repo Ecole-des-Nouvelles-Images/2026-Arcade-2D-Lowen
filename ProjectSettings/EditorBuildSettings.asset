@@ -6,6 +6,12 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/Yoan-NewMainMenu.unity
+    guid: ae356d5d0d951e34aa08ca690e0b4264
+  - enabled: 1
+    path: Assets/Scenes/Yoan-LowenMain.unity
+    guid: 7f7c5c5447b58d64a80fe44b7571e51d
+  - enabled: 1
     path: Assets/Scenes/Lowen-Main.unity
     guid: 9b8b170a4fad7f446a7d1bcdf61bf371
   m_configObjects:
