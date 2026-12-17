@@ -245,4 +245,13 @@ public class GameManger : MonoBehaviourSingleton<GameManger>
             }
         }
     }
+    
+    //j'ai pas de manette lowen j'ai ajouté pour ça 
+    [Button]
+    public void AddPlayer()
+    {
+        var addedplayer = Instantiate(_playerPrefab);
+        _players.Add(addedplayer); 
+        LevelStart();
+    }
 }
