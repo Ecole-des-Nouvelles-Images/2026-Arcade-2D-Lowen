@@ -32,9 +32,6 @@ public class PlayerAttackController : MonoBehaviour
     
     public UnityEvent<PowerUp.PowerUp> onPowerUp;
 
-    [SerializeField] private Bubble _bubblePrefab;
-    private Vector2 _bubbleSpawn;
-
     public void PowerUp(PowerUp.PowerUp powerUp)
     {
         onPowerUp?.Invoke(powerUp);
@@ -79,7 +76,7 @@ public class PlayerAttackController : MonoBehaviour
             _attackBuffer.RegisterInput();
     }
 
-    public void OnSpecialAttack(InputAction.CallbackContext context)
+    /*public void OnSpecialAttack(InputAction.CallbackContext context)
     {
         if (context.performed)
         {
@@ -104,14 +101,14 @@ public class PlayerAttackController : MonoBehaviour
                                         new Vector2(playerMovementController.MoveInput.x * 2.5f,
                                             playerMovementController.MoveInput.y * 3) * 2;
         }
-    }
+    }*/
 
     private void Attack()
     {
         _timeSinceLastAttack = 0;
         _attackUptime = 0;
         _isAttacking = true;
-        if (playerMovementController) playerMovementController.SwitchPlayerState(PlayerState.Attacking);
+        playerMovementController.SwitchPlayerState(PlayerState.Attacking);
 
         _currentUses++;
         if(_currentUses == _currentAttackType.maxUses +1 && _currentAttackType.isLimited) ChangeAttackSet(_defaultAttackType);
@@ -131,10 +128,7 @@ public class PlayerAttackController : MonoBehaviour
             {
                 ProjectileLogic projectile = Instantiate(_currentAttackType.projectileLogic);
                 projectile.transform.position = _attackPoint.position;
-                projectile.Launch(playerMovementController.xMoveInputMemory);
-                
-                if (projectile.TryGetComponent<Pufferfish>(out Pufferfish pufferfish))
-                    pufferfish.Player(gameObject);
+                projectile.Launch(playerMovementController); // USE PLAYER CONTROLLER INSTEAD
                 
                 _currentDamageSource = projectile.damageSource;
             }
