@@ -475,6 +475,11 @@ MonoBehaviour:
     m_Bits: 64
   _raycastGroundSize: {x: 0.99, y: 0.2}
   _raycastGroundDistance: 0.95
+  _raycastWallLayer:
+    serializedVersion: 2
+    m_Bits: 64
+  _raycastWallSize: {x: 0.2, y: 0.99}
+  _raycastWallDistance: 0.6
   _dashForce: 35
   _dashTime: 0.1
   _dashAmount: 1
@@ -532,6 +537,8 @@ MonoBehaviour:
   _debugKnockbackText: {fileID: 0}
   _debugRandom: {fileID: 0}
   isGrounded: 1
+  leftWallCheck: 0
+  rightWallCheck: 0
   playerState: 0
   xMoveInputMemory: 1
 --- !u!114 &4992783990515733210
@@ -606,7 +613,6 @@ MonoBehaviour:
   onPowerUp:
     m_PersistentCalls:
       m_Calls: []
-  _bubblePrefab: {fileID: 4482875691194480775, guid: f12545103d1f81a4cba4522377483a36, type: 3}
 --- !u!1 &4354276063594727137
 GameObject:
   m_ObjectHideFlags: 0

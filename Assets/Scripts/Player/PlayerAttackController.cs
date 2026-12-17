@@ -75,36 +75,9 @@ public class PlayerAttackController : MonoBehaviour
         else
             _attackBuffer.RegisterInput();
     }
-
-    /*public void OnSpecialAttack(InputAction.CallbackContext context)
-    {
-        if (context.performed)
-        {
-            if (CanAttack())
-            {
-                SpecialAttack();
-            }
-            else
-            {
-               // _attackBuffer.RegisterInput();
-            }
-        }
-    }
-
-    private void SpecialAttack()
-    {
-        if(playerMovementController)
-        {
-            var bubble = Instantiate(_bubblePrefab);
-            bubble.Launch(playerMovementController.MoveInput);
-            bubble.transform.position = new Vector2(transform.position.x, transform.position.y) +
-                                        new Vector2(playerMovementController.MoveInput.x * 2.5f,
-                                            playerMovementController.MoveInput.y * 3) * 2;
-        }
-    }*/
-
     private void Attack()
     {
+        if (!playerMovementController) return;
         _timeSinceLastAttack = 0;
         _attackUptime = 0;
         _isAttacking = true;

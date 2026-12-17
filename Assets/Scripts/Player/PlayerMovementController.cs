@@ -26,6 +26,11 @@ public class PlayerMovementController : MonoBehaviour
     [SerializeField] private Vector2 _raycastGroundSize;
     [SerializeField] private float _raycastGroundDistance;
     
+    [Header("Wall Check Parameter"),HorizontalLine,Space(7)]
+    [SerializeField] private LayerMask _raycastWallLayer;
+    [SerializeField] private Vector2 _raycastWallSize;
+    [SerializeField] private float _raycastWallDistance;
+    
     [Header("Dash"),HorizontalLine,Space(7)]
     [SerializeField] private float _dashForce;
     [SerializeField] private float _dashTime;
@@ -48,6 +53,8 @@ public class PlayerMovementController : MonoBehaviour
     [SerializeField] private TextMeshProUGUI _debugRandom;
 
     [ReadOnly] public bool isGrounded;
+    [ReadOnly] public bool leftWallCheck;
+    [ReadOnly] public bool rightWallCheck;
     [ReadOnly] public PlayerState playerState = PlayerState.Base;
     
     private Rigidbody2D _rb;
@@ -88,6 +95,9 @@ public class PlayerMovementController : MonoBehaviour
         bool groundStateChange = isGrounded;
         isGrounded = IsGrounded();
         groundStateChange = isGrounded != groundStateChange;
+
+        leftWallCheck = IsTouchingWall(Vector2.left);
+        rightWallCheck = IsTouchingWall(Vector2.right);
         
         if (groundStateChange && isGrounded)
         {
@@ -182,6 +192,13 @@ public class PlayerMovementController : MonoBehaviour
     private bool IsGrounded()
     {
         RaycastHit2D hit = Physics2D.BoxCast(transform.position, _raycastGroundSize, 0, Vector2.down, _raycastGroundDistance,_raycastGroundLayer);
+        return hit.collider;
+    }
+
+    public bool IsTouchingWall(Vector2 direction)
+    {
+        RaycastHit2D hit = Physics2D.BoxCast(transform.position, 
+            _raycastWallSize, 0, direction.normalized, _raycastWallDistance,_raycastWallLayer);
         return hit.collider;
     }
 
