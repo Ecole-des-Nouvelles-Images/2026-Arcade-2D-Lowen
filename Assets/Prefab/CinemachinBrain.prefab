@@ -27,7 +27,7 @@ Transform:
   m_GameObject: {fileID: 700202133931667847}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: -1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -92,8 +92,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   _playerTag: Player
-  _margin: {x: 5, y: 5}
+  _margin: {x: 1, y: -4}
   _camera: {fileID: 6997169034557532084}
+  _windowSize: {fileID: 0}
 --- !u!1 &7068779999087859295
 GameObject:
   m_ObjectHideFlags: 0
@@ -172,7 +173,7 @@ Camera:
   m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 1
-  m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
+  m_BackGroundColor: {r: 0.36829472, g: 0.48038435, b: 0.6528301, a: 0}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
   m_FOVAxisMode: 0
