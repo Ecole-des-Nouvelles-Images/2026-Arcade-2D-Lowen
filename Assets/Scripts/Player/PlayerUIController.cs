@@ -12,9 +12,10 @@ public class PlayerUIController : MonoBehaviour
     
     private void Start()
     {
-        
+        /*
         _UIFade = GameObject.Find("UIFade").GetComponent<Image>();
         _UIRectTransform = GameObject.Find("UILayout").GetComponent<RectTransform>();
+        */
     }
 
     public void OnEscape(InputAction.CallbackContext context)
