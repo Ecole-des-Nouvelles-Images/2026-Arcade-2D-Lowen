@@ -1257,8 +1257,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PowerUpSpawner
   _powerUpWeight:
   - key: {fileID: 6461450890375794200, guid: d2e0cd29234b0be418626386ec569b2c, type: 3}
-    value: 1
+    value: 2
   - key: {fileID: 6341889632655177507, guid: 8676d31b53e67d3458993b3f306f18a6, type: 3}
-    value: 1
+    value: 2
   - key: {fileID: 1921825773093785523, guid: 755407e4c024e1b4b9834f373244cad8, type: 3}
+    value: 2
+  - key: {fileID: 559670372567446309, guid: 343cd6e6127edf34599a82c709954d30, type: 3}
+    value: 4
+  - key: {fileID: 8568071955229366168, guid: eb1e7dce7fd92314d848069442dd8d42, type: 3}
     value: 1
