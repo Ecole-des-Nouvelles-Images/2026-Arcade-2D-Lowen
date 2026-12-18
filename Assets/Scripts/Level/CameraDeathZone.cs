@@ -27,7 +27,7 @@ public class CameraDeathZone : MonoBehaviour
     [Button]
     private void UpdateColliderSize()
     {
-        var cameraSize = _camera.orthographicSize * 1.33f;
+        var cameraSize = _camera.orthographicSize *2f;
         var normalized = _windowSize.sizeDelta/cameraSize;
         _collider.size = normalized + _margin;
 
