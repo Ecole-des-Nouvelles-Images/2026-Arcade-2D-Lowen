@@ -993,7 +993,7 @@ MonoBehaviour:
   m_PointAction: {fileID: 1054132383583890850, guid: 799e6f9395d8f164d80625e6e88a2fcb, type: 3}
   m_MoveAction: {fileID: -1983041178628912689, guid: 799e6f9395d8f164d80625e6e88a2fcb, type: 3}
   m_SubmitAction: {fileID: 2481541413140647916, guid: 799e6f9395d8f164d80625e6e88a2fcb, type: 3}
-  m_CancelAction: {fileID: 0}
+  m_CancelAction: {fileID: 7268199199460468247, guid: 799e6f9395d8f164d80625e6e88a2fcb, type: 3}
   m_LeftClickAction: {fileID: 2481541413140647916, guid: 799e6f9395d8f164d80625e6e88a2fcb, type: 3}
   m_MiddleClickAction: {fileID: 0}
   m_RightClickAction: {fileID: 0}
@@ -1298,6 +1298,7 @@ MonoBehaviour:
   _animationTime: 0.5
   _backButton: {fileID: 0}
   _fixedPanel: 0
+  _inputModule: {fileID: 0}
 --- !u!1 &546254223
 GameObject:
   m_ObjectHideFlags: 0
@@ -1594,6 +1595,7 @@ MonoBehaviour:
   _animationTime: 0.5
   _backButton: {fileID: 0}
   _fixedPanel: 0
+  _inputModule: {fileID: 0}
 --- !u!114 &716958342
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2286,6 +2288,7 @@ MonoBehaviour:
   _animationTime: 0.5
   _backButton: {fileID: 0}
   _fixedPanel: 0
+  _inputModule: {fileID: 0}
 --- !u!114 &883473323
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3211,6 +3214,7 @@ MonoBehaviour:
   _animationTime: 1
   _backButton: {fileID: 0}
   _fixedPanel: 1
+  _inputModule: {fileID: 501443889}
 --- !u!1001 &1274307543
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3855,6 +3859,7 @@ MonoBehaviour:
   _animationTime: 0.5
   _backButton: {fileID: 0}
   _fixedPanel: 0
+  _inputModule: {fileID: 0}
 --- !u!114 &1439457477
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4417,7 +4422,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4965485582343544441, guid: e5ebca5cbcdc3ea4587c3363113522ce, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

@@ -1,6 +1,7 @@
 using DG.Tweening;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.UI;
 using UnityEngine.UI;
 
 namespace UI.WIP
@@ -18,7 +19,7 @@ namespace UI.WIP
         public Button _backButton;
 
         [SerializeField] private bool _fixedPanel;
-        //[SerializeField] private List<Transform> _buttonsList;
+        [SerializeField] private InputSystemUIInputModule _inputModule;
     
         private void Start()
         {
@@ -61,13 +62,19 @@ namespace UI.WIP
             PanelDespawn();
         }
         
-        private void OnBack(InputValue value)
+        private void Update()
         {
-            Debug.Log(gameObject.name);
-            if (!_backButton || !_canvasGroups.interactable) return;
-            _backButton.onClick.Invoke();
-            //faire attention en bas 
-            _backButton = null;
+            if (gameObject.name != "MainMenu") return;
+            if (_inputModule.cancel.action.triggered)
+            {
+                Debug.Log(gameObject.name);
+                if (!_backButton || !_canvasGroups.interactable) return;
+                _backButton.onClick.Invoke();
+                //faire attention en bas 
+                _backButton = null;
+            }
+                
+
         }
         
         public void BackButton(Button backButton)
