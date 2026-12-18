@@ -1265,6 +1265,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6131173735044420021, guid: 8112d42733770b040ab1a0848cec0d84, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6510315972764438422, guid: 8112d42733770b040ab1a0848cec0d84, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -1737,6 +1741,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2947012090488573981, guid: 7d009612e2cfca24599b430d46937fd1, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3009579768767934029, guid: 7d009612e2cfca24599b430d46937fd1, type: 3}
+      propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4314206869517038594, guid: 7d009612e2cfca24599b430d46937fd1, type: 3}

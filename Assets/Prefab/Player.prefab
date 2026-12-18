@@ -497,6 +497,12 @@ MonoBehaviour:
     m_Bits: 64
   _raycastWallSize: {x: 0.2, y: 0.99}
   _raycastWallDistance: 0.6
+  _wallBounceCooldown: 0.25
+  _wallBounceForce: 25
+  _wallBounceDirection: {x: 1, y: 0.75}
+  _wallBounceFatigueAmount: 4
+  _bounceFatigueForce: 10
+  _wallSlideMaxSpeed: -2.5
   _dashForce: 35
   _dashTime: 0.1
   _dashAmount: 1

@@ -26,10 +26,18 @@ public class PlayerMovementController : MonoBehaviour
     [SerializeField] private Vector2 _raycastGroundSize;
     [SerializeField] private float _raycastGroundDistance;
     
-    [Header("Wall Check Parameter"),HorizontalLine,Space(7)]
+    [Header("Wall Check"),HorizontalLine,Space(7)]
     [SerializeField] private LayerMask _raycastWallLayer;
     [SerializeField] private Vector2 _raycastWallSize;
     [SerializeField] private float _raycastWallDistance;
+    
+    [Header("Wall Bounce"),HorizontalLine,Space(7)]
+    [SerializeField] private float _wallBounceCooldown;
+    [SerializeField] private float _wallBounceForce;
+    [SerializeField] private Vector2 _wallBounceDirection;
+    [SerializeField] private int _wallBounceFatigueAmount;
+    [SerializeField] private float _bounceFatigueForce;
+    [SerializeField] private float _wallSlideMaxSpeed;
     
     [Header("Dash"),HorizontalLine,Space(7)]
     [SerializeField] private float _dashForce;
@@ -66,9 +74,11 @@ public class PlayerMovementController : MonoBehaviour
     
     private Vector2 _dashDirection;
     private int _currentDashAmount;
+    private int _wallBounceAmount;
     
     private float _currentStateTime;
     private float _attackCooldownTimer;
+    private float _wallBounceTimer;
     
     private InputBuffer _jumpBuffer;
     private InputBuffer _dashBuffer;
@@ -103,6 +113,7 @@ public class PlayerMovementController : MonoBehaviour
         {
             _currentDashAmount = _dashAmount;
             if (!_dashBuffer.TryInput()) _jumpBuffer.TryInput();
+            _wallBounceAmount = 0;
         }
         
         Vector2 newVelocity = Vector2.zero;
@@ -117,6 +128,15 @@ public class PlayerMovementController : MonoBehaviour
                 float c = Mathf.Abs(currentFriction * _moveSpeed * _moveInput.x);
                 if(Mathf.Abs(_moveInput.x) > 0) newVelocity.x = Mathf.MoveTowards(a,b,c);
                 else newVelocity.x = Mathf.MoveTowards(a,b,currentFriction * _moveSpeed / 2);
+
+                if (!isGrounded && (rightWallCheck || leftWallCheck) && Mathf.Abs(_moveInput.x) > 0)
+                {
+                    if ((rightWallCheck && _moveInput.x > 0) || (leftWallCheck && _moveInput.x < 0))
+                    {
+                        Debug.Log("Wall Slide");
+                        newVelocity.y = Mathf.Max(_wallSlideMaxSpeed, newVelocity.y);
+                    }
+                }
                 
                 _rotatingPart.localEulerAngles = new Vector3(0 , xMoveInputMemory > 0 ? 0 : 180 ,0);
                 break;
@@ -137,6 +157,7 @@ public class PlayerMovementController : MonoBehaviour
                 break;
         }
         _currentStateTime += Time.deltaTime;
+        _wallBounceTimer += Time.deltaTime;
         
         newVelocity += _currentKnockback * _knockbackMultiplier;
         _currentKnockback *= new Vector2(_xKnockbackDecayMultiplier, _yKnockbackDecayMultiplier);
@@ -220,6 +241,20 @@ public class PlayerMovementController : MonoBehaviour
         _rb.AddForce(Vector2.up * _jumpForce, ForceMode2D.Impulse);   
     }
 
+    public void WallBounce()
+    {
+        if(!(rightWallCheck | leftWallCheck)) return;
+        
+        Debug.Log("Wall Bounce");
+        _wallBounceTimer = 0;
+        _rb.linearVelocityY = 0;
+        Vector2 direction = _wallBounceDirection * new Vector2(leftWallCheck ? 1 : -1 , 1);
+        direction.Normalize();
+        float force = _wallBounceForce - (_bounceFatigueForce * (_wallBounceAmount / (float)_wallBounceFatigueAmount));
+        _rb.AddForce(direction * force, ForceMode2D.Impulse);
+        _wallBounceAmount++;
+    }
+
     public void OnMove(InputAction.CallbackContext context)
     {
         _moveInput = context.ReadValue<Vector2>();
@@ -235,6 +270,10 @@ public class PlayerMovementController : MonoBehaviour
             if (IsGrounded() && playerState == PlayerState.Base)
             {
                 Jump();
+            }
+            else if ((leftWallCheck | rightWallCheck) & _wallBounceTimer >= _wallBounceCooldown)
+            {
+                WallBounce();
             }
             else
             {
@@ -273,6 +312,7 @@ public class PlayerMovementController : MonoBehaviour
                 _dashDirection = _moveInput.normalized;
             }
             _currentDashAmount--;
+            _wallBounceAmount = 0;
             SwitchPlayerState(PlayerState.Dashing);
         }
     }
