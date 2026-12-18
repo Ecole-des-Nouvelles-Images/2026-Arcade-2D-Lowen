@@ -290,7 +290,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 647f7fe57e49b084c8fdad694f7bab29, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  _defaultSelected: {fileID: 5085484547604533313}
+  _defaultSelected: {fileID: 3884811597180653512}
   _readySelected: {fileID: 994647903400181176}
   _skinSelection: {fileID: 1250635864614273968}
   _skinGradientHelper: {fileID: 2438188901972601264}
@@ -1216,6 +1216,15 @@ MonoBehaviour:
     m_RotationOrder: 4
   _endAnimation: 0
   _size: {x: 1.15, y: 1.15}
+  _movingAnimation: 0
+  _movingStrength: 0
+  _movingDuration: 0
+  _movingAnimationCurve:
+    serializedVersion: 2
+    m_Curve: []
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &4291491097187335699 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4345970339164879708, guid: c8dc1f30ea8b4824fb53fc8fce83261c, type: 3}
@@ -1244,17 +1253,12 @@ MonoBehaviour:
   OnRight:
     m_PersistentCalls:
       m_Calls: []
---- !u!1 &5085484547604533313 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 4707046480314144014, guid: c8dc1f30ea8b4824fb53fc8fce83261c, type: 3}
-  m_PrefabInstance: {fileID: 558882401335657807}
-  m_PrefabAsset: {fileID: 0}
 --- !u!114 &6785494960868863586 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6479385884715051821, guid: c8dc1f30ea8b4824fb53fc8fce83261c, type: 3}
   m_PrefabInstance: {fileID: 558882401335657807}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5085484547604533313}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}

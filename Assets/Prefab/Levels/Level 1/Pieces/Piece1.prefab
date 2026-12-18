@@ -13540,7 +13540,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6861620431205811803, guid: 6bbaebfff28c0714ba6f0db6125a69fa, type: 3}
       propertyPath: m_Name
-      value: LevelPieceTemplate Variant
+      value: Piece1
       objectReference: {fileID: 0}
     - target: {fileID: 7119019009195053259, guid: 6bbaebfff28c0714ba6f0db6125a69fa, type: 3}
       propertyPath: m_LocalPosition.x

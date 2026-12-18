@@ -9076,15 +9076,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 964988508580192737, guid: 6bbaebfff28c0714ba6f0db6125a69fa, type: 3}
       propertyPath: m_TileColorArray.Array.size
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 964988508580192737, guid: 6bbaebfff28c0714ba6f0db6125a69fa, type: 3}
       propertyPath: m_TileMatrixArray.Array.size
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 964988508580192737, guid: 6bbaebfff28c0714ba6f0db6125a69fa, type: 3}
       propertyPath: m_TileSpriteArray.Array.size
-      value: 9
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 964988508580192737, guid: 6bbaebfff28c0714ba6f0db6125a69fa, type: 3}
       propertyPath: m_Tiles.Array.data[0].first.x
@@ -10696,15 +10696,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2376897898458203745, guid: 6bbaebfff28c0714ba6f0db6125a69fa, type: 3}
       propertyPath: m_TileColorArray.Array.size
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2376897898458203745, guid: 6bbaebfff28c0714ba6f0db6125a69fa, type: 3}
       propertyPath: m_TileMatrixArray.Array.size
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2376897898458203745, guid: 6bbaebfff28c0714ba6f0db6125a69fa, type: 3}
       propertyPath: m_TileSpriteArray.Array.size
-      value: 9
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2376897898458203745, guid: 6bbaebfff28c0714ba6f0db6125a69fa, type: 3}
       propertyPath: m_Tiles.Array.data[0].first.x
@@ -17736,7 +17736,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6861620431205811803, guid: 6bbaebfff28c0714ba6f0db6125a69fa, type: 3}
       propertyPath: m_Name
-      value: LevelPieceTemplate Variant
+      value: Piece3
       objectReference: {fileID: 0}
     - target: {fileID: 7119019009195053259, guid: 6bbaebfff28c0714ba6f0db6125a69fa, type: 3}
       propertyPath: m_LocalPosition.x
