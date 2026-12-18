@@ -130,13 +130,8 @@ public class PlayerMovementController : MonoBehaviour
                 else newVelocity.x = Mathf.MoveTowards(a,b,currentFriction * _moveSpeed / 2);
 
                 if (!isGrounded && (rightWallCheck || leftWallCheck) && Mathf.Abs(_moveInput.x) > 0)
-                {
                     if ((rightWallCheck && _moveInput.x > 0) || (leftWallCheck && _moveInput.x < 0))
-                    {
-                        Debug.Log("Wall Slide");
                         newVelocity.y = Mathf.Max(_wallSlideMaxSpeed, newVelocity.y);
-                    }
-                }
                 
                 _rotatingPart.localEulerAngles = new Vector3(0 , xMoveInputMemory > 0 ? 0 : 180 ,0);
                 break;
