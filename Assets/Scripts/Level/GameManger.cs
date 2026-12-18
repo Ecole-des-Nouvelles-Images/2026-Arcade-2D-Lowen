@@ -44,6 +44,8 @@ public class GameManger : MonoBehaviourSingleton<GameManger>
     private Dictionary<PlayerController,UIPlayerHealth> _playerLinkUIPlayerHealths= new ();
     
     [SerializeField, ReadOnly] private int _activePlayerCount;
+
+    [SerializeField] private WindowResize _windowResize;
     
     public bool isGameRunning = false;
 
@@ -162,10 +164,13 @@ public class GameManger : MonoBehaviourSingleton<GameManger>
         }
         _activeLevel.StartLevel();
         _baseCamera.Priority.Value = 0;
+        _windowResize.LevelStart(true);
     }
     private Sequence endGameSequence;
     public void GameEnd()
     {
+        _windowResize.LevelEnd(false);
+        
         if (!isGameRunning) return;
         Debug.Log("Game End");
         

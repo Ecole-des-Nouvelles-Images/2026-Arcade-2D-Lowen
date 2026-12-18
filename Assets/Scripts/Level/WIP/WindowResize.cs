@@ -24,18 +24,24 @@ public class WindowResize : MonoBehaviour
     [SerializeField] private Camera _camera;
     
     [SerializeField] private RectTransform _inWindowRect;
+
+    private bool Activated;
     
-    private void Start()
+    public void LevelStart(bool active)
     {
+        _seq = DOTween.Sequence();
+        
         _randomNumber = Random.Range(0f, 1f);
         _windowRectTransform = GetComponent<RectTransform>();
         
         _windowStartSize = _windowRectTransform.sizeDelta;
+        
+        Activated = active;
     }
     
     private void Update()
     {
-
+        if (!Activated) return;
         
         if (_gameDurationActivation)
             _gameDuration += Time.deltaTime;
@@ -43,8 +49,7 @@ public class WindowResize : MonoBehaviour
         if (!(_animationCurve.Evaluate(_gameDuration / 20) > _randomNumber)) return;
         
         //_gameDurationActivation = false;
-        _seq = DOTween.Sequence();
-            
+
         Debug.Log("cacaprout");
         Debug.Log(_gameDuration);
         _randomNumber = Random.Range(0f, 1f);
@@ -61,16 +66,8 @@ public class WindowResize : MonoBehaviour
 
         _seq.Join(_windowRectTransform.DOAnchorMin(new Vector2(random, random), 0.5f));
         _seq.Join(_windowRectTransform.DOAnchorMax(new Vector2(random, random), 0.5f));
-                
-        //_seq.Join(_windowRectTransform.DOSizeDelta(new Vector2(random * 50, random), 0.5f));
-        //if (random == 1)
-           // _seq.Join(_windowRectTransform.DOMoveX(_windowRectTransform.sizeDelta.x /2, _resizeDuration).SetEase(Ease.OutCubic));
-        //else
-           // _seq.Join(_windowRectTransform.DOMove(_windowRectTransform.sizeDelta /2, _resizeDuration).SetEase(Ease.OutCubic));
             
         random = (int)Random.Range(0f, 2f);
-        
-        //_seq.Join(_inWindowRect.DOMoveX(5, _resizeDuration).SetEase(Ease.OutCubic));
 
         if (random == 1)
 
@@ -79,15 +76,23 @@ public class WindowResize : MonoBehaviour
                 .DOSizeDelta(
                     new Vector2(_windowRectTransform.sizeDelta.x - _windowMultiplier * normalized.x,
                         _windowRectTransform.sizeDelta.y), _resizeDuration).SetEase(Ease.OutCubic));
-           // _seq.Join(_windowRectTransform.DOMoveX(-_windowRectTransform.sizeDelta.x /2, _resizeDuration).SetEase(Ease.OutCubic));
         }
 
         else
             _seq.Join(_windowRectTransform.DOSizeDelta
                 (new Vector2(_windowRectTransform.sizeDelta.x, _windowRectTransform.sizeDelta.y  - _windowMultiplier * normalized.y / 1.75f), _resizeDuration).SetEase(Ease.OutCubic));
 
-        _seq.Append(_windowRectTransform.DOSizeDelta(_windowStartSize, 5).SetEase(Ease.OutCubic).SetDelay(5f)); //.OnComplete(() => _gameDurationActivation = true));
+        _seq.Append(_windowRectTransform.DOSizeDelta(_windowStartSize, _resizeDuration).SetEase(Ease.OutCubic).SetDelay(5f)); //.OnComplete(() => _gameDurationActivation = true));
     }
+
+    public void LevelEnd(bool active)
+    {
+        _seq.Kill();
+        _seq.Append(_windowRectTransform.DOSizeDelta(_windowStartSize, 1).SetEase(Ease.OutCubic));
+        _gameDuration = 0;
+        Activated = active;
+    }
+    
     [Button]
     public void FullTime()
     {

@@ -2784,7 +2784,7 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  _gameDuration: 100
+  _gameDuration: 0
   _windowMultiplier: 5
   _resizeDuration: 3
   _camera: {fileID: 1220701481}
@@ -3619,6 +3619,10 @@ PrefabInstance:
       propertyPath: _activeLevel
       value: 
       objectReference: {fileID: 1449662937}
+    - target: {fileID: 6863630252788078365, guid: 3a5a42eb431278247b5486b5ea505fe8, type: 3}
+      propertyPath: _windowResize
+      value: 
+      objectReference: {fileID: 1647225949}
     - target: {fileID: 6863630252788078365, guid: 3a5a42eb431278247b5486b5ea505fe8, type: 3}
       propertyPath: '_playerHealthsUI.Array.data[0]'
       value: 
