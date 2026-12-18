@@ -21,23 +21,15 @@ public class CameraDeathZone : MonoBehaviour
 
     public void Update()
     {
-
-        
-        
         UpdateColliderSize();
     }
 
     [Button]
-    public void UpdateColliderSize()
+    private void UpdateColliderSize()
     {
-        
-
         var cameraSize = _camera.orthographicSize * 1.33f;
-        
-        var normalizedX = _windowSize.sizeDelta.x/(cameraSize );
-        var normalizedY = _windowSize.sizeDelta.y/(cameraSize);
-        
-        _collider.size = new Vector2((normalizedX), normalizedY) + _margin;
+        var normalized = _windowSize.sizeDelta/cameraSize;
+        _collider.size = normalized + _margin;
 
         /*
         float normalizedAspectRatio = (float)Screen.width / Screen.height;
@@ -48,12 +40,9 @@ public class CameraDeathZone : MonoBehaviour
     
     private void OnTriggerExit2D(Collider2D other)
     {
-        if (other.CompareTag(_playerTag))
-        {
-            if (other.TryGetComponent<PlayerHealthController>(out var player))
-            {
-                player.KillPlayer();
-            }
-        }
+        if (!other.CompareTag(_playerTag)) return;
+        
+        if (other.TryGetComponent<PlayerHealthController>(out var player))
+            player.KillPlayer();
     }
 }

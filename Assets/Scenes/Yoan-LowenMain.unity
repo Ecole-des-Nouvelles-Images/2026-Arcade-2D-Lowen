@@ -3597,12 +3597,16 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3988541391083103520, guid: 883c39c0f9b82c04b8c14ee6008a696e, type: 3}
       propertyPath: _margin.y
-      value: -3
+      value: -4
       objectReference: {fileID: 0}
     - target: {fileID: 3988541391083103520, guid: 883c39c0f9b82c04b8c14ee6008a696e, type: 3}
       propertyPath: _windowSize
       value: 
       objectReference: {fileID: 541652137}
+    - target: {fileID: 6940754528439698195, guid: 883c39c0f9b82c04b8c14ee6008a696e, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1
+      objectReference: {fileID: 0}
     - target: {fileID: 6997169034557532084, guid: 883c39c0f9b82c04b8c14ee6008a696e, type: 3}
       propertyPath: m_ClearFlags
       value: 1
