@@ -44,7 +44,8 @@ public class PlayerMovementController : MonoBehaviour
     [SerializeField] private float _dashTime;
     [SerializeField] private int _dashAmount;
     [SerializeField,CurveRange(0,0,1,1,EColor.Pink)] private AnimationCurve _dashCurve;
-
+    [SerializeField] private ParticleSystem _dashParticles;
+    
     [Header("Kayote and Input Buffer"),HorizontalLine,Space(7)] 
     [SerializeField] private float _inputBufferTime;
     
@@ -239,8 +240,6 @@ public class PlayerMovementController : MonoBehaviour
     public void WallBounce()
     {
         if(!(rightWallCheck | leftWallCheck)) return;
-        
-        Debug.Log("Wall Bounce");
         _wallBounceTimer = 0;
         _rb.linearVelocityY = 0;
         Vector2 direction = _wallBounceDirection * new Vector2(leftWallCheck ? 1 : -1 , 1);
@@ -305,6 +304,18 @@ public class PlayerMovementController : MonoBehaviour
             else
             {
                 _dashDirection = _moveInput.normalized;
+            }
+            
+            if(_dashParticles)
+            {
+                float angle = Vector2.Angle(Vector2.left, _dashDirection);
+                if (_dashDirection.y > 0)
+                {
+                    angle *= -1;
+                }
+                angle -= 15;
+                _dashParticles.gameObject.transform.eulerAngles = new Vector3(0, 0, angle);
+                _dashParticles.Play();
             }
             _currentDashAmount--;
             _wallBounceAmount = 0;
