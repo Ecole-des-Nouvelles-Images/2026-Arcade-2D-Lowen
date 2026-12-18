@@ -1,0 +1,158 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &3957187465356588372
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5022700510490899988}
+  - component: {fileID: 6699599236336567132}
+  m_Layer: 0
+  m_Name: CinemachineCamera
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5022700510490899988
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3957187465356588372}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: -10}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6668892266890507668}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6699599236336567132
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3957187465356588372}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9dfa5b682dcd46bda6128250e975f58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineCamera
+  Priority:
+    Enabled: 1
+    m_Value: 0
+  OutputChannel: 1
+  StandbyUpdate: 2
+  m_StreamingVersion: 20241001
+  m_LegacyPriority: 0
+  Target:
+    TrackingTarget: {fileID: 0}
+    LookAtTarget: {fileID: 0}
+    CustomLookAtTarget: 0
+  Lens:
+    FieldOfView: 40
+    OrthographicSize: 20
+    NearClipPlane: 0.1
+    FarClipPlane: 5000
+    Dutch: 0
+    ModeOverride: 0
+    PhysicalProperties:
+      GateFit: 2
+      SensorSize: {x: 21.946, y: 16.002}
+      LensShift: {x: 0, y: 0}
+      FocusDistance: 10
+      Iso: 200
+      ShutterSpeed: 0.005
+      Aperture: 16
+      BladeCount: 5
+      Curvature: {x: 2, y: 11}
+      BarrelClipping: 0.25
+      Anamorphism: 0
+  BlendHint: 0
+--- !u!1 &9023772742688815613
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6668892266890507668}
+  - component: {fileID: 6863630252788078365}
+  m_Layer: 0
+  m_Name: GameManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6668892266890507668
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9023772742688815613}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 5022700510490899988}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6863630252788078365
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9023772742688815613}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d9bb64b193c9a0468b4f1c0028e6d04, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  _baseColor: {r: 1, g: 0.7137255, b: 0.9529412, a: 1}
+  _hueOffsetPerPlayer: 67
+  _playerPrefab: {fileID: 5991472619936232246, guid: 8112d42733770b040ab1a0848cec0d84, type: 3}
+  _playerSkins:
+  - {fileID: 11400000, guid: d10722b683ecf8942b734e51871287d9, type: 2}
+  - {fileID: 11400000, guid: 99257e7d531553545bc0056f064c8cbf, type: 2}
+  - {fileID: 11400000, guid: 4e96b370f76bac547a0d4b14fdcb14f1, type: 2}
+  - {fileID: 11400000, guid: 3b52a804daff65a4482c31741143a59c, type: 2}
+  - {fileID: 11400000, guid: cf3f4fdc61abef244bc4a0e60f1c98ad, type: 2}
+  - {fileID: 11400000, guid: fcf38e63298d4e04bae64a3d2cfbf09b, type: 2}
+  - {fileID: 11400000, guid: 5b014b5d750974b44bdc7253727243a6, type: 2}
+  - {fileID: 11400000, guid: 8a57e9e9912306d4d9da233cdf274f1e, type: 2}
+  - {fileID: 11400000, guid: a05ec6b9d753a3043ba7c2058f48503d, type: 2}
+  - {fileID: 11400000, guid: 93c1f93f0153f194baee9493a229eabb, type: 2}
+  - {fileID: 11400000, guid: 0910c3494e091ab4aa573fcc02dfb7c8, type: 2}
+  - {fileID: 11400000, guid: 1101e8b1a33e47d4ba10312cf507864a, type: 2}
+  _animationTime: 0.75
+  _activeLevel: {fileID: 0}
+  _baseCamera: {fileID: 6699599236336567132}
+  _changeLevelOnGameEnd: 0
+  _autoRestart: 1
+  _levels:
+  - {fileID: 918498112688266495, guid: 6a0d43914a6b45648a96f80d3f0f769b, type: 3}
+  _playerHealthsUI:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  _players: []
+  _playerStatus: []
+  _queuedPlayer: []
+  _afkPlayers: []
+  _disabledPlayers: []
+  _playerInputControllerLink: []
+  _activePlayerCount: 0
+  isGameRunning: 0
