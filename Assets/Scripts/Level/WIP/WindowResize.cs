@@ -13,60 +13,80 @@ public class WindowResize : MonoBehaviour
 
     private float _maxTime;
 
+    private bool _gameDurationActivation = true;
+
     [SerializeField] private float _windowMultiplier = 500;
     private float _windowNewSize;
     private RectTransform _windowRectTransform;
     [SerializeField] private float _resizeDuration;
+    private Vector2 _windowStartSize;
     
-    [SerializeField] private Camera _camera; 
+    [SerializeField] private Camera _camera;
+    
+    [SerializeField] private RectTransform _inWindowRect;
     
     private void Start()
     {
         _randomNumber = Random.Range(0f, 1f);
         _windowRectTransform = GetComponent<RectTransform>();
+        
+        _windowStartSize = _windowRectTransform.sizeDelta;
     }
-
-    // Update is called once per frame
+    
     private void Update()
     {
-        _gameDuration += Time.deltaTime;
+
         
-        if (_animationCurve.Evaluate(_gameDuration/20) > _randomNumber)
-        {
-            Debug.Log("cacaprout");
-            Debug.Log(_gameDuration);
-            _randomNumber = Random.Range(0f, 1f);
-            _gameDuration = 0f;
+        if (_gameDurationActivation)
+            _gameDuration += Time.deltaTime;
 
-            //_windowNewSize = _windowMultiplier;// * _animationCurve.Evaluate(Random.Range(0f, 1f));
+        if (!(_animationCurve.Evaluate(_gameDuration / 20) > _randomNumber)) return;
+        
+        //_gameDurationActivation = false;
+        _seq = DOTween.Sequence();
             
-            int random = (int)Random.Range(0f, 2f);
+        Debug.Log("cacaprout");
+        Debug.Log(_gameDuration);
+        _randomNumber = Random.Range(0f, 1f);
+        _gameDuration = 0f;
+            
+        int random = (int)Random.Range(0f, 2f);
 
-            var cameraSize = _camera.orthographicSize * 1.33f;
-            var normalized = _windowRectTransform.sizeDelta/cameraSize;
+        var cameraSize = _camera.orthographicSize * 1.33f;
+        var normalized = _windowRectTransform.sizeDelta/cameraSize;
             
-            Debug.Log(random);
+        Debug.Log(random);
             
-            
-            //_windowRectTransform.pivot = new Vector2(random, random);
+        _seq.Join(_windowRectTransform.DOPivot(new Vector2(random, random), 0.5f));
 
-            var oldpivot = _windowRectTransform.pivot;
-            
-            _seq.Join(_windowRectTransform.DOPivot(new Vector2(random, random), 0));
-            //_seq.Join(_windowRectTransform.DOMove(_windowRectTransform.sizeDelta, 0.5f));
-            _windowRectTransform.position = _windowRectTransform.sizeDelta * random;
-            
+        _seq.Join(_windowRectTransform.DOAnchorMin(new Vector2(random, random), 0.5f));
+        _seq.Join(_windowRectTransform.DOAnchorMax(new Vector2(random, random), 0.5f));
                 
-            random = (int)Random.Range(0f, 2f);
+        //_seq.Join(_windowRectTransform.DOSizeDelta(new Vector2(random * 50, random), 0.5f));
+        //if (random == 1)
+           // _seq.Join(_windowRectTransform.DOMoveX(_windowRectTransform.sizeDelta.x /2, _resizeDuration).SetEase(Ease.OutCubic));
+        //else
+           // _seq.Join(_windowRectTransform.DOMove(_windowRectTransform.sizeDelta /2, _resizeDuration).SetEase(Ease.OutCubic));
             
-            if (random == 1)
-                _seq.Join(_windowRectTransform.DOSizeDelta(new Vector2(_windowRectTransform.sizeDelta.x - (_windowMultiplier * normalized.x), _windowRectTransform.sizeDelta.y), _resizeDuration));
-            
-            else
-                _seq.Join(_windowRectTransform.DOSizeDelta(new Vector2(_windowRectTransform.sizeDelta.x, _windowRectTransform.sizeDelta.y  - (_windowMultiplier * normalized.y) / 1.75f), _resizeDuration));
-            
+        random = (int)Random.Range(0f, 2f);
+        
+        //_seq.Join(_inWindowRect.DOMoveX(5, _resizeDuration).SetEase(Ease.OutCubic));
 
+        if (random == 1)
+
+        {
+            _seq.Join(_windowRectTransform
+                .DOSizeDelta(
+                    new Vector2(_windowRectTransform.sizeDelta.x - _windowMultiplier * normalized.x,
+                        _windowRectTransform.sizeDelta.y), _resizeDuration).SetEase(Ease.OutCubic));
+           // _seq.Join(_windowRectTransform.DOMoveX(-_windowRectTransform.sizeDelta.x /2, _resizeDuration).SetEase(Ease.OutCubic));
         }
+
+        else
+            _seq.Join(_windowRectTransform.DOSizeDelta
+                (new Vector2(_windowRectTransform.sizeDelta.x, _windowRectTransform.sizeDelta.y  - _windowMultiplier * normalized.y / 1.75f), _resizeDuration).SetEase(Ease.OutCubic));
+
+        _seq.Append(_windowRectTransform.DOSizeDelta(_windowStartSize, 5).SetEase(Ease.OutCubic).SetDelay(5f)); //.OnComplete(() => _gameDurationActivation = true));
     }
     [Button]
     public void FullTime()
