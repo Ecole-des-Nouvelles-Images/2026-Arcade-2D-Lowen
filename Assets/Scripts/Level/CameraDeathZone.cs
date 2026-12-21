@@ -7,11 +7,13 @@ using UnityEngine.Serialization;
 public class CameraDeathZone : MonoBehaviour
 {
     [SerializeField,Tag] private string _playerTag = "Player";
-    [SerializeField] private Vector2 _margin;
+    [SerializeField] private Vector2 _maxMargin;
+    [SerializeField] private Vector2 _minMargin;
     [SerializeField,Required] private Camera _camera;
     private BoxCollider2D _collider;
 
     [SerializeField] private RectTransform _windowSize;
+    [SerializeField] private Vector2 _referenceResolution;
     
     private void Start()
     {
@@ -27,15 +29,13 @@ public class CameraDeathZone : MonoBehaviour
     [Button]
     private void UpdateColliderSize()
     {
-        var cameraSize = _camera.orthographicSize *2f;
-        var normalized = _windowSize.sizeDelta/cameraSize;
-        _collider.size = normalized + _margin;
-
-        /*
-        float normalizedAspectRatio = (float)Screen.width / Screen.height;
-        float targetHeight = _camera.orthographicSize * 2;
+        float normalizedAspectRatio = _windowSize.sizeDelta.x / _windowSize.sizeDelta.y;
+        float targetHeight = _camera.orthographicSize * 2 * (_windowSize.sizeDelta.y / _referenceResolution.y);
         float targetWidth = targetHeight * normalizedAspectRatio;
-        _collider.size = new Vector2(targetWidth, targetHeight) + _margin;*/
+        Vector2 size = new Vector2(targetWidth - (_maxMargin.x + _minMargin.x), targetHeight - (_maxMargin.y + _minMargin.y));
+        Vector2 offSet = new Vector2(_maxMargin.x * -1 / 2 + _minMargin.x / 2 , _maxMargin.y * -1 / 2 + _minMargin.y / 2 );
+        _collider.size = size;
+        _collider.offset = offSet;
     }
     
     private void OnTriggerExit2D(Collider2D other)

@@ -57,7 +57,7 @@ MonoBehaviour:
     CustomLookAtTarget: 0
   Lens:
     FieldOfView: 40
-    OrthographicSize: 20
+    OrthographicSize: 15
     NearClipPlane: 0.1
     FarClipPlane: 5000
     Dutch: 0
@@ -155,4 +155,5 @@ MonoBehaviour:
   _disabledPlayers: []
   _playerInputControllerLink: []
   _activePlayerCount: 0
+  _windowResize: {fileID: 0}
   isGameRunning: 0
