@@ -11,7 +11,6 @@ namespace PowerUp
         public bool isUsed;
         public void Activate(PlayerController playerController)
         {
-            
             if(isUsed) return;
             isUsed = true;
             Debug.Log($"PowerUp Activated: {gameObject.name}");

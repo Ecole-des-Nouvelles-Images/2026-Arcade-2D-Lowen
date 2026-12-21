@@ -21,7 +21,7 @@ public class PlayerController : MonoBehaviour
     
     public PlayerHealthController PlayerHealthController => _playerHealthController;
     public PlayerMovementController PlayerMovementController => _playerMovementController;
-    public PlayerAttackController PlayerAttackController => PlayerAttackController;
+    public PlayerAttackController PlayerAttackController => _playerAttackController;
     public CosmetiqueController CosmetiqueController => _cosmetiqueController;
     public PlayerInput PlayerInput => _playerInput;
     
