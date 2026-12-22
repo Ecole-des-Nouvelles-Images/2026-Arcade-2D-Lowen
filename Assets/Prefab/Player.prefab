@@ -1,5 +1,37 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1459364995729021180
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4251372790710704799}
+  m_Layer: 3
+  m_Name: Particles
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4251372790710704799
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1459364995729021180}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 6685189611717162950}
+  m_Father: {fileID: 6068461118798442469}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2615116276479538382
 GameObject:
   m_ObjectHideFlags: 0
@@ -82,7 +114,7 @@ SpriteRenderer:
   m_SortingLayer: 1
   m_SortingOrder: 4
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -4663298856758850074, guid: cbd0801b5c191c142a2663a34be140a3, type: 3}
+  m_Sprite: {fileID: -4663298856758850074, guid: 6c2449eb05c2ffd458665fb7e1012457, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -250,6 +282,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 178238326879739664}
+  - {fileID: 4251372790710704799}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!61 &3448925800456303863
@@ -487,6 +520,8 @@ MonoBehaviour:
   _xKnockbackDecayMultiplier: 0.7
   _yKnockbackDecayMultiplier: 0.05
   _knockbackMultiplier: {x: 1.9, y: 0.8}
+  _attackSlowingSpeed: 0.15
+  _gravityScale: 3.5
   _raycastGroundLayer:
     serializedVersion: 2
     m_Bits: 64
@@ -548,8 +583,9 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+  _dashParticles: {fileID: 6842288195115697921}
   _inputBufferTime: 0.25
-  _debugUpdateDebugText: 1
+  _debugUpdateDebugText: 0
   _debugIsGroundedText: {fileID: 0}
   _debugIsInputBufferingText: {fileID: 0}
   _debugInBufferTimerText: {fileID: 0}
@@ -630,9 +666,9 @@ MonoBehaviour:
   _inputBufferTime: 0.25
   _attackPoint: {fileID: 2408039673992811364}
   playerMovementController: {fileID: 0}
-  _currentAttackType: {fileID: 0}
+  _currentAttackType: {fileID: 11400000, guid: 7dbad0a496b7fae41b884576cd1d6258, type: 2}
   _damageSourceCulling: []
-  _debutType: {fileID: 11400000, guid: 23b9cd1b4f7dd8146a2a6d13746140b4, type: 2}
+  _debutType: {fileID: 11400000, guid: 7dbad0a496b7fae41b884576cd1d6258, type: 2}
   onPowerUp:
     m_PersistentCalls:
       m_Calls: []
@@ -643,7 +679,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4211340032664995011}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 52660d4905e44e7fa80569e4b2440611, type: 3}
   m_Name: 
@@ -730,7 +766,7 @@ SpriteRenderer:
   m_SortingLayer: 1
   m_SortingOrder: 3
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 4542665384597235727, guid: cbd0801b5c191c142a2663a34be140a3, type: 3}
+  m_Sprite: {fileID: 4542665384597235727, guid: 6c2449eb05c2ffd458665fb7e1012457, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -937,7 +973,7 @@ SpriteRenderer:
   m_SortingLayer: 1
   m_SortingOrder: 5
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 58361873218828567, guid: cbd0801b5c191c142a2663a34be140a3, type: 3}
+  m_Sprite: {fileID: 58361873218828567, guid: 6c2449eb05c2ffd458665fb7e1012457, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -1052,7 +1088,7 @@ SpriteRenderer:
   m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -3017535620486106639, guid: cbd0801b5c191c142a2663a34be140a3, type: 3}
+  m_Sprite: {fileID: -3017535620486106639, guid: 6c2449eb05c2ffd458665fb7e1012457, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -1324,7 +1360,7 @@ SpriteRenderer:
   m_SortingLayer: 1
   m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -2010271470965028295, guid: cbd0801b5c191c142a2663a34be140a3, type: 3}
+  m_Sprite: {fileID: -2010271470965028295, guid: 6c2449eb05c2ffd458665fb7e1012457, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -1538,7 +1574,7 @@ SpriteRenderer:
   m_SortingLayer: 1
   m_SortingOrder: 2
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 2357725888739360393, guid: cbd0801b5c191c142a2663a34be140a3, type: 3}
+  m_Sprite: {fileID: 2357725888739360393, guid: 6c2449eb05c2ffd458665fb7e1012457, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -1679,3 +1715,70 @@ MonoBehaviour:
   _hai: Hai
   _dash: Dash
   _verticalVelocityThreshold: 2.5
+--- !u!1001 &459200643843346591
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 4251372790710704799}
+    m_Modifications:
+    - target: {fileID: 6528521836389574489, guid: c640bd22d13114148b94c6d022404f87, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6528521836389574489, guid: c640bd22d13114148b94c6d022404f87, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6528521836389574489, guid: c640bd22d13114148b94c6d022404f87, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6528521836389574489, guid: c640bd22d13114148b94c6d022404f87, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.9914449
+      objectReference: {fileID: 0}
+    - target: {fileID: 6528521836389574489, guid: c640bd22d13114148b94c6d022404f87, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6528521836389574489, guid: c640bd22d13114148b94c6d022404f87, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6528521836389574489, guid: c640bd22d13114148b94c6d022404f87, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.13052624
+      objectReference: {fileID: 0}
+    - target: {fileID: 6528521836389574489, guid: c640bd22d13114148b94c6d022404f87, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6528521836389574489, guid: c640bd22d13114148b94c6d022404f87, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6528521836389574489, guid: c640bd22d13114148b94c6d022404f87, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: -15
+      objectReference: {fileID: 0}
+    - target: {fileID: 7066037209398539980, guid: c640bd22d13114148b94c6d022404f87, type: 3}
+      propertyPath: m_Name
+      value: DashParticle
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c640bd22d13114148b94c6d022404f87, type: 3}
+--- !u!4 &6685189611717162950 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6528521836389574489, guid: c640bd22d13114148b94c6d022404f87, type: 3}
+  m_PrefabInstance: {fileID: 459200643843346591}
+  m_PrefabAsset: {fileID: 0}
+--- !u!198 &6842288195115697921 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 6389438342791010206, guid: c640bd22d13114148b94c6d022404f87, type: 3}
+  m_PrefabInstance: {fileID: 459200643843346591}
+  m_PrefabAsset: {fileID: 0}

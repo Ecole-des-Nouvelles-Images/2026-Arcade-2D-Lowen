@@ -20,6 +20,8 @@ public class PlayerMovementController : MonoBehaviour
     [SerializeField,Range(0,1)] private float _xKnockbackDecayMultiplier;
     [SerializeField,Range(0,1)] private float _yKnockbackDecayMultiplier;
     [SerializeField] private Vector2 _knockbackMultiplier;
+    [SerializeField,Range(0,1)] private float _attackSlowingSpeed;
+    [SerializeField] private float _gravityScale;
     
     [Header("Ground Check Parameter"),HorizontalLine,Space(7)]
     [SerializeField] private LayerMask _raycastGroundLayer;
@@ -83,8 +85,6 @@ public class PlayerMovementController : MonoBehaviour
     
     private InputBuffer _jumpBuffer;
     private InputBuffer _dashBuffer;
-    
-    private float _gravityScaleMemory;
 
     private Vector2 _currentKnockback;
 
@@ -146,7 +146,7 @@ public class PlayerMovementController : MonoBehaviour
                 break;
             case PlayerState.Attacking:
                 newVelocity.y = _rb.linearVelocity.y;
-                newVelocity.x = Mathf.MoveTowards(_rb.linearVelocity.x,0 ,currentFriction * _moveSpeed);
+                newVelocity.x = Mathf.MoveTowards(_rb.linearVelocity.x,0 ,currentFriction * _moveSpeed * _attackSlowingSpeed);
                 break;
             case PlayerState.Frozen:
                 _currentKnockback = Vector2.zero;
@@ -180,7 +180,7 @@ public class PlayerMovementController : MonoBehaviour
                 _rb.constraints = RigidbodyConstraints2D.FreezeRotation;
                 break;
             case PlayerState.Dashing:
-                _rb.gravityScale = _gravityScaleMemory;
+                _rb.gravityScale = _gravityScale;
                 if(isGrounded) _currentDashAmount = _dashAmount;
                 break;
         }
@@ -336,7 +336,8 @@ public class PlayerMovementController : MonoBehaviour
         if(_rb)
         {
             _rb.linearVelocity = Vector2.zero;
-            _gravityScaleMemory = _rb.gravityScale;
+            
+            _rb.gravityScale = _gravityScale;
         }
         _currentKnockback = new Vector2(0, 0);
     }

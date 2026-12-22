@@ -12,7 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9d18815b6ab84543820a459f224fd41b, type: 3}
   m_Name: BaseAttack
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAttackType
-  attackCooldown: 0.25
-  attackUptime: 0.15
+  attackCooldown: 0.4
+  attackUptime: 0.2
   isProjectile: 0
   attackPrefab: {fileID: 3538988522857403880, guid: 4fcabfcb153d7d448856467aa6949102, type: 3}
+  projectileLogic: {fileID: 0}
+  isLimited: 0
+  maxUses: 0
+  overrideAnimator: {fileID: 0}
