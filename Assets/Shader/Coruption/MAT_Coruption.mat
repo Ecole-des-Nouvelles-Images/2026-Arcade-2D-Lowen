@@ -60,10 +60,10 @@ Material:
     m_Floats:
     - _ColorNoiseStrengh: 0
     - _CoruptionSpeedMult: 1.56
-    - _DisplacementStrengh: 0.057
-    - _GlobalStrengh: 0.468
+    - _DisplacementStrengh: 0.13
+    - _GlobalStrengh: 0.614
     - _HueNoiseStrengh: 0
-    - _SizeMultiplier: 2.46
+    - _SizeMultiplier: 0.83
     m_Colors:
     - White: {r: 1, g: 1, b: 1, a: 1}
     - _CoruptionTexTiling: {r: 2, g: 2, b: 0, a: 0}

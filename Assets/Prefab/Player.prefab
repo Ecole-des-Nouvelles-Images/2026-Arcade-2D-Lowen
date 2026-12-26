@@ -1732,7 +1732,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 07e7cc2ac1a9af84ca9c9c409983c05c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  _flashMaterial: {fileID: 2100000, guid: 1ed30354027be5c4ca545830dbe92962, type: 2}
+  _flashMaterial: {fileID: 2100000, guid: a5547d0458ba5dd4c92c42f594fd5084, type: 2}
   _spriteRenderers:
   - {fileID: 6510315972764438422}
   - {fileID: 9204124579947931472}
