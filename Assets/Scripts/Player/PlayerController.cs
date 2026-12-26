@@ -11,6 +11,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private PlayerMovementController _playerMovementController;
     [SerializeField] private PlayerAttackController _playerAttackController;
     [SerializeField] private PlayerInput _playerInput;
+    [SerializeField] private FlashHelper _flashHelper;
     [SerializeField] private CosmetiqueController _cosmetiqueController;
     [SerializeField] private List<SpriteRenderer> _coloredSprites;
     [Header("Debug")]
@@ -23,6 +24,8 @@ public class PlayerController : MonoBehaviour
     public PlayerMovementController PlayerMovementController => _playerMovementController;
     public PlayerAttackController PlayerAttackController => _playerAttackController;
     public CosmetiqueController CosmetiqueController => _cosmetiqueController;
+    public FlashHelper FlashHelper => _flashHelper;
+    
     public PlayerInput PlayerInput => _playerInput;
     
 

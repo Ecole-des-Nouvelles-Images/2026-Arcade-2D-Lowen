@@ -8,6 +8,7 @@ using Vector2 = UnityEngine.Vector2;
 public class PlayerHealthController : MonoBehaviour
 {
     [ReadOnly] public float currentOverCharge;
+    
     [Tooltip("The amount of knockback a player receives per 100 overchange")] 
     [SerializeField] private float _knockbackForcePer100;
     
@@ -15,6 +16,10 @@ public class PlayerHealthController : MonoBehaviour
     [SerializeField] private float _damageIFrames;
     [SerializeField] private float _spawnIFrames;
     
+    [Header("FeedBack")]
+    [SerializeField] private FlashHelper _flashHelper;
+    [SerializeField] private Color _flashColor;
+    [SerializeField] private float _flashDuration;
 
     [Header("Test")] public float testDamage;
     
@@ -59,6 +64,7 @@ public class PlayerHealthController : MonoBehaviour
         currentKnockback = _knockbackForcePer100 * Mathf.Sqrt(currentOverCharge / 100);
         _playerMovementController.Knockback(currentKnockback * knockBackMult, direction);
         onPlayerDamage?.Invoke();
+        _flashHelper?.Flash(_flashColor,_flashDuration);
         GiveIFrames(_damageIFrames);
         return true;
     }
@@ -83,10 +89,10 @@ public class PlayerHealthController : MonoBehaviour
     
     // TESTING
     
-    
-    private void TestDamage(InputAction.CallbackContext context)
+    [Button]
+    private void TestDamage()
     {
-        if(context.performed) Damage(0, new Vector3(-1,-1,0) + transform.position);
+        Damage(0, new Vector3(-1,-1,0) + transform.position);
     }
 
     [Button]

@@ -616,6 +616,9 @@ MonoBehaviour:
   _knockbackForcePer100: 35
   _damageIFrames: 0.5
   _spawnIFrames: 2
+  _flashHelper: {fileID: 4315987689642224835}
+  _flashColor: {r: 1, g: 0.5235849, b: 0.5235849, a: 0}
+  _flashDuration: 0
   testDamage: 33
   onPlayerDeath:
     m_PersistentCalls:
@@ -640,6 +643,7 @@ MonoBehaviour:
   _playerMovementController: {fileID: 2709844319819125279}
   _playerAttackController: {fileID: -8210017960521970120}
   _playerInput: {fileID: 8023966666104609614}
+  _flashHelper: {fileID: 4315987689642224835}
   _cosmetiqueController: {fileID: 8674845692120528271}
   _coloredSprites: []
   _debugMode: 0
@@ -1650,6 +1654,7 @@ GameObject:
   - component: {fileID: 6152910983111251546}
   - component: {fileID: 8674845692120528271}
   - component: {fileID: 1977371099547233218}
+  - component: {fileID: 4315987689642224835}
   m_Layer: 3
   m_Name: Visual
   m_TagString: Player
@@ -1715,6 +1720,71 @@ MonoBehaviour:
   _hai: Hai
   _dash: Dash
   _verticalVelocityThreshold: 2.5
+--- !u!114 &4315987689642224835
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8924249723392213434}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07e7cc2ac1a9af84ca9c9c409983c05c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  _flashMaterial: {fileID: 2100000, guid: 1ed30354027be5c4ca545830dbe92962, type: 2}
+  _spriteRenderers:
+  - {fileID: 6510315972764438422}
+  - {fileID: 9204124579947931472}
+  - {fileID: 827950313449010984}
+  - {fileID: 9096498017424225255}
+  - {fileID: 686748484643974555}
+  - {fileID: 5145681947623231068}
+  _defaultFlashTime: 0.5
+  _easing:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0.09602519
+      outSlope: 0.09602519
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.10519125
+    - serializedVersion: 3
+      time: 0.11749199
+      value: 0.9613882
+      inSlope: -3.9333954
+      outSlope: -3.9333954
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.03652762
+      outWeight: 0.023213552
+    - serializedVersion: 3
+      time: 0.4880581
+      value: 0.12639792
+      inSlope: -0.71768093
+      outSlope: -0.71768093
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.14607799
+    - serializedVersion: 3
+      time: 1
+      value: 0.0020141602
+      inSlope: -0.05588675
+      outSlope: -0.05588675
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.14105248
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  _testFlashTime: 0.5
+  _testFlashColor: {r: 1, g: 1, b: 1, a: 0}
 --- !u!1001 &459200643843346591
 PrefabInstance:
   m_ObjectHideFlags: 0
